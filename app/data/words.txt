@@ -24,7 +24,6 @@ abbas
 abbe
 abbes
 abbey
-abbot
 abeam
 abed
 abele
@@ -1983,7 +1982,6 @@ chock
 choir
 choke
 choky
-cholo
 chomp
 chon
 chook
@@ -10740,7 +10738,6 @@ snide
 sniff
 snip
 snipe
-snips
 snit
 snits
 snob

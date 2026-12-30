@@ -5,8 +5,6 @@ abated	35
 abates	35
 abbey	35
 abbeys	35
-abbot	35
-abbots	35
 abduct	35
 abet	35
 abets	35
@@ -8401,7 +8399,6 @@ snipe	35
 sniped	35
 sniper	35
 snipes	35
-snips	35
 snitch	35
 snob	35
 snobs	35
@@ -8611,7 +8608,6 @@ spoken	10
 spokes	35
 sponge	35
 spongy	35
-spooky	35
 spool	20
 spools	35
 spoon	35
