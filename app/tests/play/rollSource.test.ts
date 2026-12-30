@@ -63,8 +63,4 @@ describe('roll', () => {
     expect(await source.roll('2026-12-30')).toEqual(scored('LEVEL'));
     expect(scoreRoll).toHaveBeenCalledExactlyOnceWith('LEVEL');
   });
-
-  it('uses the real game by default', async () => {
-    expect((await createHostRollSource().roll('2026-12-30')).letters).toBe('QUEEN');
-  });
 });

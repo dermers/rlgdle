@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  DayOverError,
   PlayError,
   rollToday,
+  savePoem as savePoemToday,
   type DayKey,
   type HostTime,
   type RollRecord,
@@ -11,6 +13,7 @@ import {
 } from '../../play';
 import { REDUCED_MOTION } from '../useMediaQuery';
 
+const RETRY_MS = 5000;
 const EMPTY_SAVE: Save = { schema: 1, rolls: [] };
 
 /** The host's time when it was read, on this page's steady timer. The device clock is never used. */
@@ -33,8 +36,9 @@ export interface Game {
   recovered: boolean;
   roll(): Promise<void>;
   finishReveal(): void;
-  /** Asks what day it is again and reloads the save. */
-  refresh(): Promise<void>;
+  /** Asks what day it is again and reloads the save. Resolves to whether the host answered. */
+  refresh(): Promise<boolean>;
+  /** Rejects with DayOverError once the roll's day is over, or PlayError if it couldn't be saved. */
   savePoem(record: RollRecord, poem: string[]): Promise<void>;
 }
 
@@ -70,6 +74,7 @@ export function useGame(source: RollSource, store: SaveStore): Game {
     // If this check failed, an earlier clock is still counting correctly, so keep it.
     if (time) setClock(toClock(time));
     setLoaded(true);
+    return time !== undefined;
   }, [source, loadSave]);
 
   useEffect(() => {
@@ -89,6 +94,25 @@ export function useGame(source: RollSource, store: SaveStore): Game {
       window.removeEventListener('online', check);
     };
   }, [refresh]);
+
+  // Showing a roll without knowing whether it is today's: keep asking, as the countdown does.
+  const dayUnknown = loaded && clock === undefined && save.rolls.length > 0;
+  useEffect(() => {
+    if (!dayUnknown) return;
+    let timer: ReturnType<typeof setTimeout>;
+    let stopped = false;
+    const retryLater = () => {
+      timer = setTimeout(async () => {
+        if (!busy.current) await refresh();
+        if (!stopped) retryLater();
+      }, RETRY_MS);
+    };
+    retryLater();
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+    };
+  }, [dayUnknown, refresh]);
 
   const roll = useCallback(async () => {
     if (busy.current) return;
@@ -118,10 +142,16 @@ export function useGame(source: RollSource, store: SaveStore): Game {
 
   const savePoem = useCallback(
     async (record: RollRecord, poem: string[]) => {
-      await store.setPoem(record.day, poem);
+      try {
+        await savePoemToday(source, store, record.day, poem);
+      } catch (error) {
+        // This page missed midnight, so catch up and offer the new roll.
+        if (error instanceof DayOverError) void refresh();
+        throw error;
+      }
       await loadSave();
     },
-    [store, loadSave],
+    [source, store, loadSave, refresh],
   );
 
   const current = revealing ?? currentRoll(save, clock?.day);

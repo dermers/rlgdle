@@ -1,3 +1,58 @@
+/* Rows of tiles in a card shrink to fit, so large text can't push letters off the page. */
+:is(.before-more, .past) .tile-row-medium .tile {
+  --w: min(2.75rem, (100vw - 5.5rem) / 5);
+}
+
+/* Today, before rolling */
+.before-more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 3.25rem;
+  text-align: center;
+
+  .best {
+    flex: 0 1 20rem;
+    align-content: start;
+    width: auto;
+    margin-top: 0;
+  }
+  .best p {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .best .badge-names {
+    gap: 0 0.3em;
+  }
+  .best .hint {
+    margin-top: 0;
+  }
+  > a {
+    flex-basis: 100%;
+    margin-top: 0.75rem;
+  }
+}
+
+/* Keeps "Two-Letter Word" in one piece. */
+.badge-names {
+  span {
+    white-space: nowrap;
+  }
+}
+
+.found-so-far {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  flex-basis: 100%;
+  margin-top: 0.75rem;
+
+  progress {
+    max-width: 20rem;
+  }
+}
+
 /* Collection */
 .collection-total strong {
   color: var(--text);
@@ -43,7 +98,7 @@
     &[aria-current] {
       color: var(--text);
       background: var(--surface-raised);
-      box-shadow: inset 0 -3px 0 var(--lamp);
+      box-shadow: inset 0 -3px 0 var(--marker);
     }
   }
   small {
@@ -198,6 +253,14 @@
   }
 }
 
+@media (width < 19rem) {
+  .group header,
+  .shelf-badge,
+  .shelf-badge > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* History */
 .history > ol {
   display: grid;
@@ -255,7 +318,6 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 0.25rem 0.5rem;
-  white-space: nowrap;
   color: var(--tier-text);
   font-weight: 700;
 }
@@ -344,8 +406,11 @@
   td {
     padding-inline-start: 0.5rem;
   }
-  td:first-of-type {
-    white-space: nowrap;
+
+  @media (width < 19rem) {
+    tbody th .tile {
+      display: none;
+    }
   }
 
   @media (width < 24rem) {
@@ -359,6 +424,11 @@
   }
 }
 
+/* Scrolls sideways only when large text makes a table too wide. */
+.table-scroll {
+  overflow-x: auto;
+}
+
 .credit {
   margin-top: 2.5rem;
   color: var(--text-muted);
@@ -367,4 +437,14 @@
 .hint {
   margin-top: 0.75rem;
   color: var(--text-muted);
+}
+
+@media (forced-colors: active) {
+  .group-nav button[aria-current] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+  .group-nav button:focus-visible {
+    outline: 3px solid CanvasText;
+  }
 }

@@ -30,6 +30,7 @@ export function fakeSource(iso: string, letters = 'QUEEN') {
 
 export function fakeStore(rolls: RollRecord[] = []) {
   let save: Save = { schema: 1, rolls };
+  let recovered = false;
   const listeners = new Set<() => void>();
   const store: SaveStore = {
     load: async () => save,
@@ -43,7 +44,9 @@ export function fakeStore(rolls: RollRecord[] = []) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
-    recovered: false,
+    get recovered() {
+      return recovered;
+    },
   };
   return {
     store,
@@ -51,6 +54,12 @@ export function fakeStore(rolls: RollRecord[] = []) {
     /** As if another tab had written it. */
     rollElsewhere: (next: RollRecord) => {
       save = { schema: 1, rolls: [...save.rolls, next] };
+      listeners.forEach((listener) => listener());
+    },
+    /** As if another tab had cleared the save, or damaged it. */
+    loseElsewhere: (damaged: boolean) => {
+      save = { schema: 1, rolls: [] };
+      recovered = damaged;
       listeners.forEach((listener) => listener());
     },
   };

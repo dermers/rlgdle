@@ -1,10 +1,10 @@
-import { badgeById } from '../game';
-import type { Tier } from '../game/types';
+import { earnedTier, type Tier } from '../game';
+import { nearestWord } from './nearestWord';
 import { poemText } from './poem';
+import { topBadges } from './topBadges';
 import type { RollRecord } from './types';
 
 const SITE_URL = 'https://dermers.github.io/rlgdle/';
-const BADGES_SHOWN = 3;
 
 const SQUARES: Record<Tier, string> = {
   scrap: '⬛',
@@ -18,9 +18,11 @@ const SQUARES: Record<Tier, string> = {
 
 export function shareText(record: RollRecord): string {
   const { side, percent } = record.percentile;
+  const verdict = `${SQUARES[record.tier]} ${record.tier.toUpperCase()} • ${side === 'top' ? 'Top' : 'Bottom'} ${percent}%`;
+  const nearest = nearestWord(record).share;
   const sections = [
     `RLGdle 🎲 ${record.letters}`,
-    `${SQUARES[record.tier]} ${record.tier.toUpperCase()} • ${side === 'top' ? 'Top' : 'Bottom'} ${percent}%`,
+    nearest === undefined ? verdict : `${verdict}\n${nearest}`,
     badgeLines(record),
     record.poem.length > 0 ? `"${poemText(record.poem)}"` : '',
     `${record.ep.toLocaleString('en-US')} EP\n${SITE_URL}`,
@@ -28,11 +30,11 @@ export function shareText(record: RollRecord): string {
   return sections.filter((section) => section !== '').join('\n\n');
 }
 
-/** Badges are already highest EP first. Ones retired since the roll are counted but can't be named. */
-function badgeLines({ badges }: RollRecord): string {
-  const shown = badges.flatMap(({ id }) => badgeById(id) ?? []).slice(0, BADGES_SHOWN);
-  const lines = shown.map(({ tier, emoji, name }) => `${SQUARES[tier]} ${emoji} ${name}`);
-  const more = badges.length - shown.length;
+/** The top badges by name, then a count of every other badge, whatever its kind. */
+function badgeLines(record: RollRecord): string {
+  const shown = topBadges(record);
+  const lines = shown.map(({ earned, info }) => `${SQUARES[earnedTier(earned.ep)]} ${info.emoji} ${info.name}`);
+  const more = record.badges.length - shown.length;
   if (more > 0) lines.push(`+${more} more`);
   return lines.join('\n');
 }

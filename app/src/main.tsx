@@ -1,5 +1,5 @@
-import '@fontsource/solway/500.css';
-import '@fontsource/solway/800.css';
+import '@fontsource/solway/latin-500.css';
+import '@fontsource/solway/latin-800.css';
 import '@fontsource-variable/familjen-grotesk/index.css';
 import './ui/styles/index.css';
 import { StrictMode } from 'react';

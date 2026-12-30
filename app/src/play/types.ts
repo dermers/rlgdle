@@ -30,10 +30,11 @@ export interface SaveStore {
   load(): Promise<Save>;
   /** Resolves only once the roll is safely kept. Rejects with PlayError('storage') otherwise. */
   commitRoll(record: RollRecord): Promise<void>;
+  /** Rejects with DayOverError for any roll but the latest, and RangeError for words it can't use. */
   setPoem(day: DayKey, poem: string[]): Promise<void>;
   /** Calls back when another tab changes the save. Returns an unsubscribe function. */
   subscribe(onChange: () => void): () => void;
-  /** True if an unreadable save was found and set aside. */
+  /** True if the save couldn't be read, until a new one is safely kept. */
   readonly recovered: boolean;
 }
 
@@ -44,5 +45,13 @@ export class PlayError extends Error {
     super(code);
     this.name = 'PlayError';
     this.code = code;
+  }
+}
+
+/** A poem can't change once its roll's day is over. */
+export class DayOverError extends Error {
+  constructor() {
+    super("That roll's day is over");
+    this.name = 'DayOverError';
   }
 }

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalSaveStore } from '../../src/play/saveStore';
+import { DayOverError } from '../../src/play/types';
 import { FakeStorage, earned, fakeLocks, record } from './helpers';
 
 vi.mock('../../src/game', async () => (await import('./helpers')).fakeGame());
@@ -110,16 +111,14 @@ describe('unreadable saves', () => {
     expect(storage.getItem(BACKUP)).toBe(raw);
   });
 
-  it('can roll again afterwards, and says so for the rest of the visit', async () => {
+  it('can roll again afterwards, and stops saying so once a roll is safely kept', async () => {
     put('nonsense');
     const store = createLocalSaveStore(storage);
     await store.commitRoll(record());
+    expect(store.recovered).toBe(false);
     expect((await store.load()).rolls).toHaveLength(1);
-    expect(store.recovered).toBe(true);
+    expect(store.recovered).toBe(false);
     expect(storage.getItem(BACKUP)).toBe('nonsense');
-    const later = createLocalSaveStore(storage);
-    await later.load();
-    expect(later.recovered).toBe(false);
   });
 
   it('never overwrites the first backup', async () => {
@@ -128,7 +127,6 @@ describe('unreadable saves', () => {
     put('second');
     const store = createLocalSaveStore(storage);
     await store.commitRoll(record());
-    expect(store.recovered).toBe(true);
     expect(storage.getItem(BACKUP)).toBe('first');
   });
 
@@ -138,7 +136,21 @@ describe('unreadable saves', () => {
     expect(storage.getItem(KEY)).toBe('nonsense');
   });
 
-  it('keeps the unreadable save if it cannot be backed up', async () => {
+  it('starts fresh even if there is no room for the backup', async () => {
+    put('nonsense');
+    const setItem = storage.setItem.bind(storage);
+    vi.spyOn(storage, 'setItem').mockImplementation((key, value) => {
+      if (key === BACKUP) throw new DOMException('full', 'QuotaExceededError');
+      setItem(key, value);
+    });
+    const store = createLocalSaveStore(storage);
+    expect(await store.load()).toEqual({ schema: 1, rolls: [] });
+    expect(store.recovered).toBe(true);
+    await store.commitRoll(record());
+    expect((await store.load()).rolls).toHaveLength(1);
+  });
+
+  it('leaves the unreadable save in place if nothing can be written', async () => {
     put('nonsense');
     vi.spyOn(storage, 'setItem').mockImplementation(() => {
       throw new DOMException('full', 'QuotaExceededError');
@@ -186,12 +198,12 @@ describe('setPoem', () => {
     await store.commitRoll(record('2026-12-29'));
     await store.commitRoll(record('2026-12-30'));
     const before = storage.getItem(KEY);
-    await expect(store.setPoem(day, words)).rejects.toThrow(RangeError);
+    await expect(store.setPoem(day, words)).rejects.toThrow(day === '2026-12-30' ? RangeError : DayOverError);
     expect(storage.getItem(KEY)).toBe(before);
   });
 
   it('refuses when there are no rolls', async () => {
-    await expect(createLocalSaveStore(storage).setPoem('2026-12-30', [])).rejects.toThrow(RangeError);
+    await expect(createLocalSaveStore(storage).setPoem('2026-12-30', [])).rejects.toThrow(DayOverError);
   });
 
   it('reports a failed write', async () => {
@@ -199,6 +211,12 @@ describe('setPoem', () => {
     await store.commitRoll(record());
     vi.spyOn(storage, 'setItem').mockImplementation(() => undefined);
     await expect(store.setPoem('2026-12-30', poem)).rejects.toMatchObject({ code: 'storage' });
+  });
+
+  it('loads poems made with words that are no longer offered', async () => {
+    const old = record('2026-12-30', { poem: ['queen', 'queen', 'lantern'] });
+    put({ schema: 1, rolls: [old] });
+    expect((await createLocalSaveStore(storage).load()).rolls).toEqual([old]);
   });
 
   it('takes the same lock as rolling, so it cannot overwrite a new roll', async () => {
@@ -210,7 +228,7 @@ describe('setPoem', () => {
       await new Promise((resolve) => setTimeout(resolve, 5));
       await store.commitRoll(record('2026-12-30'));
     });
-    await expect(store.setPoem('2026-12-29', poem)).rejects.toThrow(RangeError);
+    await expect(store.setPoem('2026-12-29', poem)).rejects.toThrow(DayOverError);
     await rolling;
     expect((await store.load()).rolls).toHaveLength(2);
   });
