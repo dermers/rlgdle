@@ -20,7 +20,7 @@ export function Settings() {
         value={theme}
         onChange={saveTheme}
       />
-      <p className="hint">System follows your device, which is set to {systemIsDark ? 'dark' : 'light'} now.</p>
+      <p className="hint">System matches your device. Right now, that’s {systemIsDark ? 'dark' : 'light'}.</p>
     </div>
   );
 }

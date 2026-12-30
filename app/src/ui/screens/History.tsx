@@ -22,7 +22,7 @@ export function History({ save }: { save: Save }) {
           No rolls yet. <a href={hrefFor('today')}>Make your first one</a>
         </p>
       ) : (
-        <ol role="list" reversed>
+        <ol role="list">
           {save.rolls.toReversed().map((record) => (
             <li key={record.day}>
               <PastRoll record={record} />

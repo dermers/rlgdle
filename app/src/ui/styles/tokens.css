@@ -35,6 +35,8 @@
   --lamp: #f6c945;
   --lamp-deep: #b98a12;
   --lamp-ink: #3b2b00;
+  /* Lamp yellow where it has to stand out by itself: bars, and what is selected. */
+  --marker: light-dark(#7d5800, #f6c945);
   --focus: light-dark(#0b5cad, #ffd968);
   --alert: light-dark(#a01526, #ff9ca3);
 
@@ -99,9 +101,10 @@
   --tier-text: var(--gilt);
   --edge: #ffd27a66;
   --focus: var(--gilt);
+  --marker: var(--gilt);
 }
 
-@media (width < 44rem) {
+@media (19rem <= width < 44rem) {
   :root {
     --nav-height: calc(3.75rem + env(safe-area-inset-bottom));
   }

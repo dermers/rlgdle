@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { BADGES } from '../../src/game';
-import { DAY, goTo, setUpApp, start } from './appHarness';
+import { DAY, goTo, preferReducedMotion, press, setUpApp, start } from './appHarness';
 import { fakeSource, fakeStore, record } from './fakes';
 
 setUpApp();
@@ -23,5 +23,41 @@ describe('other pages', () => {
     expect(screen.getByRole('heading', { name: 'Old Badge' })).toBeTruthy();
     await goTo('#/history');
     expect(document.querySelector('.past details')!.textContent).toContain('Old Badge');
+  });
+
+  it('lists what is left to find in one list, likeliest first', async () => {
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore([record('QUEEN', DAY)]));
+    await goTo('#/collection');
+    fireEvent.click(screen.getByRole('radio', { name: 'To find' }));
+    expect(screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)).toEqual(['Within reach']);
+    expect(screen.queryByRole('group', { name: 'Jump to a group' })).toBeNull();
+    const names = screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent);
+    const odds = names.map((name) => BADGES.find((badge) => badge.name === name)!.probability);
+    expect(names).toHaveLength(BADGES.length - record('QUEEN', DAY).badges.length);
+    expect(odds).toEqual(odds.toSorted((a, b) => b - a));
+  });
+
+  it('calls collected badges found', async () => {
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore([record('QUEEN', DAY)]));
+    await goTo('#/collection');
+    fireEvent.click(screen.getByRole('radio', { name: 'Found' }));
+    expect(document.querySelector('.shelf-found')!.textContent).toBe('Found once, on Dec 30, 2026');
+    expect(document.body.textContent).not.toMatch(/earned/i);
+  });
+
+  it('explains EP and hidden words', async () => {
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
+    await goTo('#/about');
+    expect(document.body.textContent).toContain('EP, the game’s points');
+    expect(document.body.textContent).toContain('side by side, left to right');
+  });
+
+  it('leaves the last announcement behind when the page changes', async () => {
+    preferReducedMotion();
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
+    await press(/^(Generate|Roll)$/);
+    expect(screen.getByRole('status').textContent).toContain('You rolled');
+    await goTo('#/collection');
+    expect(screen.getByRole('status').textContent).toBe('');
   });
 });
