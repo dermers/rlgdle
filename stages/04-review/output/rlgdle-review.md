@@ -4,8 +4,8 @@ Protocol: [review-protocol.md](../../../shared/review-protocol.md). Offensive te
 
 ## Scope
 
-- **First round:** commit `1aaa6d9`, all code. Four adversarial reviewers (rerolls and saves; slurs and word lists; odds and scoring; accessibility and phones), then three collaborative reviewers (game feel, copy, code clarity) who answered each other in a second round.
-- **Final round:** commits `bdc0d22` to `ddb1c4f`, two fresh reviewers (filter and rules; whole site and code).
+- **First round:** commit `9665570`, all code. Four adversarial reviewers (rerolls and saves; slurs and word lists; odds and scoring; accessibility and phones), then three collaborative reviewers (game feel, copy, code clarity) who answered each other in a second round.
+- **Final round:** commits `5f16957` to `b417579`, two fresh reviewers (filter and rules; whole site and code).
 
 ## Findings
 
