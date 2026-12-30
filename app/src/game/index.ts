@@ -41,6 +41,14 @@ const badgesById = new Map(BADGES.map((badge) => [badge.id, badge]));
 /** Undefined for a badge that has been retired, which old saves may still mention. */
 export const badgeById = (id: string): BadgeInfo | undefined => badgesById.get(id);
 
+/** The tier a badge had when it was earned, worked out from its saved EP. Survives catalog changes. */
+export const earnedTier = (ep: number): BadgeInfo['tier'] => badgeTier(100 / ep);
+
+/** The five numbers behind a badge that adds letters up, or undefined for any other badge. */
+export function letterValues(_badgeId: string, _letters: string): number[] | undefined {
+  return undefined; // Filled in with the value badges.
+}
+
 let rules: Rules | undefined;
 
 /** The word lists take a few milliseconds to index, so that waits until the first roll. */

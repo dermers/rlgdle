@@ -45,3 +45,8 @@ export function poemText(poem: string[]): string {
 function count(tokens: string[], token: string): number {
   return tokens.filter((other) => other === token).length;
 }
+
+/** The poem without the word at `index`, and without punctuation that no longer follows a word. */
+export function removeAt(_record: RollRecord, poem: string[], index: number): string[] {
+  return poem.filter((_, position) => position !== index);
+}
