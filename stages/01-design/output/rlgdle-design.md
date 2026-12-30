@@ -1,6 +1,6 @@
 # RLGdle design
 
-Date: 2026-12-30. Status: approved by the owner with notes on 2026-12-30; this version includes the notes.
+Date: 2026-12-30. Status: approved by the owner with notes on 2026-12-30; this version includes the notes and the changes made in review, listed under [Changes made in review](#changes-made-in-review).
 
 Items marked **(call)** were decided by Claude, not by the owner. Everything else comes from the owner's messages, screenshot and recording.
 
@@ -61,7 +61,7 @@ The owner's reply was "front-end only for now", with a server-controlled roll la
 
 ### Reroll lock
 
-1. On Generate, take an exclusive lock (Web Locks API) so two tabs can't roll at once.
+1. On Roll, take an exclusive lock (Web Locks API) so two tabs can't roll at once.
 2. Get today's date from the web host: a same-origin `HEAD` request with a cache-busting query, reading the `Date` response header. The device clock is never trusted for this.
 3. Re-read the save. If its latest roll is for today or later, show that roll and stop.
 4. Generate the letters, redrawing if they contain a slur, write the complete record to `localStorage`, and read it back to confirm.
@@ -112,7 +112,7 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Badge | Rule | Odds |
 |---|---|---|
 | Real Word | All five letters spell a word | 0.073% |
-| Backwords | Spells a word in reverse, and isn't a palindrome | 0.072% |
+| Backwords | Four or more letters in order spell a different word when read right to left | 1.7% |
 | Scrambled | Can be rearranged into a word, but isn't one already | 5.0% |
 | Four-Letter Word | Contains a four-letter word in order | 1.7% |
 | Three-Letter Word | Contains a three-letter word in order | 15% |
@@ -209,7 +209,7 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Opening Move | words | Spells a popular word-game opener: ADIEU, ARISE, AUDIO, CRANE, CRATE, IRATE, RAISE, ROATE, SALET, SLATE, SOARE, STARE, TRACE | 0.0001% |
 | Meet the Maker | words | Spells SHAWN, who made RLGdle | 1 roll |
 | House Special | words | Contains RLG, RNG or DLE in order | 0.05% |
-| Petting Zoo | words | Contains a three- or four-letter animal in order (choose 25 to 40 familiar ones) | 0.5% |
+| Petting Zoo | words | Contains a four-legged animal in order, like CAT or GOAT | 0.5% |
 | Snack Time | words | Contains a three- or four-letter food or drink in order (choose 25 to 40 familiar ones) | 0.5% |
 | Small Talk | words | Contains a greeting in order: HI, HEY, YO, SUP, HOLA, AHOY, CIAO, HELLO, HOWDY | 1.2% |
 | Family Reunion | words | Contains MOM, DAD, SIS, BRO, SON, POP, NAN or AUNT in order | 0.12% |
@@ -226,13 +226,12 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Vowel Movement | vowels | Vowel, consonant, vowel, consonant, vowel | 0.46% |
 | Yodel | vowels | Three or more vowels in a row | 1.9% |
 | Flip Phone | keyboard | Every letter is on the same phone key (ABC, DEF, GHI, JKL, MNO, PQRS, TUV, WXYZ) | 0.03% |
-| Hexed | themes | Only A to F | 0.065% |
 | Cartwheel | themes | Looks the same upside down: H, I, N, O, S, X and Z are unchanged, and M and W swap | 0.005% |
 | Straight Edge | themes | Only letters with no curves: A E F H I K L M N T V W X Y Z | 6.4% |
 | Curves Ahead | themes | Only letters with curves: B C D G J O P Q R S U | 1.4% |
 | Blackjack | values | Letter values total exactly 21 | about 4% |
 
-**The rest of the catalog.** The owner asked for close to 200 badges, as RNGdle has 233. These bring the total to about 200. Two new groups, Finds and Jackpots, take the themed words and the exact rolls. The code and its generated odds are the final word on which badges exist. **(call)**
+**The rest of the catalog.** The owner asked for close to 200 badges, as RNGdle has 233. These brought the total to 200, and review cut it to 192. Two new groups, Finds and Jackpots, take the themed words and the exact rolls. The code and its generated odds are the final word on which badges exist. **(call)**
 
 **Finds**
 
@@ -252,10 +251,10 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Board Games | Contains a game or a piece of one (UNO, DICE, CHESS) |
 | By the Numbers | Contains a number word (ONE, TWO, TEN) |
 | Name Tag | Contains a short first name (AMY, BEN, SAM) |
-| Stargazer | Contains something in space (STAR, MOON, MARS) |
+| Stargazer | Contains something from the night sky (STAR, MOON, MARS) |
 | Royal Court | Contains a title (KING, DUKE, LORD) |
 | Comic Book | Contains a sound effect (POW, ZAP, BOOM) |
-| Barnyard Chorus | Contains an animal noise (MOO, BAA, OINK) |
+| Moo Point | Contains an animal noise (MOO, BAA, OINK) |
 | All the Feels | Contains a feeling (JOY, SAD, LOVE) |
 | Crossword Regular | Contains a crossword favorite (ERA, ALOE, ETUI) |
 | Shiver Me Timbers | Contains pirate talk (ARR, RUM, MATEY) |
@@ -279,7 +278,7 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 |---|---|
 | More Than One | Ends in S |
 | Been There | Ends in ED |
-| Happening Now | Ends in ING |
+| Happening Now | Ends in NG |
 | Even Better | Ends in ER |
 | Quite Frankly | Ends in LY |
 | Try Again | Starts with RE |
@@ -291,7 +290,7 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 
 | Badge | Rule |
 |---|---|
-| Hopscotch | The same letter appears two places apart |
+| Hopscotch | The same letter appears two places apart, with a different letter between |
 | Googly Eyes | Contains OO |
 | Snooze | Has two or more Zs |
 
@@ -301,9 +300,7 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 |---|---|
 | Staircase | Never goes earlier in the alphabet, with at least one repeat and one climb |
 | Escalator | Never goes later in the alphabet, with at least one repeat and one drop |
-| Almost Home | The first and last letters are next to each other in the alphabet |
 | A to Z | Contains both A and Z |
-| Head of the Line | Starts with A |
 | Grand Finale | Ends with Z |
 
 **Vowels**
@@ -313,7 +310,6 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Lone Consonant | Exactly four vowels |
 | Vowel Collector | Has three or more different vowels |
 | Open Door | Starts and ends with a vowel |
-| Tongue Twister | Five different letters, none of them a vowel |
 | Y Not | Has a Y and none of A, E, I, O, U |
 
 **Themes**
@@ -321,7 +317,6 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Badge | Rule |
 |---|---|
 | Hugs and Kisses | Contains XO or OX |
-| Lonely Q | Has a Q but no U |
 | Quite Right | Has a Q followed by a U |
 | Hole in One | Only letters with a closed loop: A, B, D, O, P, Q, R |
 | Still Water | Only letters that mirror top to bottom: B, C, D, E, H, I, K, O, X |
@@ -331,7 +326,6 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Royal Flush | A, K, Q, J and T, in any order |
 | Face Cards | Only A, K, Q, J, T |
 | Tic-Tac-Toe | Only X and O |
-| Vitamins | Only A, B, C, D, E, K |
 | One Size Fits All | Only S, M, L, X |
 | Which Way | Only N, S, E, W |
 | Player One | Only W, A, S, D |
@@ -342,10 +336,8 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 |---|---|
 | Easy Street | Only the letters people guess first: R, S, T, L, N, E |
 | Hard Mode | Only J, Q, X, Z, V, K, W, Y, B, P |
-| High Stakes | Has three or more of J, Q, X, Z, counting repeats |
 | Even Stevens | Every letter is even in the alphabet (B, D, F...) |
 | Odd Squad | Every letter is odd in the alphabet (A, C, E...) |
-| Balancing Act | The first two letters add up to the same as the last two |
 | Century Club | Alphabet sum is 100 |
 
 **Jackpots (one exact roll each)**
@@ -370,20 +362,20 @@ Each badge has a name, emoji, one-line rule, the tiles it highlights, and its po
 
 **Edits.** One edit is a wrong letter, a missing letter, an extra letter, or two side-by-side letters swapped. Two edits is any two of those in turn. Real Word, Typo and Autocorrect never overlap; a roll gets only the closest. The closer the roll, the more EP, and Real Word is always worth more than Typo, Fat Finger and Swapped put together. A test enforces this.
 
-Typo badges name the word they found, as in "Did you mean QUEEN?". If several are equally close, the most common wins, then the first alphabetically. That word joins the poem bank.
+Typo badges name the word they found, as in "Did you mean QUEEN?". A roll never names two: Swapped's word comes first, then Fat Finger's, then Typo's. If several are equally close, the most common wins, then the first alphabetically. That word joins the poem bank.
 
 **Blocked and excluded words**
 
 - **Blocked** terms are slurs, including shortened and alternate spellings that fit in five letters. A roll containing one can't happen. This is deliberately strict, so a few innocent words that contain a slur, such as NIGHT and SPICE, can't be rolled either. **(call)**
-- **Excluded** words can appear as letters but never count as words, targets or poem words: terms for sexual violence, and words that are only offensive in some uses. Ordinary swearing stays in, in keeping with Text Speak. **(call)**
+- **Excluded** words can appear as letters but never count as words, targets or poem words: terms for sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing stays in, in keeping with Text Speak. **(call)**
 - Both lists are stored in the repo in ROT13 so they aren't readable at a glance, and the site ships the blocked list only as number codes.
 - The lists are checked in the adversarial review before release. Later changes need a new ruleset version.
 
 ## Poem **(call, except the idea itself)**
 
 - After the reveal, "Write a poem" opens a word bank, and you tap words to add them in order.
-- The bank holds each earned badge's poem words (three to six per badge, including parts of its name), plus every valid word of two or more letters found in order in the roll. Each can be used once.
-- Small linking words (a, the, and, of, to, in, on, is, my, you, I, we, not) are always there and reusable, as are a comma, dash and full stop.
+- The bank holds each earned badge's poem words (three to six per badge, including parts of its name), plus every valid word of two or more letters found in order in the roll. Each can be used once. Words from the roll always show, with 12 of the others dealt at a time; the player can deal new ones or show them all.
+- Small linking words (a, the, and, of, to, in, on, is, my, you, I, we, not, with, for, but, it, be, that, are, your, so) are always there and reusable, as are a comma, dash and full stop.
 - Up to 12 words. No typing, so shared poems can only contain words we ship.
 - It can be edited until the next UTC day, then stays with that roll in History.
 
@@ -391,19 +383,21 @@ Typo badges name the word they found, as in "Did you mean QUEEN?". If several ar
 
 Hash routes, so it works on any static host.
 
-- **Today, before rolling:** five "?" tiles, a one-line pitch, Generate, and your best roll so far.
+- **Today, before rolling:** five "?" tiles, a one-line pitch, Roll, your best roll so far, your collection progress and your last roll. New players see an example roll instead.
 - **Today, after rolling:**
 
 ```
               [ Q U E E N ]
-            MYTHIC · TOP 0.14%
-                629,749 EP
-          Lifetime EP: 675,204
+            MYTHIC · TOP 0.13%
+                595,221 EP
+            You spelled QUEEN.
+        1 new badge. 73 of 192 found.
+          Lifetime EP: 640,676
       [ Share ]     [ Write a poem ]
           Next roll in 5h 08m 58s
 
               BADGE BREAKDOWN
- 🤴 ROYAL COURT    EPIC  NEW   +465,228 EP
+ 🤴 ROYAL COURT    EPIC  NEW   +430,126 EP
     Your roll is hiding a title, like KING or DUKE.
     [Q][U][E][E][N]
 ```
@@ -413,14 +407,14 @@ Hash routes, so it works on any static host.
 - **About:** how to play, what the tiers mean, and a line crediting RNGdle as the inspiration. Nothing about how the site works inside.
 - **Settings:** light, dark or system theme.
 
-**Reveal:** letters lock left to right over about six seconds, then badges appear from lowest to highest EP while the total counts up. Tier, percentile and buttons come last. Skip is always available. With reduced motion turned on, the result appears at once.
+**Reveal:** letters lock left to right over about six seconds, and each letter's badge is awarded as it locks. If the roll holds a word, its tiles react. The other badges then appear from lowest to highest EP while the total counts up. Tier, percentile, nearest word and buttons come last. Letter badges share one "Your letters" card at the bottom of the list. Skip is always available. With reduced motion turned on, the result appears at once.
 
-**Share** uses the device share sheet on phones and copies to the clipboard elsewhere. It follows the shape of the RNGdle share the owner supplied, with the top three badges by EP:
+**Share** uses the device share sheet on phones and copies to the clipboard elsewhere. It follows the shape of the RNGdle share the owner supplied, with the top three badges by EP. Letter badges are used only if there are fewer than three others. Unless the roll is a real word, a line under the tier says how close it came, like "Two slips from PICKS":
 
 ```
 RLGdle 🎲 QUEEN
 
-🟥 MYTHIC • Top 0.14%
+🟥 MYTHIC • Top 0.13%
 
 🟪 🤴 Royal Court
 🟪 👑 Real Word
@@ -429,7 +423,7 @@ RLGdle 🎲 QUEEN
 
 "the queen is not in"
 
-629,749 EP
+595,221 EP
 https://dermers.github.io/rlgdle/
 ```
 
@@ -445,6 +439,17 @@ Square colors, from Scrap to Mythic: ⬛ ⬜ 🟩 🟦 🟪 🟧 🟥. With no p
 - `SaveStore` loads and commits rolls and poems. The version here uses `localStorage`. An account version would replace it.
 - Scoring is pure code with no browser dependencies, so a server can run the same rules.
 - Saves have a schema version. Each roll records its day, letters, total EP, tier, percentile, ruleset version, and each badge's ID and EP. Old results can then be shown in full after the badges change, without shipping old data.
+
+## Changes made in review
+
+All **(call)**, made after the adversarial and collaborative reviews. The reasons are in the review record.
+
+- Eight badges that repeated others are gone: Tongue Twister, Lonely Q, High Stakes, Almost Home, Balancing Act, Head of the Line, Hexed and Vitamins.
+- Backwords, Happening Now, Hopscotch, Petting Zoo and Stargazer have new rules, so Real Word is worth more than every other badge in its group and one word is rarely paid for twice.
+- Rarer Finds badges can still be worth more than Real Word by themselves. That follows from the EP formula.
+- The button says Roll. The result and the share text say how close the roll came to a word.
+- Letter badges are awarded as the letters lock.
+- Poems have nine more linking words, and are dealt a hand of words.
 
 ## Repository (ICM)
 
