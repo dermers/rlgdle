@@ -2,11 +2,40 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#dfe7e3" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0c1719" />
+    <script>
+      // Applies a chosen theme before first paint. src/ui/theme.ts does the rest.
+      try {
+        const theme = localStorage.getItem('rlgdle.theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = theme;
+          for (const meta of document.querySelectorAll('meta[name="theme-color"]')) {
+            meta.content = theme === 'dark' ? '#0c1719' : '#dfe7e3';
+          }
+        }
+      } catch {}
+    </script>
     <title>RLGdle</title>
+    <meta name="description" content="Roll five random letters once a day. Find words and patterns, collect badges and write a tiny poem." />
+    <link rel="icon" type="image/svg+xml" href="%BASE_URL%favicon.svg" />
+    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="RLGdle" />
+    <meta property="og:title" content="RLGdle" />
+    <meta property="og:description" content="Five letters. One roll a day. What will you spell?" />
+    <meta property="og:url" content="https://dermers.github.io/rlgdle/" />
+    <meta property="og:image" content="https://dermers.github.io/rlgdle/social.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Five face-down letter tiles, each marked with a question mark, above the name RLGdle." />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript>RLGdle needs JavaScript to roll your letters.</noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
