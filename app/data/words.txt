@@ -420,7 +420,6 @@ amyl
 amyls
 an
 ana
-anal
 anas
 ancon
 and
@@ -481,7 +480,6 @@ antra
 antre
 ants
 antsy
-anus
 anvil
 any
 aorta
@@ -1310,7 +1308,6 @@ bond
 bonds
 bone
 boned
-boner
 bones
 boney
 bong
@@ -1324,8 +1321,6 @@ bonus
 bony
 bonze
 boo
-boob
-boobs
 booby
 booed
 boogy
@@ -2265,7 +2260,6 @@ conto
 conus
 cony
 coo
-cooch
 cooed
 cooee
 cooer
@@ -2277,7 +2271,6 @@ cooks
 cooky
 cool
 cools
-cooly
 coomb
 coop
 coops
@@ -2508,7 +2501,6 @@ culpa
 cult
 culti
 cults
-cum
 cumin
 cup
 cupel
@@ -2883,7 +2875,6 @@ diked
 diker
 dikes
 dikey
-dildo
 dill
 dills
 dilly
@@ -3716,7 +3707,6 @@ fanes
 fang
 fanga
 fangs
-fanny
 fano
 fanon
 fanos
@@ -4583,8 +4573,6 @@ ginny
 gins
 gip
 gipon
-gips
-gipsy
 gird
 girds
 girl
@@ -4728,7 +4716,6 @@ golf
 golfs
 golly
 gombo
-gonad
 gone
 gonef
 goner
@@ -5406,7 +5393,6 @@ horas
 horde
 horn
 horns
-horny
 horse
 horst
 horsy
@@ -5519,7 +5505,6 @@ hyena
 hying
 hyla
 hylas
-hymen
 hymn
 hymns
 hyoid
@@ -5859,8 +5844,6 @@ jinni
 jinns
 jins
 jinx
-jism
-jisms
 jive
 jived
 jiver
@@ -6326,7 +6309,6 @@ la
 laari
 lab
 label
-labia
 labor
 labra
 labs
@@ -6584,7 +6566,6 @@ lexes
 lexis
 ley
 leys
-lez
 li
 liana
 liane
@@ -6670,7 +6651,6 @@ liner
 lines
 liney
 ling
-linga
 lingo
 lings
 lingy
@@ -8243,8 +8223,6 @@ ore
 oread
 ores
 organ
-orgic
-orgy
 oribi
 oriel
 orle
@@ -8608,9 +8586,7 @@ penal
 pence
 pend
 pends
-penes
 pengo
-penis
 penna
 penne
 penni
@@ -8745,8 +8721,6 @@ pilus
 pily
 pima
 pimas
-pimp
-pimps
 pin
 pina
 pinas
@@ -8968,10 +8942,6 @@ porgy
 pork
 porks
 porky
-porn
-porno
-porns
-porny
 port
 ports
 pose
@@ -9110,9 +9080,6 @@ psoas
 psst
 psych
 pub
-pubes
-pubic
-pubis
 pubs
 puce
 puces
@@ -9203,7 +9170,6 @@ puses
 push
 pushy
 puss
-pussy
 put
 puton
 puts
@@ -9487,8 +9453,6 @@ reck
 recks
 recon
 recs
-recta
-recti
 recto
 recur
 recut
@@ -10255,7 +10219,6 @@ sells
 sels
 selva
 seme
-semen
 semes
 semi
 semis
@@ -10316,13 +10279,7 @@ sewed
 sewer
 sewn
 sews
-sex
-sexed
-sexes
-sext
 sexto
-sexts
-sexy
 sh
 sha
 shack
@@ -10755,8 +10712,6 @@ smoky
 smolt
 smote
 smug
-smut
-smuts
 snack
 snafu
 snag
@@ -11000,7 +10955,6 @@ spell
 spelt
 spend
 spent
-sperm
 spew
 spews
 spied
@@ -11813,7 +11767,6 @@ tirls
 tiro
 tiros
 tis
-tit
 titan
 titer
 tithe
@@ -11821,8 +11774,6 @@ titi
 titis
 title
 titre
-tits
-titty
 tivy
 tizzy
 to
@@ -12341,7 +12292,6 @@ uns
 unsay
 unset
 unsew
-unsex
 untie
 until
 unto
@@ -12410,7 +12360,6 @@ usury
 ut
 uta
 utas
-uteri
 utile
 uts
 utter
@@ -12672,7 +12621,6 @@ vugh
 vughs
 vugs
 vulgo
-vulva
 vying
 wab
 wabs
@@ -13334,9 +13282,7 @@ yom
 yomim
 yon
 yond
-yoni
 yonic
-yonis
 yore
 yores
 you

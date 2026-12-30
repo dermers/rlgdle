@@ -33,7 +33,7 @@ npm run test:e2e
 
 ## Ruleset version
 
-`RULESET_VERSION` lives in `app/src/game/`. After the first release, raise it when a change can alter which rolls are allowed or how any roll scores:
+`RULESET_VERSION` lives in `app/src/game/index.ts`. After the first release, raise it when a change can alter which rolls are allowed or how any roll scores:
 
 - a badge added, removed or changed
 - a word, blocked or excluded list change
@@ -55,6 +55,16 @@ The interfaces are in `app/src/play/types.ts`.
 - Screens and play logic use only these interfaces.
 - `game` has no browser dependencies, so a server can run the same rules, including the blocked check.
 - Decide in design what happens to rolls already saved on a device.
+
+Swapping the two interfaces is not enough on its own. A server also changes these:
+
+- **Rolling and saving.** Today the browser scores the roll, then hands the result to `commitRoll`, EP included. A leaderboard can't trust that. The server must roll, score and save in one step, so replace `rollToday()`, which already returns `{ record, fresh }`.
+- **Errors.** `PlayError` has only `offline` and `storage`, and the storage message blames the browser. Being signed out or refused needs its own code and wording.
+- **Poems.** The server must run `isAllowedPoem` too. It is in `play/poem.ts` and runs in Node.
+- **Changing user.** Screens keep the save and the current reveal in memory. Remount `App` with a `key` when someone signs in or out.
+- **Old tabs.** A server with newer rules can send badges an open tab doesn't know. Take their tier from the saved EP with `earnedTier`.
+- **Local-only details.** `recovered` and `schema: 1` describe the save on a device, not an account.
+- **New features.** Accounts and the leaderboard need interfaces of their own.
 
 ## Deployment
 

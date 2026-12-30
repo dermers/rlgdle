@@ -6,7 +6,10 @@ export interface Ranking {
   tiers: [lowestEp: number, tier: Tier][];
 }
 
-/** The largest share of rolls, in percent, that each tier reaches down to. */
+/**
+ * The largest share of rolls, in percent, that each tier reaches down to.
+ * The table on the About page (src/ui/screens/About.tsx) repeats these and the ones in `badgeTier`.
+ */
 const TOP_TIERS: [percent: number, tier: Tier][] = [
   [1, 'mythic'],
   [5, 'legendary'],
@@ -78,7 +81,7 @@ export function rankRoll(ranking: Ranking, ep: number): { tier: Tier; percentile
   return { tier, percentile: { side, percent } };
 }
 
-/** A badge's tier goes by how likely it is, not by rank. */
+/** A badge's tier goes by how likely it is, not by rank. The About page repeats these numbers. */
 export function badgeTier(probability: number): Tier {
   if (probability > 0.1) return 'common';
   if (probability >= 0.01) return 'uncommon';

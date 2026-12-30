@@ -16,7 +16,7 @@ export const ORDER_BADGES = defineBadges('order', [
   {
     name: 'Neighbors',
     emoji: '🏘️',
-    rule: 'Two letters side by side are also next to each other in the alphabet.',
+    rule: 'Two side-by-side letters are alphabet neighbors, like DE or ON.',
     poem: 'neighbors fence borrow sugar wave',
     ...alphabetRun(2),
   },
@@ -79,14 +79,14 @@ export const ORDER_BADGES = defineBadges('order', [
   {
     name: 'Zigzag',
     emoji: '⚡',
-    rule: 'Your letters keep switching between going later and earlier in the alphabet.',
+    rule: 'Your letters go up, down, up, down the alphabet (or down first).',
     poem: 'zigzag lightning sideways swerve spark',
     test: ({ steps: [a, b, c, d] }) => a! * b! < 0 && b! * c! < 0 && c! * d! < 0,
   },
   {
     name: 'Inchworm',
     emoji: '🐛',
-    rule: 'Each letter matches the one before or sits right next to it in the alphabet, but not all five match.',
+    rule: 'Every step is at most one letter, like AABCB. Five of a kind doesn’t count.',
     poem: 'inchworm wiggle crawl slow leafy',
     test: ({ steps }) =>
       steps.every((step) => Math.abs(step) <= 1) && steps.some((step) => step !== 0),
@@ -125,28 +125,12 @@ export const ORDER_BADGES = defineBadges('order', [
       steps.every((step) => step <= 0) && steps.includes(0) && steps.some((step) => step < 0),
   },
   {
-    name: 'Almost Home',
-    emoji: '🏡',
-    rule: 'Your first and last letters are next to each other in the alphabet.',
-    poem: 'almost home porch lantern doorstep',
-    test: ({ letters }) => Math.abs(letters[0]! - letters[4]!) === 1,
-    tiles: () => [0, 4],
-  },
-  {
     name: 'A to Z',
     emoji: '📖',
     rule: 'You have both an A and a Z.',
     poem: 'dictionary everything between chapter vast',
     test: ({ letters }) => letters.includes(A) && letters.includes(Z),
     tiles: (roll) => tilesWhere(roll, (letter) => letter === A || letter === Z),
-  },
-  {
-    name: 'Head of the Line',
-    emoji: '🚶',
-    rule: 'Your roll starts with A.',
-    poem: 'head line eager early elbows',
-    test: ({ letters }) => letters[0] === A,
-    tiles: () => [0],
   },
   {
     name: 'Grand Finale',

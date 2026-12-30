@@ -1,19 +1,54 @@
 import { describe, expect, it } from 'vitest';
 import { BADGES } from '../../src/game';
+import { CATALOG } from '../../src/game/badges';
+import { defineBadges } from '../../src/game/badges/definition';
 import { WORD_LISTS } from '../../src/game/badges/wordLists';
+import { describeBadge } from '../../src/game/score';
 import { blockedTerms, excludedWords } from './support';
 
 describe('catalog', () => {
-  it('has unique IDs made from the badge names, and unique emoji', () => {
-    for (const info of BADGES) {
-      expect(info.id).toBe(info.name.toLowerCase().replaceAll(' ', '-'));
+  it('has unique IDs, names and emoji', () => {
+    for (const key of ['id', 'name', 'emoji'] as const) {
+      expect(new Set(BADGES.map((info) => info[key])).size, key).toBe(BADGES.length);
     }
-    expect(new Set(BADGES.map((info) => info.id)).size).toBe(BADGES.length);
-    expect(new Set(BADGES.map((info) => info.emoji)).size).toBe(BADGES.length);
   });
 
-  it('explains each badge in one sentence', () => {
-    for (const { id, rule } of BADGES) expect(rule, id).toMatch(/^[A-Z][^.!?]+\.$/);
+  it('makes an ID from the name unless the badge has a fixed one', () => {
+    const plain = { emoji: '👑', rule: 'A rule.', poem: 'one two three', test: () => true };
+    const [named, renamed] = defineBadges('words', [
+      { ...plain, name: 'Real Word' },
+      { ...plain, name: 'Proper Word', id: 'real-word' },
+    ]);
+    expect(named?.id).toBe('real-word');
+    expect(renamed).toMatchObject({ id: 'real-word', name: 'Proper Word' });
+  });
+
+  it('explains each badge in one or two short sentences', () => {
+    for (const { id, rule } of BADGES) {
+      expect(rule, id).toMatch(/^[A-Z][^.!?]+\.( [A-Z][^.!?]+\.)?$/);
+      expect(rule, id).not.toContain("'");
+    }
+  });
+
+  it('says so when a badge has no odds yet', () => {
+    const [badge] = CATALOG;
+    expect(() => describeBadge(badge!, { allowed: 100, counts: {} })).toThrow(
+      'No odds for "real-word". Run "npm run data".',
+    );
+    expect(describeBadge(badge!, { allowed: 100, counts: { 'real-word': 2 } })).toMatchObject({
+      ep: 5000,
+      probability: 0.02,
+      tier: 'uncommon',
+    });
+  });
+
+  it('never talks about cheating or how the site works', () => {
+    // The browser tests look for the same words on every page.
+    const forbidden = /localStorage|server|private window|cheat|lock/i;
+    const problems = BADGES.filter(({ name, rule, poemWords }) =>
+      forbidden.test([name, rule, ...poemWords].join(' ')),
+    );
+    expect(problems.map((info) => info.id)).toEqual([]);
   });
 
   it('gives each badge three to six different lowercase poem words', () => {
@@ -60,6 +95,11 @@ describe('catalog', () => {
     expect(WORD_LISTS.states).toHaveLength(50);
     expect(WORD_LISTS.animals.length).toBeGreaterThanOrEqual(25);
     expect(WORD_LISTS.foods.length).toBeGreaterThanOrEqual(25);
+  });
+
+  it('keeps birds, bugs and sea life out of the four-legged animals', () => {
+    const { animals, birds, bugs, seaLife } = WORD_LISTS;
+    expect(animals.filter((animal) => [...birds, ...bugs, ...seaLife].includes(animal))).toEqual([]);
   });
 
   it('keeps blocked terms and excluded words out of names and poem words', () => {

@@ -7,7 +7,7 @@ import { createDictionary } from './dictionary';
 import { createGuard, drawLetters, secureRandom } from './guard';
 import { toNumbers } from './letters';
 import { badgeTier, type Ranking } from './ranking';
-import { badgeEp, scoreWith, type Rules } from './score';
+import { describeBadge, scoreWith, type Rules } from './score';
 import type { BadgeInfo, ScoredRoll } from './types';
 
 export type * from './types';
@@ -16,25 +16,7 @@ export { secureRandom };
 /** Raise this whenever a released rule, badge or word list changes. Saved rolls record it. */
 export const RULESET_VERSION = 1;
 
-const counts: Record<string, number> = odds.counts;
-
-export const BADGES: readonly BadgeInfo[] = CATALOG.map(
-  ({ id, name, emoji, group, rule, poemWords }) => {
-    const count = counts[id]!;
-    const probability = count / odds.allowed;
-    return {
-      id,
-      name,
-      emoji,
-      group,
-      rule,
-      poemWords,
-      tier: badgeTier(probability),
-      ep: badgeEp(count, odds.allowed),
-      probability,
-    };
-  },
-);
+export const BADGES: readonly BadgeInfo[] = CATALOG.map((badge) => describeBadge(badge, odds));
 
 const badgesById = new Map(BADGES.map((badge) => [badge.id, badge]));
 
@@ -45,8 +27,9 @@ export const badgeById = (id: string): BadgeInfo | undefined => badgesById.get(i
 export const earnedTier = (ep: number): BadgeInfo['tier'] => badgeTier(100 / ep);
 
 /** The five numbers behind a badge that adds letters up, or undefined for any other badge. */
-export function letterValues(_badgeId: string, _letters: string): number[] | undefined {
-  return undefined; // Filled in with the value badges.
+export function letterValues(badgeId: string, letters: string): number[] | undefined {
+  const valueOf = CATALOG.find((badge) => badge.id === badgeId)?.letterValue;
+  return valueOf && toNumbers(letters).map(valueOf);
 }
 
 let rules: Rules | undefined;

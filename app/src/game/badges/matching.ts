@@ -37,9 +37,11 @@ const mirroredFours = ({ letters }: RollContext) =>
       letters[start] === letters[start + 3] && letters[start + 1] === letters[start + 2],
   );
 
-/** Where a letter appears again two tiles later. */
+/** Where a letter appears again two tiles later, with a different one between. */
 const hopStarts = ({ letters }: RollContext) =>
-  [0, 1, 2].filter((start) => letters[start] === letters[start + 2]);
+  [0, 1, 2].filter(
+    (start) => letters[start] === letters[start + 2] && letters[start] !== letters[start + 1],
+  );
 
 const Z = letterNumber('Z');
 
@@ -138,7 +140,7 @@ export const MATCHING_BADGES = defineBadges('matching', [
   {
     name: 'Chorus',
     emoji: '🎸',
-    rule: 'The same two letters come up twice in the same order, like ABCAB.',
+    rule: 'The same two letters, side by side, show up twice, like ABCAB.',
     poem: 'chorus guitar crowd repeat sing',
     test: (roll) => chorusStarts(roll) !== undefined,
     tiles: (roll) => tilesCovering(chorusStarts(roll)!, 2),
@@ -162,7 +164,7 @@ export const MATCHING_BADGES = defineBadges('matching', [
   {
     name: 'Hopscotch',
     emoji: '🦘',
-    rule: 'A letter comes back after skipping one tile, like the A in ABA.',
+    rule: 'Two matching letters have a different letter between them, like ABA.',
     poem: 'hopscotch skip chalk sidewalk leap',
     test: (roll) => hopStarts(roll).length > 0,
     tiles: (roll) => {
