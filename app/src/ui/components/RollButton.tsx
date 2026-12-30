@@ -6,14 +6,14 @@ const PROBLEMS = {
   storage: 'Your browser is blocking saved data, so your roll can’t be kept. Allow it and try again.',
 };
 
-export function GenerateButton({ game }: { game: Game }) {
+export function RollButton({ game }: { game: Game }) {
   const rolling = game.phase === 'rolling';
   return (
-    <div className="generate-area">
+    <div className="roll-button-area">
       <button
         ref={handOffFocus}
         type="button"
-        className="generate"
+        className="roll-button"
         aria-disabled={rolling}
         data-takes-focus
         onClick={() => void game.roll()}

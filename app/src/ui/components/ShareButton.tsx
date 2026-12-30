@@ -4,7 +4,14 @@ import { shareRoll } from '../share';
 import { Icon } from './Icon';
 import { Modal } from './Modal';
 
-export function ShareButton({ record, notify }: { record: RollRecord; notify: (message: string) => void }) {
+interface ShareButtonProps {
+  record: RollRecord;
+  /** Whether it is the main thing to do next. */
+  main: boolean;
+  notify: (message: string) => void;
+}
+
+export function ShareButton({ record, main, notify }: ShareButtonProps) {
   const [manual, setManual] = useState<string>();
 
   const share = async () => {
@@ -16,7 +23,7 @@ export function ShareButton({ record, notify }: { record: RollRecord; notify: (m
 
   return (
     <>
-      <button type="button" className="button button-main" onClick={() => void share()}>
+      <button type="button" className={`button ${main ? 'button-main' : ''}`} onClick={() => void share()}>
         <Icon name="share" />
         Share
       </button>

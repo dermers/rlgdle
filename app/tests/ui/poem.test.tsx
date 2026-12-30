@@ -158,6 +158,6 @@ describe('poem editor', () => {
     await press('Save');
     expect(save.rolls()[0]!.poem).toEqual([]);
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(button(/^(Generate|Roll)$/)).toBeTruthy();
+    expect(button('Roll')).toBeTruthy();
   });
 });

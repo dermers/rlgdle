@@ -51,7 +51,7 @@
 }
 
 /* One long tile. Pressing it pushes it into its back. */
-.generate {
+.roll-button {
   --lift: 0.6rem;
   min-width: min(17rem, 100%);
   margin-bottom: var(--lift);
@@ -95,7 +95,7 @@
   }
 }
 
-.generate-area {
+.roll-button-area {
   display: grid;
   justify-items: center;
   gap: 0.75rem;
@@ -217,12 +217,12 @@ progress {
   .segmented-options label:has(:checked) {
     outline: 2px solid Highlight;
   }
-  .generate,
+  .roll-button,
   .tier-chip,
   .new-chip {
     border: 1px solid;
   }
-  :is(.generate, .button)[aria-disabled='true'] {
+  :is(.roll-button, .button)[aria-disabled='true'] {
     color: GrayText;
     border-color: GrayText;
   }

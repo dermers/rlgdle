@@ -141,6 +141,28 @@
   }
 }
 
+/* Text about 1.5 times the usual size or more on a phone, where a third column no longer fits. */
+@media (width < 19rem) {
+  .badge-title,
+  .badge-ep,
+  .badge-body {
+    grid-column: 1 / -1;
+  }
+  .badge {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .badge-body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .badge :is(h3, p) {
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  .badge :is(.badge-chips, .tile-row) {
+    flex-wrap: wrap;
+  }
+}
+
 @media (forced-colors: active) {
   .badge {
     border-color: CanvasText;

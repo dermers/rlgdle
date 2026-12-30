@@ -53,9 +53,9 @@ async function fakeHost(context: BrowserContext, host: Host): Promise<void> {
   );
 }
 
-export const generateButton = (page: Page): Locator => page.getByRole('button', { name: 'Generate' });
+export const rollButton = (page: Page): Locator => page.getByRole('button', { name: 'Roll', exact: true });
 export const skipButton = (page: Page): Locator => page.getByRole('button', { name: 'Skip' });
-export const finishedRoll = (page: Page): Locator => page.getByRole('heading', { name: "Today's roll" });
+export const finishedRoll = (page: Page): Locator => page.getByRole('heading', { name: "Today’s roll" });
 
 /** Where something is on screen. */
 export async function boxOf(locator: Locator) {
@@ -69,10 +69,10 @@ export async function open(page: Page, name: 'Today' | 'Collection' | 'History' 
   await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name })).toHaveAttribute('aria-current', 'page');
 }
 
-/** Presses Generate and skips to the result. Give letters to choose what is rolled. */
+/** Presses Roll and skips to the result. Give letters to choose what is rolled. */
 export async function roll(page: Page, letters?: string): Promise<string> {
   if (letters) await drawNext(page, letters);
-  await generateButton(page).click();
+  await rollButton(page).click();
   return finish(page);
 }
 

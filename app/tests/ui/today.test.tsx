@@ -7,7 +7,7 @@ import { fakeSource, fakeStore, record } from './fakes';
 setUpApp();
 
 /** The result view decides the exact label. */
-const ROLL = /^(Generate|Roll)$/;
+const ROLL = 'Roll';
 
 describe('loading Today', () => {
   it('offers a roll when the latest roll is from an earlier day', async () => {
@@ -107,6 +107,12 @@ describe('before rolling', () => {
 });
 
 describe('midnight', () => {
+  it('says a new roll is ready', async () => {
+    await start(fakeSource(`${DAY}T23:59:50Z`), fakeStore([record('QUEEN', DAY)]));
+    await wait(10_500);
+    expect(screen.getByRole('status').textContent).toBe('A new roll is ready');
+  });
+
   it('counts down, offers a new roll and closes the poem editor', async () => {
     await start(fakeSource(`${DAY}T23:59:50Z`), fakeStore([record('QUEEN', DAY)]));
     expect(screen.getByRole('timer').textContent).toBe('0h 00m 10s');
@@ -119,7 +125,7 @@ describe('midnight', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.queryByRole('button', { name: /poem/ })).toBeNull();
     expect(button(ROLL)).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toBe('A new roll is ready');
+    expect(screen.getByRole('status').textContent).toBe('It’s a new day, so this poem stays as it is.');
     expect(document.activeElement?.textContent).toBe('Your last roll');
     // The old result can still be read until the next roll.
     expect(screen.getByRole('img', { name: 'Q U E E N' })).toBeTruthy();

@@ -55,7 +55,7 @@ describe('other pages', () => {
   it('leaves the last announcement behind when the page changes', async () => {
     preferReducedMotion();
     await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
-    await press(/^(Generate|Roll)$/);
+    await press('Roll');
     expect(screen.getByRole('status').textContent).toContain('You rolled');
     await goTo('#/collection');
     expect(screen.getByRole('status').textContent).toBe('');

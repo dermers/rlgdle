@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { secureRandom, type ScoredRoll } from '../../game';
+import { canStillSpell, secureRandom, type ScoredRoll } from '../../game';
 import { splitBadges, wordMoment } from '../result';
 import { badgeTier, isBigTier } from '../tiers';
 import { revealFrames } from './frames';
@@ -19,8 +19,8 @@ export function useReveal(roll: ScoredRoll, playing: boolean, onFinish: () => vo
         patterns: patterns.length,
         wordLength: wordMoment(roll).length,
         bigFinish: isBigTier(badgeTier(patterns[0])),
-        // Waiting on a way to ask src/game whether four letters can still become an everyday word.
-        longLastSpin: false,
+        // Judged from the letters already on show, so it gives nothing away.
+        longLastSpin: canStillSpell(roll.letters.slice(0, 4)),
       }),
     };
   });

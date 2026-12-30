@@ -13,7 +13,7 @@ import { BadgeCard } from './BadgeCard';
 import { Celebration } from './Celebration';
 import { Countdown } from './Countdown';
 import { CountUp } from './CountUp';
-import { GenerateButton } from './GenerateButton';
+import { RollButton } from './RollButton';
 import { Icon } from './Icon';
 import { LettersCard } from './LettersCard';
 import { PoemEditor } from './PoemEditor';
@@ -46,6 +46,7 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
   const joined = word.length === record.letters.length && reveal.word !== 'waiting';
   const verified = !expired && game.clock !== undefined;
   const heading = useRef<HTMLHeadingElement>(null);
+  const [writing, setWriting] = useState(false);
 
   // A second roll can start from further down the page.
   useEffect(() => {
@@ -54,10 +55,10 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
 
   useEffect(() => {
     if (!expired) return;
-    notify('A new roll is ready');
+    notify(writing ? 'It’s a new day, so this poem stays as it is.' : 'A new roll is ready');
     // The poem editor may have just closed, leaving focus nowhere.
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
-  }, [expired, notify]);
+  }, [expired, writing, notify]);
 
   return (
     <div className="roll" data-tier={playing ? undefined : record.tier} data-played={played} data-joined={joined}>
@@ -106,7 +107,16 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
       </div>
 
       <div className="roll-after">
-        <RollActions game={game} record={record} editable={verified} playing={playing} played={played} notify={notify} />
+        <RollActions
+          game={game}
+          record={record}
+          editable={verified}
+          playing={playing}
+          played={played}
+          writing={writing}
+          setWriting={setWriting}
+          notify={notify}
+        />
         <div className="reserved" inert={playing} aria-hidden={playing || undefined}>
           <Progress save={game.save} record={record} fresh={fresh.size} playing={playing} />
           <NextRoll game={game} record={record} expired={expired} playing={playing} />
@@ -170,12 +180,14 @@ interface RollActionsProps {
   editable: boolean;
   playing: boolean;
   played: boolean;
+  /** The poem editor is open. */
+  writing: boolean;
+  setWriting: (writing: boolean) => void;
   notify: (message: string) => void;
 }
 
 /** Share and the poem. Their space is kept during the reveal, and Skip sits in it until they appear. */
-function RollActions({ game, record, editable, playing, played, notify }: RollActionsProps) {
-  const [writing, setWriting] = useState(false);
+function RollActions({ game, record, editable, playing, played, writing, setWriting, notify }: RollActionsProps) {
   const [draft, setDraft] = useState<string[]>();
   const [ready, setReady] = useState(!played);
   const actions = useRef<HTMLDivElement>(null);
@@ -203,7 +215,7 @@ function RollActions({ game, record, editable, playing, played, notify }: RollAc
     notify(poem.length > 0 ? 'Poem saved' : 'Poem removed');
   };
 
-  const share = <ShareButton key="share" record={record} notify={notify} />;
+  const share = <ShareButton key="share" record={record} main={hasPoem || !editable} notify={notify} />;
   const write = editable && (
     <button key="write" type="button" className={`button ${hasPoem ? '' : 'button-main'}`} onClick={() => setWriting(true)}>
       <Icon name="poem" />
@@ -269,14 +281,14 @@ function NextRoll({ game, record, expired, playing }: { game: Game; record: Roll
     return (
       <div className="new-day">
         <p>It’s a new day. Your next roll is ready.</p>
-        <GenerateButton game={game} />
+        <RollButton game={game} />
       </div>
     );
   }
   if (game.clock) return <Countdown clock={game.clock} onZero={refresh} />;
   return (
     <p className="countdown">
-      This roll is from {formatDay(record.day)}. Can’t check for a new roll right now.{' '}
+      This roll is from {formatDay(record.day)}. Can’t check for a new roll. Check your connection.{' '}
       <button type="button" className="link" onClick={refresh}>
         Check again
       </button>

@@ -52,6 +52,13 @@ export function scoreRoll(letters: string): ScoredRoll {
   return scoreWith(rules, letters);
 }
 
+/** Whether an everyday five-letter word starts with these four letters. */
+export function canStillSpell(firstFour: string): boolean {
+  rules ??= loadRules();
+  const start = firstFour.toLowerCase();
+  return rules.dictionary.everyday.some((word) => word.length === 5 && word.startsWith(start));
+}
+
 const isBlocked = createGuard(dictionaryData.blocked);
 
 /** Whether text of any length has a blocked term in it. Anything but a letter breaks up the text. */

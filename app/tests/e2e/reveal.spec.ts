@@ -1,5 +1,5 @@
 import type { Page } from '@playwright/test';
-import { boxOf, expect, finishedRoll, generateButton, open, savedRolls, shownLetters, skipButton, test } from './support';
+import { boxOf, expect, finishedRoll, rollButton, open, savedRolls, shownLetters, skipButton, test } from './support';
 
 interface Frame {
   letters: string;
@@ -23,7 +23,7 @@ test('the whole reveal locks left to right and ends on the saved letters', async
     sample();
     return frames;
   });
-  await generateButton(page).click();
+  await rollButton(page).click();
   await expect(skipButton(page)).toBeVisible();
   const [saved] = await savedRolls(page); // already kept, though the reveal has only begun
   await expect(finishedRoll(page)).toBeVisible({ timeout: 30_000 });
@@ -54,7 +54,7 @@ const interruptions = {
 for (const [name, interrupt] of Object.entries(interruptions)) {
   test(`${name} during the reveal goes to the finished result`, async ({ page }) => {
     await page.goto('./');
-    await generateButton(page).click();
+    await rollButton(page).click();
     await expect(page.locator('.roll-hero [data-state="locked"]').first()).toBeVisible();
     const [saved] = await savedRolls(page);
     await interrupt(page);
@@ -65,11 +65,10 @@ for (const [name, interrupt] of Object.entries(interruptions)) {
   });
 }
 
-test('Skip is centered', async ({ page, browserName }) => {
+test('Skip is centered', async ({ page }) => {
   await page.goto('./');
-  await generateButton(page).click();
+  await rollButton(page).click();
   const { x, width } = await boxOf(skipButton(page));
   const middle = await page.evaluate(() => document.documentElement.clientWidth / 2);
-  test.fail(browserName === 'webkit', 'Skip sits at the left edge in WebKit, because its styles never say where it goes sideways');
   expect(Math.abs(x + width / 2 - middle)).toBeLessThanOrEqual(1);
 });

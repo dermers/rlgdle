@@ -3,6 +3,7 @@ import { createEditTables, markEverydayWords, tableCorrections } from '../../scr
 import {
   badgeById,
   BADGES,
+  canStillSpell,
   containsBlocked,
   letterValues,
   RULESET_VERSION,
@@ -71,6 +72,16 @@ describe('scoreRoll', () => {
 
   it('returns undefined for a badge that no longer exists', () => {
     expect(badgeById('retired-badge')).toBeUndefined();
+  });
+});
+
+describe('canStillSpell', () => {
+  it('knows when a fifth letter could finish an everyday word', () => {
+    expect(canStillSpell('QUEE')).toBe(true);
+    expect(canStillSpell('LEMO')).toBe(true);
+    expect(canStillSpell('XQJZ')).toBe(false);
+    // AALII is a word, but not an everyday one.
+    expect(canStillSpell('AALI')).toBe(false);
   });
 });
 

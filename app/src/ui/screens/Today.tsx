@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { BADGES, scoreRoll, type ScoredRoll } from '../../game';
 import { badgesFound, bestRoll, topBadges, type DayKey, type RollRecord, type Save } from '../../play';
-import { GenerateButton } from '../components/GenerateButton';
+import { RollButton } from '../components/RollButton';
 import { Progress } from '../components/Progress';
 import { RollView } from '../components/RollView';
 import { TierChip } from '../components/TierChip';
@@ -60,7 +60,7 @@ function BeforeRolling({ game }: { game: Game }) {
         <h1 className="pitch">{loading ? 'Finding today’s roll' : 'Five letters. One roll a day.'}</h1>
         {!loading && (
           <>
-            <GenerateButton game={game} />
+            <RollButton game={game} />
             {game.recovered && <p className="notice">We couldn’t read your past rolls, so you’re starting fresh.</p>}
           </>
         )}

@@ -1,5 +1,5 @@
 import { badgeById, type EarnedBadge, type ScoredRoll } from '../game';
-import { poemBank, type DayKey, type RollRecord, type Save } from '../play';
+import { dealHand, poemBank, shuffledBadgeWords, type DayKey, type RollRecord, type Save } from '../play';
 import { formatNumber, plural } from './format';
 
 /** The one-per-letter badges, in tile order, apart from all the others. */
@@ -53,18 +53,13 @@ export function scrapLine(day: DayKey): string {
   return SCRAP_LINES[(Date.parse(`${day}T00:00:00Z`) / 86_400_000) % SCRAP_LINES.length]!;
 }
 
-/** Three words from across the roll's poem words, to show what a poem could use. */
+/** Three words from the hand the poem editor deals first. */
 export function teaserWords(record: RollRecord): string[] {
-  const { words, linking } = poemBank(record);
-  const choices = [...new Set(words)].filter((word) => word.length >= 3 && !linking.includes(word));
+  const { linking } = poemBank(record);
+  const dealt = dealHand(shuffledBadgeWords(record), 0);
+  const choices = dealt.filter((word) => word.length >= 3 && !linking.includes(word));
   // Every roll has letter words, like "papa", so lead with the others when there are enough.
   const own = new Set(splitBadges(record).patterns.flatMap(({ id }) => badgeById(id)?.poemWords ?? []));
   const special = choices.filter((word) => own.has(word));
-  if (special.length >= 3) return spread(special);
-  return spread(choices);
-}
-
-/** Three evenly spaced words, or all of them if there are no more. */
-function spread(words: string[]): string[] {
-  return words.length <= 3 ? words : [0, 1, 2].map((i) => words[Math.floor((i * words.length) / 3)]!);
+  return (special.length >= 3 ? special : choices).slice(0, 3);
 }

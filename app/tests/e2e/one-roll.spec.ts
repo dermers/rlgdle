@@ -1,5 +1,5 @@
 import type { BrowserContext, Page } from '@playwright/test';
-import { DAY_ONE, DAY_TWO, expect, finish, generateButton, open, roll, savedRolls, shownLetters, skipButton, test } from './support';
+import { DAY_ONE, DAY_TWO, expect, finish, rollButton, open, roll, savedRolls, shownLetters, skipButton, test } from './support';
 
 /**
  * Counts how often each tab writes the save. Two tabs that both rolled would still end up agreeing,
@@ -23,14 +23,14 @@ test.describe('one roll a day', () => {
     const letters = await roll(page);
     await page.reload();
     expect(await shownLetters(page)).toBe(letters);
-    await expect(generateButton(page)).toHaveCount(0);
+    await expect(rollButton(page)).toHaveCount(0);
     expect(await savedRolls(page)).toMatchObject([{ day: DAY_ONE, letters }]);
   });
 
   test('a second tab shows the same roll', async ({ page, context }) => {
     const alreadyOpen = await context.newPage();
     await alreadyOpen.goto('./');
-    await expect(generateButton(alreadyOpen)).toBeVisible();
+    await expect(rollButton(alreadyOpen)).toBeVisible();
 
     await page.goto('./');
     const letters = await roll(page);
@@ -39,7 +39,7 @@ test.describe('one roll a day', () => {
 
     for (const tab of [alreadyOpen, openedLater]) {
       expect(await shownLetters(tab)).toBe(letters);
-      await expect(generateButton(tab)).toHaveCount(0);
+      await expect(rollButton(tab)).toHaveCount(0);
     }
   });
 
@@ -68,22 +68,22 @@ test.describe('one roll a day', () => {
       await page.reload();
       expect(await deviceDay()).toBe(day);
       expect(await shownLetters(page)).toBe(letters);
-      await expect(generateButton(page)).toHaveCount(0);
+      await expect(rollButton(page)).toHaveCount(0);
     }
 
     // The device still says yesterday. The host has moved on, and that is enough for a new roll.
     host.setTime(`${DAY_TWO}T12:00:00Z`);
     await page.reload();
-    await expect(generateButton(page)).toBeVisible();
+    await expect(rollButton(page)).toBeVisible();
     expect(await deviceDay()).toBe('2031-03-04');
   });
 
-  test('double-clicking Generate rolls once', async ({ page, context, host }) => {
+  test('double-clicking Roll rolls once', async ({ page, context, host }) => {
     const savesIn = await countSaves(context);
     await page.goto('./');
-    await expect(generateButton(page)).toBeVisible();
+    await expect(rollButton(page)).toBeVisible();
     const release = host.hold(); // so both clicks land before there is a roll
-    await generateButton(page).dblclick();
+    await rollButton(page).dblclick();
     release();
     const letters = await finish(page);
     expect(await savedRolls(page)).toMatchObject([{ letters }]);
@@ -92,15 +92,15 @@ test.describe('one roll a day', () => {
     expect(await shownLetters(page)).toBe(letters);
   });
 
-  test('two tabs pressing Generate at once share one roll', async ({ page, context, host }) => {
+  test('two tabs pressing Roll at once share one roll', async ({ page, context, host }) => {
     const savesIn = await countSaves(context);
     const tabs = [page, await context.newPage()];
     for (const tab of tabs) {
       await tab.goto('./');
-      await expect(generateButton(tab)).toBeVisible();
+      await expect(rollButton(tab)).toBeVisible();
     }
     const release = host.hold();
-    await Promise.all(tabs.map((tab) => generateButton(tab).click()));
+    await Promise.all(tabs.map((tab) => rollButton(tab).click()));
     for (const tab of tabs) await expect(tab.getByRole('button', { name: 'Rolling' })).toBeVisible();
     release();
 
@@ -114,8 +114,8 @@ test.describe('one roll a day', () => {
   test('an unreachable host means no roll until it returns', async ({ page, host }) => {
     await page.goto('./');
     host.setReachable(false);
-    await generateButton(page).click();
-    await expect(page.getByRole('alert')).toHaveText("Can't roll right now. Check your connection and try again.");
+    await rollButton(page).click();
+    await expect(page.getByRole('alert')).toHaveText("Can’t roll right now. Check your connection and try again.");
     await expect(skipButton(page)).toHaveCount(0);
     expect(await savedRolls(page)).toEqual([]);
 

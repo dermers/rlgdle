@@ -1,6 +1,6 @@
 import { AxeBuilder } from '@axe-core/playwright';
 import type { Page } from '@playwright/test';
-import { expect, generateButton, open, roll, test, type Host } from './support';
+import { expect, rollButton, open, roll, test, type Host } from './support';
 
 // These look at finished screens, not at animations.
 test.use({ contextOptions: { reducedMotion: 'reduce' } });
@@ -9,10 +9,10 @@ test.use({ contextOptions: { reducedMotion: 'reduce' } });
 const WEEK = {
   Scrap: 'LZVLO',
   Common: 'TKROV',
-  Uncommon: 'HHODL',
+  Uncommon: 'WAFLE',
   Rare: 'GHKMQ',
   Epic: 'RLZTX',
-  Legendary: 'LEMON',
+  Legendary: 'HOSUE',
   Mythic: 'SHAWN',
 };
 
@@ -29,12 +29,12 @@ async function visitEverything(page: Page, host: Host, check: (screen: string) =
   };
 
   await page.goto('./');
-  await expect(generateButton(page)).toBeVisible();
+  await expect(rollButton(page)).toBeVisible();
   await visit('Today, before rolling');
   await visitOtherRoutes('before rolling');
 
   host.setReachable(false);
-  await generateButton(page).click();
+  await rollButton(page).click();
   await expect(page.getByRole('alert')).not.toBeEmpty();
   await visit('Today, with the host unreachable');
   host.setReachable(true);

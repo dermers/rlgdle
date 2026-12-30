@@ -227,13 +227,6 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.625rem;
-
-  /* Only the first button gets the main color. */
-  .button-main:not(:first-child) {
-    color: var(--text);
-    background: var(--surface-raised);
-    border-color: var(--edge-strong);
-  }
 }
 
 .poem {
@@ -312,6 +305,20 @@
   i:nth-child(3n) {
     background: var(--back);
     box-shadow: 0 0.18rem 0 var(--ivory-2);
+  }
+}
+
+/* Text about 1.5 times the usual size or more on a phone. */
+@media (width < 19rem) {
+  .roll-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .verdict p {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .total {
+    white-space: normal;
   }
 }
 

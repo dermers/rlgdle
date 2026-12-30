@@ -4,7 +4,7 @@ import {
   DAY_ONE,
   DAY_TWO,
   expect,
-  generateButton,
+  rollButton,
   open,
   roll,
   savedRolls,
@@ -24,7 +24,7 @@ test('the next day offers a new roll and closes the old poem', async ({ page, ho
 
   host.setTime(`${DAY_TWO}T00:00:01Z`);
   await page.reload();
-  await expect(generateButton(page)).toBeVisible();
+  await expect(rollButton(page)).toBeVisible();
   await expect(page.getByRole('button', { name: /poem/i })).toHaveCount(0);
 
   expect(await roll(page, 'LEMON')).toBe('LEMON');
@@ -62,7 +62,7 @@ test('the new roll message does not cover Skip', async ({ page, host }) => {
   host.setTime(`${DAY_TWO}T00:00:05Z`);
   await page.clock.pauseAt(`${DAY_TWO}T00:01:00Z`); // stopped, so the message stays up
   await expect(page.getByRole('status')).toHaveText('A new roll is ready');
-  await generateButton(page).click();
+  await rollButton(page).click();
   await expect(skipButton(page)).toBeVisible();
 
   const message = await boxOf(page.locator('.toast')); // hidden from assistive technology, so it has no role
@@ -72,7 +72,6 @@ test('the new roll message does not cover Skip', async ({ page, host }) => {
     skip.x < message.x + message.width &&
     message.y < skip.y + skip.height &&
     skip.y < message.y + message.height;
-  test.fail(true, 'Both sit at the same height, and on desktop the message stops Skip being pressed for about three seconds');
   expect(overlaps).toBe(false);
 });
 
