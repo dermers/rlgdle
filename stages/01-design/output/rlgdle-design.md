@@ -1,6 +1,6 @@
 # RLGdle design
 
-Date: 2026-12-30. Status: awaiting approval.
+Date: 2026-12-30. Status: approved by the owner with notes on 2026-12-30; this version includes the notes.
 
 Items marked **(call)** were decided by Claude, not by the owner. Everything else comes from the owner's messages, screenshot and recording.
 
@@ -27,8 +27,8 @@ Accounts, database, leaderboard, feed, friends, notifications, server-controlled
 ## Anti-goals
 
 - A refresh, second tab, back button or changed device clock gives a second roll.
-- The site claims to be cheat-proof. It isn't, and the About page says so.
-- Badges celebrate slurs.
+- A slur appears on screen, even for a moment during the reveal.
+- The site talks about how it is built. Implementation details, including the limits of the reroll lock, belong only in the repo's docs.
 - It copies RNGdle's name, logo, wording or artwork. The mechanics are the inspiration; the identity is our own.
 
 ## Approaches
@@ -55,6 +55,8 @@ The owner's reply was "front-end only for now", with a server-controlled roll la
 
 - Five letters, A to Z, each equally likely and independent. That is 26^5 = 11,881,376 possible rolls. **(call)**
 - Letters come from `crypto.getRandomValues` with rejection sampling, so there is no modulo bias.
+- **No slurs, ever (owner).** If the letters contain a slur anywhere in order, the whole roll is silently redrawn before it is saved or shown. Nothing on screen reveals this. Redrawing the whole roll, not just the last letter, keeps every allowed roll equally likely. **(call)**
+- The spinning letters in the reveal follow the same rule: the locked letters plus the spinning ones never spell a slur in any frame.
 - The day changes at midnight UTC, matching RNGdle's countdown.
 
 ### Reroll lock
@@ -62,28 +64,30 @@ The owner's reply was "front-end only for now", with a server-controlled roll la
 1. On Generate, take an exclusive lock (Web Locks API) so two tabs can't roll at once.
 2. Get today's date from the web host: a same-origin `HEAD` request with a cache-busting query, reading the `Date` response header. The device clock is never trusted for this.
 3. Re-read the save. If its latest roll is for today or later, show that roll and stop.
-4. Generate the letters, write the complete record to `localStorage`, and read it back to confirm.
+4. Generate the letters, redrawing if they contain a slur, write the complete record to `localStorage`, and read it back to confirm.
 5. Only then start the animation. Refreshing during the reveal shows the finished result.
 
 Other open tabs update through the `storage` event.
 
 | Problem | What happens |
 |---|---|
-| Host can't be reached | No roll. "Can't check today's date. Reconnect and try again." |
-| Storage blocked or full | No roll, with an explanation that the site needs storage to save it |
+| Host can't be reached | No roll. "Can't roll right now. Check your connection and try again." |
+| Storage blocked or full | No roll. "Your browser is blocking saved data, so your roll can't be kept. Allow it and try again." |
 | Web Locks unavailable | Continue with steps 2 to 5 |
 | Save is unreadable | Copy the raw text to a backup key, start a fresh save, and tell the player |
 
-Known limits: private windows, other browsers and devices, cleared site data, and developer tools all get round this. Safari may also delete saved data after about a week without a visit. The site calls `navigator.storage.persist()` to lower that risk.
+Known limits, accepted by the owner until there is a server, and documented only in the repo: private windows, other browsers and devices, cleared site data, and developer tools all get round this. Safari may also delete saved data after about a week without a visit. The site calls `navigator.storage.persist()` to lower that risk.
 
 ## Scoring
 
 - A badge's EP is `round(100 / probability)`. RNGdle's visible badges fit this formula.
 - A roll's EP is the sum of its badges.
-- A roll's percentile is its exact rank among all 11,881,376 rolls: the share of rolls with EP equal to or higher than it ("top X%"). Rolls in the lower half show "bottom X%", the share with EP equal to or lower.
+- A roll's percentile is its exact rank among all allowed rolls: the share of rolls with EP equal to or higher than it ("top X%"). Rolls in the lower half show "bottom X%", the share with EP equal to or lower.
 - Percentages show two significant figures.
 
-A build script scores every roll and writes the odds and ranking data the site ships. It must be deterministic, and CI fails if the committed data doesn't match a fresh run. The ranking data may be compacted as long as every displayed percentage stays the same.
+Allowed rolls are the 11,881,376 combinations minus the few that contain a slur. Probabilities are measured over allowed rolls.
+
+A build script scores every allowed roll and writes the odds and ranking data the site ships. It must be deterministic, and CI fails if the committed data doesn't match a fresh run. The ranking data may be compacted as long as every displayed percentage stays the same.
 
 | Tier | Roll: by EP rank | Badge: by probability |
 |---|---|---|
@@ -115,6 +119,11 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Two-Letter Word | Contains a two-letter word in order | 42% |
 | Double Feature | Contains at least two different words of three or four letters | 2.2% |
 | Compound | Splits exactly into a two-letter and a three-letter word, either order | 1.5% |
+| Typo | Not a word, but one edit from an everyday word of four to six letters | 3.7% |
+| Autocorrect | Not a word or a Typo, but two edits from one | 50% |
+| Fat Finger | One letter replaced by a neighboring key from an everyday five-letter word | 0.54% |
+| Swapped | Two side-by-side letters swapped from an everyday five-letter word | 0.11% |
+| Near Miss | Has no four-letter word, but four letters in order are one edit from an everyday four-letter word. Not given to real words | 30% |
 | Text Speak | Contains LOL, OMG, WTF, BRB, IDK, TBH, SMH, IMO, BTW, AFK, FTW, FYI, IRL, LMK, NVM, ROFL or LMAO | 0.26% |
 
 **Matching letters**
@@ -197,21 +206,24 @@ Each badge has a name, emoji, one-line rule, the tiles it highlights, and its po
 
 ### Word list
 
-ENABLE, which is public domain, limited to words of two to five letters.
+- **Valid words:** ENABLE, which is public domain, limited to words of two to five letters, plus SHAWN, the site's creator **(owner)**. When SHAWN is rolled, its Real Word badge also says "Shawn made RLGdle". It gets no extra badge. **(call)**
+- **Everyday words:** the targets for typo badges. These are words in SCOWL's lists up to size 35 (free to use with its notice) that are also in ENABLE, plus SHAWN. Correcting only to familiar words makes the badge feel like real autocorrect.
 
-**Offensive words (call).** A short blocklist covers slurs, words known mainly as slurs even if they have an innocent meaning, and terms for sexual violence. It includes such words even when ENABLE doesn't. Ordinary swearing and mild innuendo stay in, in keeping with Text Speak.
+**Edits.** One edit is a wrong letter, a missing letter, an extra letter, or two side-by-side letters swapped. Two edits is any two of those in turn. Real Word, Typo and Autocorrect never overlap; a roll gets only the closest. The closer the roll, the more EP, and Real Word is always worth more than Typo, Fat Finger and Swapped put together. A test enforces this.
 
-- Blocked words are removed from the word list.
-- If a roll contains a blocked word in order, forwards, anywhere in its five letters, it earns no badges from the Words group and adds none of its own words to the poem bank. All its other badges count as normal.
-- For those rolls, the share text says "a roll best left unsaid" in place of the letters. The player still sees their real roll.
-- Blocked words also don't count as targets for Backwords or Scrambled.
-- The letters are never changed or rerolled, because that would bias the odds.
-- These rules are part of scoring, so the build script includes them in the odds. The list is reviewed in the adversarial review before the data is frozen for release. Later changes need a new ruleset version.
+Typo badges name the word they found, as in "Did you mean QUEEN?". If several are equally close, the most common wins, then the first alphabetically. That word joins the poem bank.
+
+**Blocked and excluded words**
+
+- **Blocked** terms are slurs, including shortened and alternate spellings that fit in five letters. A roll containing one can't happen. This is deliberately strict, so a few innocent words that contain a slur, such as NIGHT and SPICE, can't be rolled either. **(call)**
+- **Excluded** words can appear as letters but never count as words, targets or poem words: terms for sexual violence, and words that are only offensive in some uses. Ordinary swearing stays in, in keeping with Text Speak. **(call)**
+- Both lists are stored in the repo in ROT13 so they aren't readable at a glance, and the site ships the blocked list only as number codes.
+- The lists are checked in the adversarial review before release. Later changes need a new ruleset version.
 
 ## Poem **(call, except the idea itself)**
 
 - After the reveal, "Write a poem" opens a word bank, and you tap words to add them in order.
-- The bank holds each earned badge's poem words (three to six per badge, including parts of its name), plus every valid word of two or more letters found in order in the roll (none if the roll contains a blocked word). Each can be used once.
+- The bank holds each earned badge's poem words (three to six per badge, including parts of its name), plus every valid word of two or more letters found in order in the roll. Each can be used once.
 - Small linking words (a, the, and, of, to, in, on, is, my, you, I, we, not) are always there and reusable, as are a comma, dash and full stop.
 - Up to 12 words. No typing, so shared poems can only contain words we ship.
 - It can be edited until the next UTC day, then stays with that roll in History.
@@ -239,20 +251,30 @@ Hash routes, so it works on any static host.
 
 - **Collection:** every badge with its odds, how often you've earned it and when you first did. Unearned ones are dimmed but still show their rule.
 - **History:** past rolls with date, tier, EP, badges and poem.
-- **About:** rules, tiers, how odds are worked out, the reroll limits, and credit to RNGdle.
+- **About:** how to play, what the tiers mean, and a line crediting RNGdle as the inspiration. Nothing about how the site works inside.
 - **Settings:** light, dark or system theme.
 
 **Reveal:** letters lock left to right over about six seconds, then badges appear from lowest to highest EP while the total counts up. Tier, percentile and buttons come last. Skip is always available. With reduced motion turned on, the result appears at once.
 
-**Share** uses the device share sheet on phones and copies to the clipboard elsewhere:
+**Share** uses the device share sheet on phones and copies to the clipboard elsewhere. It follows the shape of the RNGdle share the owner supplied, with the top three badges by EP:
 
 ```
-RLGdle 2026-12-30
-🟥 QUEEN · Mythic, top 0.30%
-141,087 EP · 8 badges
+RLGdle 🎲 QUEEN
+
+🟥 MYTHIC • Top 0.30%
+
+🟪 👑 Real Word
+⬜ 👯 Double Letter
+⬜ 🎯 Letter Badge
++5 more
+
 "the queen is not in"
+
+141,087 EP
 https://dermers.github.io/rlgdle/
 ```
+
+Square colors, from Scrap to Mythic: ⬛ ⬜ 🟩 🟦 🟪 🟧 🟥. With no poem, that line is left out.
 
 **Look (call):** RNGdle's centered layout and dark, glowing feel, with letter tiles as our own visual signature. Tier is always written as well as colored.
 
@@ -287,7 +309,7 @@ Each stage's `CONTEXT.md` has Inputs, Process and Outputs, with audits and check
 ## How it gets built and reviewed
 
 - Subagents take separate parts with agreed interfaces: scoring and data, roll lock and saves, screens, and ICM files. Tests come first for game logic.
-- **Adversarial review:** fresh reviewers try to break it. They look for ways to reroll, wrong odds, corrupted saves, accessibility failures and misleading claims. Each finding must be reproduced before it's fixed.
+- **Adversarial review:** fresh reviewers try to break it. They look for ways to reroll, slurs that get through, wrong odds, corrupted saves, accessibility failures and misleading claims. Each finding must be reproduced before it's fixed.
 - **Collaborative review:** reviewers for game feel, copy and code clarity suggest improvements and respond to each other's suggestions.
 - Findings and decisions are recorded in `stages/04-review/output/`.
 
@@ -295,7 +317,7 @@ Each stage's `CONTEXT.md` has Inputs, Process and Outputs, with audits and check
 
 ## Release
 
-GitHub Pages at `https://dermers.github.io/rlgdle/`, deployed by GitHub Actions from `main`. The owner has to choose "GitHub Actions" once under Settings, Pages, because the GitHub command-line tool isn't installed on this machine.
+GitHub Pages at `https://dermers.github.io/rlgdle/`, deployed by GitHub Actions from `main`. Pages has to be switched on once with "GitHub Actions" as the source, using `gh` if it is logged in, or by the owner under Settings, Pages.
 
 ## Left to the builder
 
