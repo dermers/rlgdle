@@ -5,12 +5,24 @@
 | `words.txt` | Valid words of two to five letters, from ENABLE (public domain), plus `shawn`, the site's creator |
 | `everyday.txt` | Familiar words of four to six letters that typo badges correct to, with their SCOWL size. Smaller sizes are more common |
 | `blocked.rot13.txt` | Slurs. A roll containing one can never happen |
-| `excluded.rot13.txt` | Words that never count as words, corrections or poem words |
+| `excluded.rot13.txt` | Words that never count as words, corrections or poem words: sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing isn't listed |
 | `SCOWL-COPYRIGHT.txt` | SCOWL's licence notice, which must stay with `everyday.txt` |
 
 The two ROT13 files are encoded so that nobody reads them by accident.
 
-To change a list: edit it, run `npx tsx scripts/prepare-words.ts <enable1.txt> <scowl final folder>`, then `npm run data`.
-Raise `RULESET_VERSION` in `src/game` if the site has already been released with the old lists.
+## Changing the lists
+
+Edit only the two ROT13 files. The script builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
+
+| To | Run in `app/`, then `npm run data` |
+|---|---|
+| Apply a newly blocked or excluded word | `npx tsx scripts/prepare-words.ts` |
+| Bring a word back, or rebuild from scratch | `npx tsx scripts/prepare-words.ts <enable1.txt> <scowl final folder>`, using the sources below |
+
+- A blocked term must have three to five letters, because a roll has five. Cut longer ones to the part that fits, and block the shortest form that is a slur.
+- Blocking a term also blocks every roll that contains it. Check which ordinary words that costs.
+- Raise `RULESET_VERSION` in `src/game/index.ts` if the site has already been released with the old lists.
+
+The words that Finds badges look for, such as animals and foods, are in `src/game/badges/wordLists.ts`.
 
 Sources: [ENABLE](https://github.com/dolph/dictionary), [SCOWL 2020.12.07](http://wordlist.aspell.net/).

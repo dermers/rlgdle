@@ -244,7 +244,6 @@ amulet	35
 amuse	10
 amused	10
 amuses	10
-anal	35
 analog	10
 anchor	35
 anemia	35
@@ -279,8 +278,6 @@ antic	35
 antics	35
 antler	35
 ants	35
-anus	35
-anuses	35
 anvil	35
 anvils	35
 anyhow	20
@@ -360,7 +357,6 @@ arrive	10
 arrow	20
 arrows	20
 arson	35
-artery	35
 artful	35
 artist	10
 arts	20
@@ -582,7 +578,6 @@ barred	20
 barrel	20
 barren	35
 bars	10
-barter	35
 base	10
 based	10
 baser	35
@@ -1788,7 +1783,6 @@ common	10
 compel	20
 comply	20
 concur	20
-condom	20
 condor	35
 cone	35
 cones	35
@@ -2506,8 +2500,6 @@ drama	20
 dramas	35
 drank	20
 drape	35
-draped	35
-drapes	35
 draw	10
 drawer	35
 drawl	35
@@ -2835,7 +2827,6 @@ ergo	20
 erode	35
 eroded	35
 erodes	35
-erotic	35
 errand	35
 errant	35
 erred	35
@@ -3087,7 +3078,6 @@ fetch	20
 feted	35
 fetid	35
 feting	35
-fetish	35
 fetter	35
 fetus	35
 feud	35
@@ -3601,7 +3591,6 @@ garish	35
 garlic	35
 garnet	35
 garret	35
-garter	35
 gases	35
 gash	35
 gashed	35
@@ -3868,7 +3857,6 @@ granny	35
 grant	10
 grants	10
 grape	35
-grapes	35
 graph	10
 graphs	20
 grasp	20
@@ -4380,7 +4368,6 @@ horn	20
 horned	35
 hornet	35
 horns	35
-horny	35
 horrid	20
 horror	20
 horse	10
@@ -5626,7 +5613,6 @@ mews	35
 mice	20
 midday	20
 middle	10
-midget	35
 midst	35
 midway	35
 mien	35
@@ -6026,7 +6012,6 @@ ninny	35
 ninth	35
 ninths	35
 nipped	35
-nipple	35
 nippy	35
 nits	35
 nitwit	35
@@ -6235,9 +6220,6 @@ orders	10
 ores	35
 organ	20
 organs	20
-orgasm	35
-orgies	35
-orgy	35
 orient	20
 origin	10
 ornate	35
@@ -6516,7 +6498,6 @@ pence	20
 pencil	20
 pended	20
 pends	20
-penis	35
 penned	35
 penny	20
 pens	20
@@ -7020,7 +7001,6 @@ pushes	10
 pushy	35
 puss	35
 pusses	35
-pussy	35
 putrid	35
 puts	10
 putt	10
@@ -7100,7 +7080,6 @@ races	20
 racial	20
 racier	35
 racing	20
-racism	20
 rack	20
 racked	35
 racket	20
@@ -7273,9 +7252,7 @@ reckon	20
 recoil	35
 record	10
 recoup	35
-rectal	35
 rector	35
-rectum	35
 recur	35
 recurs	35
 redden	35
@@ -7931,7 +7908,6 @@ sell	10
 seller	35
 sells	10
 selves	35
-semen	35
 senate	35
 send	10
 sender	20
@@ -7971,13 +7947,8 @@ sewers	35
 sewing	35
 sewn	35
 sews	35
-sexed	35
-sexes	20
-sexing	35
 sexism	35
 sexist	20
-sexual	20
-sexy	20
 shabby	35
 shack	35
 shacks	35
@@ -8284,7 +8255,6 @@ slate	35
 slated	35
 slates	35
 slats	35
-slaved	35
 slay	35
 slays	35
 sleazy	35
@@ -8399,8 +8369,6 @@ smote	35
 smudge	35
 smug	20
 smugly	35
-smut	35
-smuts	35
 snack	20
 snacks	35
 snag	20
@@ -8606,8 +8574,6 @@ spells	10
 spend	10
 spends	10
 spent	10
-sperm	35
-sperms	35
 spew	35
 spewed	35
 spews	35
@@ -8616,7 +8582,6 @@ sphinx	35
 spider	35
 spied	35
 spies	20
-spigot	20
 spill	20
 spills	35
 spin	20
@@ -9140,7 +9105,6 @@ tars	35
 tart	35
 tartan	35
 tartar	35
-tarter	35
 tarts	35
 task	10
 tasked	35
@@ -9240,8 +9204,6 @@ terser	35
 test	10
 tested	10
 tester	35
-testes	35
-testis	35
 tests	10
 tether	35
 text	10
@@ -9408,7 +9370,6 @@ tissue	35
 title	10
 titled	35
 titles	10
-tits	35
 titter	35
 toad	20
 toads	35
@@ -9846,8 +9807,6 @@ using	10
 usual	10
 usurp	35
 usurps	35
-uteri	35
-uterus	35
 utmost	35
 utter	20
 utters	35
@@ -9855,7 +9814,6 @@ vacant	35
 vacate	35
 vacuum	20
 vagary	35
-vagina	35
 vague	10
 vaguer	35
 vain	20

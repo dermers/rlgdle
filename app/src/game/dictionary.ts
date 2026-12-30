@@ -2,7 +2,7 @@ import { encode, stringKey, toNumbers } from './letters';
 
 /** The word lists as shipped: lowercase words separated by spaces. */
 export interface DictionaryData {
-  /** Valid words of two to five letters. */
+  /** Valid words of two to five letters, apart from the everyday ones, so that none ship twice. */
   words: string;
   /** Familiar words of four to six letters, most common first, then alphabetical. */
   everyday: string;
@@ -31,7 +31,9 @@ function sortedCode(letters: readonly number[]): number {
 export function createDictionary(data: Omit<DictionaryData, 'blocked'>): Dictionary {
   const words = data.words.split(' ');
   const everyday = data.everyday.split(' ');
-  const wordKeys = new Set(words.map(keyOf));
+  const wordKeys = new Set(
+    [...words, ...everyday.filter((word) => word.length <= 5)].map(keyOf),
+  );
   const everydayRanks = new Map(everyday.map((word, rank) => [keyOf(word), rank]));
 
   // Everyday words come first so that each set of letters keeps its most familiar word.

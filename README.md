@@ -34,28 +34,37 @@ Pushing to `main` runs the checks in GitHub Actions and then deploys to GitHub P
 
 ## Change badges
 
-1. Edit the badge definitions in `app/src/game/`. Each has a rule, the tiles it highlights, a name, an emoji and poem words.
-2. Add or update tests in `app/tests/game/`: one roll that earns it and one near miss.
-3. Run `npm run data`, then `npm test`.
-4. If the site has been released and scores can change, raise `RULESET_VERSION`.
+1. Edit the definitions in `app/src/game/badges/`, one file per group. Finds and Jackpots are rows in `finds.ts` and `jackpots.ts`, and the words they look for are in `wordLists.ts`.
+2. Give each badge its own name and emoji, a rule of one or two short sentences, and three to six different lowercase poem words.
+3. Add a row to `app/tests/game/badgeExamples.ts`, in catalog order: rolls that earn the badge, then rolls that just miss.
+4. Run `npm run data`, then `npm test`.
+5. If the site has been released and scores can change, raise `RULESET_VERSION` in `app/src/game/index.ts`.
 
-Never reuse the ID of a removed badge. Saved rolls still refer to it.
+A badge that names a word it corrects to also needs a line in `WORD_NOTES`, in `app/src/ui/components/BadgeCard.tsx`. A new group also needs adding to `types.ts` and `badges/index.ts` in `app/src/game/`, and to `app/src/ui/groups.ts`.
+
+A badge's ID is made from its name, and saved rolls refer to it. After release:
+
+- To rename a badge, keep its old ID with `id`, or players lose it from their collection.
+- Never reuse the ID of a removed badge.
 
 ## Change word lists
 
-[app/data/README.md](app/data/README.md) describes each list. `words.txt` and `everyday.txt` are built from source lists, so hand edits to them are lost on the next rebuild.
+The animals, foods, names and other words that Finds badges look for are in `app/src/game/badges/wordLists.ts`. Edit them there, then run `npm run data` and `npm test`.
 
-To block or exclude a word, add it in ROT13 to `blocked.rot13.txt` or `excluded.rot13.txt`. You can encode one with `tr 'a-z' 'n-za-m'`. Do not write the plain word in code, commits or issues.
+To block or exclude a word:
 
-Then, in `app/`:
+1. Add it in ROT13 to `blocked.rot13.txt` or `excluded.rot13.txt` in `app/data/`. You can encode one with `tr 'a-z' 'n-za-m'`. Do not write the plain word in code, commits or issues. A blocked term must have three to five letters.
+2. In `app/`, run:
 
 ```
-npx tsx scripts/prepare-words.ts <enable1.txt> <scowl final folder>
+npx tsx scripts/prepare-words.ts
 npm run data
 npm test
 ```
 
-Get the two source lists from the links under Credits. Raise `RULESET_VERSION` if the site has been released.
+3. Raise `RULESET_VERSION` in `app/src/game/index.ts` if the site has been released.
+
+Do not edit `words.txt` or `everyday.txt` by hand. [app/data/README.md](app/data/README.md) describes every list and how to bring a word back.
 
 ## Project layout
 
