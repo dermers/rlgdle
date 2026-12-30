@@ -1,4 +1,4 @@
-import { badgeById, type EarnedBadge, type Percentile, type Tier } from '../game';
+import { earnedTier, type EarnedBadge, type Percentile, type Tier } from '../game';
 
 export const TIER_NAMES: Record<Tier, string> = {
   scrap: 'Scrap',
@@ -10,8 +10,9 @@ export const TIER_NAMES: Record<Tier, string> = {
   mythic: 'Mythic',
 };
 
+/** The tier the badge had when it was earned, even if its odds have changed since. */
 export function badgeTier(badge: EarnedBadge | undefined): Tier {
-  return (badge && badgeById(badge.id)?.tier) ?? 'common';
+  return badge ? earnedTier(badge.ep) : 'common';
 }
 
 /** Tiers that get a celebration. */

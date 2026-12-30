@@ -1,23 +1,29 @@
 import { useEffect, useState } from 'react';
 import { secureRandom, type ScoredRoll } from '../../game';
+import { splitBadges, wordMoment } from '../result';
 import { badgeTier, isBigTier } from '../tiers';
 import { revealFrames } from './frames';
-import { buildTimeline, nextEventAt, viewAt } from './timeline';
+import { buildTimeline, nextEventAt, viewAt, type RevealView } from './timeline';
 
-export interface RevealState {
+export interface RevealState extends Omit<RevealView, 'frame'> {
   letters: string[];
-  /** How many letters, from the left, are final. */
-  locked: number;
-  /** How many badges have landed, lowest EP first. */
-  badges: number;
 }
 
 /** Plays the reveal while `playing`, then calls `onFinish`. Otherwise gives the finished roll. */
 export function useReveal(roll: ScoredRoll, playing: boolean, onFinish: () => void): RevealState {
-  const [{ frames, timeline }] = useState(() => ({
-    frames: playing ? revealFrames(roll.letters, secureRandom) : [],
-    timeline: buildTimeline(roll.badges.length, isBigTier(badgeTier(roll.badges[0]))),
-  }));
+  const [{ frames, timeline }] = useState(() => {
+    const { patterns } = splitBadges(roll);
+    return {
+      frames: playing ? revealFrames(roll.letters, secureRandom) : [],
+      timeline: buildTimeline({
+        patterns: patterns.length,
+        wordLength: wordMoment(roll).length,
+        bigFinish: isBigTier(badgeTier(patterns[0])),
+        // Waiting on a way to ask src/game whether four letters can still become an everyday word.
+        longLastSpin: false,
+      }),
+    };
+  });
   const [view, setView] = useState(() => viewAt(timeline, 0));
 
   useEffect(() => {
@@ -28,14 +34,13 @@ export function useReveal(roll: ScoredRoll, playing: boolean, onFinish: () => vo
       const elapsed = performance.now() - start;
       const next = viewAt(timeline, elapsed);
       setView(next);
-      const wakeAt = nextEventAt(timeline, elapsed);
-      if (wakeAt === undefined) onFinish();
-      else timer = setTimeout(step, wakeAt - elapsed);
+      if (next.finished) onFinish();
+      else timer = setTimeout(step, nextEventAt(timeline, elapsed)! - elapsed);
     };
     step();
     return () => clearTimeout(timer);
   }, [playing, timeline, onFinish]);
 
-  if (!playing) return { letters: [...roll.letters], locked: 5, badges: roll.badges.length };
-  return { letters: frames[view.frame]!, locked: view.locked, badges: view.badges };
+  if (!playing) return { ...viewAt(timeline, timeline.finishAt), word: 'done', letters: [...roll.letters] };
+  return { ...view, letters: frames[view.frame]! };
 }

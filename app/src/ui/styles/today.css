@@ -4,7 +4,7 @@
   grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   text-align: center;
-  padding-top: clamp(1rem, 7vh, 4.5rem);
+  padding-top: clamp(1rem, 5vh, 4rem);
 }
 
 .before {
@@ -42,6 +42,11 @@
   }
 }
 
+/* In place from the first spin, so nothing below moves when the result appears. */
+.roll:has(.skip:not(.skip-leaving)) .reserved {
+  visibility: hidden;
+}
+
 .roll-hero {
   position: relative;
   display: grid;
@@ -58,18 +63,74 @@
   --gap: 2px;
 }
 
+/* A Scrap roll gives up, and stays that way. */
+.roll-hero .tile[data-tier='scrap'] {
+  rotate: var(--lean);
+  translate: 0 var(--sag);
+
+  &:nth-child(1) {
+    --lean: -7deg;
+    --sag: 0.4rem;
+  }
+  &:nth-child(2) {
+    --lean: 4deg;
+    --sag: 0.15rem;
+  }
+  &:nth-child(3) {
+    --lean: -3deg;
+    --sag: 0.6rem;
+  }
+  &:nth-child(4) {
+    --lean: 9deg;
+    --sag: 0.3rem;
+  }
+  &:nth-child(5) {
+    --lean: -5deg;
+    --sag: 0.7rem;
+  }
+}
+
 .verdict {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  min-height: 2rem;
+  position: relative;
+  min-height: 2.25rem;
   margin-top: 1.375rem;
   font: 800 1.125rem/1.2 var(--display);
   color: var(--tier-text);
 
+  p {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
   .tier-chip {
     padding: 0.2rem 0.75rem;
     font: 800 1.125rem/1.35 var(--display);
+  }
+}
+
+/* Lined up with the tiles above. */
+.floats {
+  position: absolute;
+  inset: -0.75rem auto auto 50%;
+  width: calc(5 * var(--hero-w) + 4 * var(--hero-gap));
+  height: 2.5rem;
+  translate: -50%;
+}
+
+.float {
+  position: absolute;
+  left: calc(var(--i) * (var(--hero-w) + var(--hero-gap)) + var(--hero-w) / 2);
+  display: grid;
+  justify-items: center;
+  translate: -50%;
+  color: var(--text);
+  font: 600 clamp(0.8125rem, 0.7rem + 0.5vw, 1rem) / 1.25 var(--body);
+  white-space: nowrap;
+  opacity: 0;
+
+  strong {
+    color: light-dark(#7a5a00, var(--lamp));
   }
 }
 
@@ -85,18 +146,71 @@
   }
 }
 
+.nearest {
+  margin-top: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+
+  p + p {
+    color: var(--text-muted);
+    font-size: 1.0625rem;
+    font-weight: 400;
+  }
+}
+
 .roll-after {
   display: grid;
-  grid-template-rows: 1fr;
+  justify-items: center;
+  gap: 0.75rem;
   width: 100%;
+  margin-top: 0.875rem;
 
-  > div {
+  > .reserved {
     display: grid;
     justify-items: center;
-    align-content: start;
-    gap: 1rem;
-    min-height: 0;
+    gap: 0.375rem;
+    width: 100%;
   }
+}
+
+/* Skip sits exactly where the buttons will be. */
+.action-area {
+  display: grid;
+  justify-items: center;
+  width: 100%;
+
+  > .reserved,
+  > .skip {
+    grid-area: 1 / 1;
+  }
+
+  > .reserved {
+    display: grid;
+    justify-items: center;
+    gap: 0.625rem;
+    width: 100%;
+  }
+}
+
+.skip {
+  align-self: start;
+  min-width: 7rem;
+}
+
+.skip-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.teaser {
+  color: var(--text-muted);
+}
+
+.progress-lines {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.125rem 1rem;
 }
 
 .lifetime,
@@ -113,6 +227,13 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 0.625rem;
+
+  /* Only the first button gets the main color. */
+  .button-main:not(:first-child) {
+    color: var(--text);
+    background: var(--surface-raised);
+    border-color: var(--edge-strong);
+  }
 }
 
 .poem {
@@ -136,27 +257,27 @@
   font-weight: 600;
 }
 
-.skip {
-  position: fixed;
-  z-index: 2;
-  bottom: calc(var(--nav-height) + 1.25rem);
-  min-width: 7rem;
-  box-shadow: 0 0.5rem 1.5rem var(--shadow);
-}
-
 .breakdown {
   width: 100%;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
+
+  header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0 0.75rem;
+  }
 
   h2 {
     font-size: 1.375rem;
   }
 
-  ul {
-    margin-top: 1rem;
+  > ul {
+    margin-top: 0.75rem;
   }
 
-  li {
+  > ul > li {
     display: grid;
     grid-template-rows: 1fr;
 
@@ -171,6 +292,7 @@
   color: var(--text-muted);
 }
 
+/* Pieces fade out before they fall as far as the EP total. */
 .celebration {
   position: absolute;
   z-index: -1;
@@ -193,6 +315,19 @@
   }
 }
 
+/* On a short phone that space would push every badge out of sight, so it opens at the finish instead. */
+@media (width < 44rem) and (height < 48rem) {
+  .roll:has(.skip:not(.skip-leaving)) .roll-after .reserved {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .roll[data-played='true'][data-tier] .roll-after {
+      animation: make-room 0.45s ease-out;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .before[data-phase='ready'] .tile {
     animation: ripple 0.7s calc(0.25s + var(--i) * 0.07s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
@@ -208,32 +343,45 @@
 
   .roll-hero .tile[data-state='locked'] {
     animation: slam 0.42s cubic-bezier(0.2, 1.1, 0.4, 1);
+
+    /* The slam stays in the list so that it doesn't play again afterwards. */
+    &[data-word] {
+      animation:
+        slam 0.42s cubic-bezier(0.2, 1.1, 0.4, 1),
+        hop 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+    }
   }
 
-  .roll[data-played='true'] {
+  .float {
+    animation: float 0.7s ease-in;
+  }
+
+  /* The finish. A roll gets its tier only once it is over. */
+  .roll[data-played='true'][data-tier] {
+    --late: 0s;
+
     /* The tier's color runs through the tiles. */
     .roll-hero [role='img'] .tile {
       animation: crown 0.6s calc(var(--i) * 0.07s) cubic-bezier(0.3, 1.4, 0.5, 1) backwards;
     }
 
-    .verdict > * {
-      animation: stamp 0.4s 0.3s cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
+    .verdict > p > * {
+      animation: stamp 0.4s calc(0.3s + var(--late)) cubic-bezier(0.2, 1.3, 0.4, 1) backwards;
     }
-
-    /* The buttons open a space for themselves above the badges. */
-    .roll-after {
-      animation: open 0.4s ease-out;
-
-      > div {
-        animation: clip 0.4s;
-      }
-      > div > * {
-        animation: fade-up 0.4s 0.3s ease-out backwards;
-      }
+    .nearest {
+      animation: fade-up 0.3s calc(0.7s + var(--late)) ease-out backwards;
     }
+    .roll-after .reserved {
+      animation: fade-up 0.4s calc(0.9s + var(--late)) ease-out backwards;
+    }
+    .skip-leaving {
+      animation: fade-out 0.3s;
+    }
+  }
 
+  .roll[data-played='true'] {
     /* Each badge opens a space at the top of the list, then drops into it. */
-    .breakdown li {
+    .breakdown > ul > li {
       animation: open 0.3s ease-out;
 
       > div {
@@ -244,8 +392,21 @@
     }
   }
 
+  .roll[data-played='true'][data-tier='scrap'] .roll-hero [role='img'] .tile {
+    animation: sag 0.5s calc(var(--i) * 0.05s) cubic-bezier(0.4, 1.6, 0.6, 1) backwards;
+  }
+
+  /* Mythic tiles turn over one by one, and everything after waits for them. */
+  .roll[data-played='true'][data-tier='mythic'] {
+    --late: 0.9s;
+
+    .roll-hero [role='img'] .tile {
+      animation: turn-over 0.5s calc(0.4s + var(--i) * 0.12s) ease-in-out backwards;
+    }
+  }
+
   .celebration i {
-    animation: burst 1.9s var(--delay) cubic-bezier(0.15, 0.7, 0.5, 1) both;
+    animation: burst 1.7s var(--delay) cubic-bezier(0.15, 0.7, 0.5, 1) both;
   }
 }
 
@@ -279,7 +440,66 @@
     scale: 1.05 0.93;
   }
 }
+@keyframes hop {
+  40% {
+    translate: 0 -0.9rem;
+  }
+}
+@keyframes float {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+@keyframes fade-out {
+  from {
+    opacity: 1;
+  }
+}
+@keyframes sag {
+  from {
+    --face-1: var(--ivory-1);
+    --face-2: var(--ivory-2);
+    rotate: 0deg;
+    translate: 0 0;
+  }
+}
+/* Colors that can't blend swap halfway, when the tile is edge on. */
+@keyframes turn-over {
+  0% {
+    --face-1: var(--ivory-1);
+    --face-2: var(--ivory-2);
+    --under: #c3bba4;
+    --under-deep: #8d8570;
+    --glyph: var(--ink);
+    --inlay: transparent;
+    --glow: transparent;
+    transform: perspective(30rem) rotateX(0deg);
+  }
+  49.9% {
+    transform: perspective(30rem) rotateX(90deg);
+  }
+  50% {
+    transform: perspective(30rem) rotateX(-90deg);
+  }
+}
 @keyframes crown {
+  from {
+    --face-1: var(--ivory-1);
+    --face-2: var(--ivory-2);
+    --under: #c3bba4;
+    --under-deep: #8d8570;
+    --glyph: var(--ink);
+    --inlay: transparent;
+    --glow: transparent;
+  }
   45% {
     translate: 0 -1.1rem;
   }
@@ -294,6 +514,16 @@
   from {
     opacity: 0;
     translate: 0 0.5rem;
+  }
+}
+@keyframes make-room {
+  from {
+    max-height: 3rem;
+    overflow: clip;
+  }
+  to {
+    max-height: 20rem;
+    overflow: clip;
   }
 }
 @keyframes open {
@@ -322,14 +552,23 @@
   12% {
     opacity: 1;
   }
-  35% {
+  40% {
     transform: translate(calc(var(--x) * 0.6), var(--rise)) rotate(calc(var(--turn) * 0.4)) scale(var(--scale));
   }
-  75% {
+  60% {
     opacity: 1;
   }
+  85%,
   100% {
     opacity: 0;
-    transform: translate(var(--x), 22rem) rotate(var(--turn)) scale(var(--scale));
+  }
+  100% {
+    transform: translate(var(--x), 3rem) rotate(var(--turn)) scale(var(--scale));
+  }
+}
+
+@media (forced-colors: active) {
+  .celebration {
+    display: none;
   }
 }
