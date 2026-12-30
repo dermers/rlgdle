@@ -9,8 +9,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   workers: process.env.CI ? 4 : 6,
+  // GitHub's machines can take several times longer than a laptop. A stuck click still fails early.
+  timeout: 90_000,
   reporter: process.env.CI ? [['list'], ['github']] : 'list',
-  use: { baseURL: url, trace: 'retain-on-failure' },
+  use: { baseURL: url, trace: 'retain-on-failure', actionTimeout: 15_000 },
   projects: [
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'phone', use: { ...devices['iPhone 15'] } },
