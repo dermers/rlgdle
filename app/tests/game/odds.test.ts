@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { readDictionaryData } from '../../scripts/dictionary-data';
-import { BADGES, badgeById, containsBlocked, scoreRoll } from '../../src/game';
+import { BADGES, badgeById, containsBlocked, earnedTier, scoreRoll } from '../../src/game';
 import { CATALOG } from '../../src/game/badges';
 import { createContext } from '../../src/game/context';
 import type { Corrections } from '../../src/game/corrections';
@@ -8,7 +8,7 @@ import { createDictionary } from '../../src/game/dictionary';
 import { createGuard } from '../../src/game/guard';
 import { ALPHABET, decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
 import odds from '../../src/generated/odds.json';
-import { seededRandom } from './support';
+import { ep, seededRandom } from './support';
 
 const noWords = createDictionary({ words: '', everyday: '' });
 const never: Corrections = { has: () => false, find: () => undefined };
@@ -28,6 +28,18 @@ function countByPairs(allows: (from: number, to: number, tile: number) => boolea
 const countContaining = (...pairs: string[]) =>
   26 ** 5 -
   countByPairs((from, to) => !pairs.includes(ALPHABET.charAt(from) + ALPHABET.charAt(to)));
+
+/** Counts rolls with no ABA in them, building up from the last two letters. */
+function countWithoutHops(): number {
+  // Rolls ending in a double letter, and rolls ending in two different ones.
+  let doubles = 26;
+  let others = 26 * 25;
+  for (let length = 3; length <= 5; length++) {
+    // After AB, the next letter can't be A, and B makes a double. After AA, anything goes.
+    [doubles, others] = [doubles + others, doubles * 25 + others * 24];
+  }
+  return doubles + others;
+}
 
 /** Exact counts over all 26^5 rolls, including blocked ones, worked out by hand. */
 const CLOSED_FORMS: Record<string, number> = {
@@ -78,29 +90,25 @@ const CLOSED_FORMS: Record<string, number> = {
   'vowel-movement': 5 ** 3 * 21 ** 2,
   yodel: 5 ** 3 * (26 ** 2 + 2 * 21 * 26),
   'flip-phone': 6 * 3 ** 5 + 2 * 4 ** 5,
-  hexed: 6 ** 5,
   cartwheel: 9 ** 2 * 7,
   'straight-edge': 15 ** 5,
   'curves-ahead': 11 ** 5,
   'more-than-one': 26 ** 4,
   'been-there': 26 ** 3,
-  'happening-now': 26 ** 2,
+  'happening-now': 26 ** 3,
   'even-better': 26 ** 3,
   'quite-frankly': 26 ** 3,
   'try-again': 26 ** 3,
   undone: 26 ** 3,
   'silent-partner': 5 * 26 ** 3,
   'quiet-please': countContaining('SH'),
-  // The first, third and fifth letters all differ from their neighbor two along, as do the others.
-  hopscotch: 26 ** 5 - 26 * 25 ** 2 * (26 * 25),
+  hopscotch: 26 ** 5 - countWithoutHops(),
   'googly-eyes': countContaining('OO'),
   snooze: 26 ** 5 - 25 ** 5 - 5 * 25 ** 4,
   // Rolls that never go down, less those that always climb and those that never move.
   staircase: countByPairs((from, to) => from <= to) - 65780 - 26,
   escalator: countByPairs((from, to) => from >= to) - 65780 - 26,
-  'almost-home': 2 * 25 * 26 ** 3,
   'a-to-z': 26 ** 5 - 2 * 25 ** 5 + 24 ** 5,
-  'head-of-the-line': 26 ** 4,
   'grand-finale': 26 ** 4,
   'lone-consonant': 5 * 21 * 5 ** 4,
   // Three, four or five vowels, less the ways to fill those places with only one or two of them.
@@ -109,10 +117,8 @@ const CLOSED_FORMS: Record<string, number> = {
     5 * 21 * (5 ** 4 - 5 - 10 * (2 ** 4 - 2)) +
     (5 ** 5 - 5 - 10 * (2 ** 5 - 2)),
   'open-door': 5 ** 2 * 26 ** 3,
-  'tongue-twister': 21 * 20 * 19 * 18 * 17,
   'y-not': 21 ** 5 - 20 ** 5,
   'hugs-and-kisses': countContaining('XO', 'OX'),
-  'lonely-q': 25 ** 5 - 24 ** 5,
   'quite-right': countContaining('QU'),
   'hole-in-one': 7 ** 5,
   'still-water': 9 ** 5,
@@ -122,13 +128,11 @@ const CLOSED_FORMS: Record<string, number> = {
   'royal-flush': 120,
   'face-cards': 5 ** 5,
   'tic-tac-toe': 2 ** 5,
-  vitamins: 6 ** 5,
   'one-size-fits-all': 4 ** 5,
   'which-way': 4 ** 5,
   'player-one': 4 ** 5,
   'easy-street': 6 ** 5,
   'hard-mode': 10 ** 5,
-  'high-stakes': 10 * 4 ** 3 * 22 ** 2 + 5 * 4 ** 4 * 22 + 4 ** 5,
   'even-stevens': 13 ** 5,
   'odd-squad': 13 ** 5,
   'hello-there': 1,
@@ -182,6 +186,17 @@ describe('odds', () => {
       expect(difference, id).toBeLessThan(5 * spread + 2);
     }
   }, 60_000);
+
+  it('make Real Word worth more than anything else in its group, and all three slips together', () => {
+    const words = BADGES.filter(({ group, id }) => group === 'words' && id !== 'real-word');
+    const realWord = ep('real-word');
+    expect(words.filter((info) => info.ep >= realWord).map(({ id }) => id)).toEqual([]);
+    expect(realWord).toBeGreaterThan(ep('typo') + ep('fat-finger') + ep('swapped'));
+  });
+
+  it('give the tier back from a saved EP', () => {
+    for (const { id, ep, tier } of BADGES) expect(earnedTier(ep), id).toBe(tier);
+  });
 
   it('give each badge the tier for its odds', () => {
     expect(badgeById('real-word')?.tier).toBe('epic');

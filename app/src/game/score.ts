@@ -1,13 +1,34 @@
-import { CATALOG } from './badges';
+import { CATALOG, type BadgeDefinition } from './badges';
 import { createContext, type RollContext } from './context';
 import type { Corrections } from './corrections';
 import type { Dictionary } from './dictionary';
 import { toNumbers } from './letters';
-import { rankRoll, type Ranking } from './ranking';
-import type { EarnedBadge, ScoredRoll } from './types';
+import { badgeTier, rankRoll, type Ranking } from './ranking';
+import type { BadgeInfo, EarnedBadge, ScoredRoll } from './types';
 
 /** EP for a badge that `count` out of `allowed` rolls earn: 100 divided by its probability. */
 export const badgeEp = (count: number, allowed: number) => Math.round((100 * allowed) / count);
+
+/** Adds a badge's odds, and the EP and tier that follow from them. */
+export function describeBadge(
+  { id, name, emoji, group, rule, poemWords }: BadgeDefinition,
+  odds: { allowed: number; counts: Record<string, number> },
+): BadgeInfo {
+  const count = odds.counts[id];
+  if (!count) throw new Error(`No odds for "${id}". Run "npm run data".`);
+  const probability = count / odds.allowed;
+  return {
+    id,
+    name,
+    emoji,
+    group,
+    rule,
+    poemWords,
+    tier: badgeTier(probability),
+    ep: badgeEp(count, odds.allowed),
+    probability,
+  };
+}
 
 export interface Rules {
   dictionary: Dictionary;

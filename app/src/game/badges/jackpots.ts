@@ -7,7 +7,7 @@ type Row = [name: string, emoji: string, rule: string, poem: string, list: keyof
 
 const JACKPOTS: Row[] = [
   ['Opening Move', '♟️', 'You rolled a favorite first guess from word games, like CRANE or ADIEU.', 'opening move pawn clever guess', 'openers'],
-  ['Meet the Maker', '👋', 'You rolled SHAWN, who made RLGdle.', 'meet maker tinker handmade howdy', 'makers'],
+  ['Meet the Maker', '👋', 'You rolled SHAWN, who made RLGdle.', 'meet maker builder handmade howdy', 'makers'],
   ['Hello There', '🙋', 'You rolled HELLO.', 'hello there friend beaming wave', 'hello'],
   ['Pure Luck', '🤞', 'You rolled LUCKY.', 'pure luck wish horseshoe chance', 'lucky'],
   ['Extra Cheese', '🍕', 'You rolled PIZZA.', 'extra cheese slice melted delivery', 'pizza'],

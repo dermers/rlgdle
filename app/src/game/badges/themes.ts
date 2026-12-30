@@ -1,6 +1,6 @@
 import type { RollContext } from '../context';
-import { encode, letterNumber, toNumbers } from '../letters';
-import { defineBadges, onlyFrom, tilesWhere } from './definition';
+import { encode, toNumbers } from '../letters';
+import { defineBadges, onlyFrom } from './definition';
 import { findLetters } from './finder';
 
 const ELEMENTS =
@@ -39,8 +39,6 @@ const UPSIDE_DOWN = new Map(
   ),
 );
 
-const Q = letterNumber('Q');
-const U = letterNumber('U');
 const { test: isFaceCards } = onlyFrom('AKQJT');
 
 export const THEME_BADGES = defineBadges('themes', [
@@ -75,7 +73,7 @@ export const THEME_BADGES = defineBadges('themes', [
   {
     name: 'Periodic',
     emoji: '⚗️',
-    rule: 'Your roll can be split up completely into chemical element symbols.',
+    rule: 'Your whole roll splits into symbols from the periodic table.',
     poem: 'periodic atom beaker bubble neon',
     test: splitsIntoElements,
   },
@@ -92,13 +90,6 @@ export const THEME_BADGES = defineBadges('themes', [
     rule: 'Every letter is from the second half of the alphabet, N to Z.',
     poem: 'back half tail swish last',
     ...onlyFrom('NOPQRSTUVWXYZ'),
-  },
-  {
-    name: 'Hexed',
-    emoji: '🧙',
-    rule: 'Every letter is from A to F, like the letters in a hex code.',
-    poem: 'hexed wizard cauldron potion spell',
-    ...onlyFrom('ABCDEF'),
   },
   {
     name: 'Cartwheel',
@@ -130,14 +121,6 @@ export const THEME_BADGES = defineBadges('themes', [
     ...findLetters(['XO', 'OX']),
   },
   {
-    name: 'Lonely Q',
-    emoji: '🥀',
-    rule: 'You have a Q but no U to go with it.',
-    poem: 'lonely waiting sigh alone someone',
-    test: ({ letters }) => letters.includes(Q) && !letters.includes(U),
-    tiles: (roll) => tilesWhere(roll, (letter) => letter === Q),
-  },
-  {
     name: 'Quite Right',
     emoji: '✅',
     rule: 'You have a Q with a U right after it.',
@@ -161,14 +144,14 @@ export const THEME_BADGES = defineBadges('themes', [
   {
     name: 'Dot Dot Dot',
     emoji: '⚫',
-    rule: 'Every letter is all dots in Morse code, which means E, H, I or S.',
+    rule: 'Only E, H, I or S: all dots in Morse code.',
     poem: 'dot telegraph tap patter secrets',
     ...onlyFrom('EHIS'),
   },
   {
     name: 'Dash It All',
     emoji: '➖',
-    rule: 'Every letter is all dashes in Morse code, which means M, O or T.',
+    rule: 'Only M, O or T: all dashes in Morse code.',
     poem: 'dash all bother dramatic mustache',
     ...onlyFrom('MOT'),
   },
@@ -199,13 +182,6 @@ export const THEME_BADGES = defineBadges('themes', [
     rule: 'Every letter is an X or an O.',
     poem: 'tic tac toe rematch draw',
     ...onlyFrom('XO'),
-  },
-  {
-    name: 'Vitamins',
-    emoji: '💊',
-    rule: 'Every letter is a vitamin, A, B, C, D, E or K.',
-    poem: 'vitamins healthy carrot chewy sunshine',
-    ...onlyFrom('ABCDEK'),
   },
   {
     name: 'One Size Fits All',

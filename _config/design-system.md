@@ -18,6 +18,18 @@ Principles only. Exact colors, type, spacing and timing are in `app/src/ui/style
 - Tiers run Scrap, Common, Uncommon, Rare, Epic, Legendary, Mythic.
 - Color never carries meaning alone. Write the tier name too.
 - Define colors once as variables and check contrast in both themes.
+- Most colors are in `app/src/ui/styles/tokens.css`. To restyle a tier, also check:
+
+| What | Where |
+|---|---|
+| Tile face, letter and inlay | `styles/tile.css` |
+| Light behind the page (`--lamplight`) | `styles/base.css` |
+| Outlines and big-tier effects | `styles/badge.css`, `styles/controls.css`, `styles/pages.css` |
+| Tier names, and which tiers count as big | `tiers.ts` |
+| Page background | `theme.ts` and `app/index.html` |
+| Colored squares in share text | `app/src/play/shareText.ts` |
+
+Paths are in `app/src/ui/` unless they say otherwise.
 
 ## Motion
 

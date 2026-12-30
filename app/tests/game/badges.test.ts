@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { BADGES } from '../../src/game';
+import { BADGES, scoreRoll } from '../../src/game';
 import { EXAMPLES } from './badgeExamples';
-import { badge, ids } from './support';
+import { badge, dictionary, ids, seededRandom } from './support';
 
 const NATO = [
   'alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf', 'hotel', 'india',
@@ -37,6 +37,8 @@ describe('badge tiles and words', () => {
     ['XCATQ', 'text-speak', undefined, undefined],
     ['XLOLX', 'text-speak', [1, 2, 3], 'lol'],
     ['NEEUQ', 'backwords', [0, 1, 2, 3, 4], 'queen'],
+    ['XDROW', 'backwords', [1, 2, 3, 4], 'word'],
+    ['DROWX', 'backwords', [0, 1, 2, 3], 'word'],
     ['CRANE', 'opening-move', [0, 1, 2, 3, 4], 'crane'],
     ['SHAWN', 'meet-the-maker', [0, 1, 2, 3, 4], 'shawn'],
     ['XRNGX', 'house-special', [1, 2, 3], undefined],
@@ -52,7 +54,7 @@ describe('badge tiles and words', () => {
     ['XABBA', 'dancing-queen', [1, 2, 3, 4], undefined],
     ['XFGXX', 'six-seven', [1, 2], undefined],
     ['XAEIX', 'yodel', [1, 2, 3], undefined],
-    ['QWING', 'happening-now', [2, 3, 4], undefined],
+    ['QWING', 'happening-now', [3, 4], undefined],
     ['REQWX', 'try-again', [0, 1], undefined],
     ['XJANX', 'save-the-date', [1, 2, 3], undefined],
     ['HELLO', 'swear-jar', [0, 1, 2, 3], 'hell'],
@@ -60,7 +62,6 @@ describe('badge tiles and words', () => {
     ['ABACA', 'hopscotch', [0, 2, 4], undefined],
     ['QXOXW', 'hugs-and-kisses', [1, 2, 3], undefined],
     ['QAXZW', 'a-to-z', [1, 3], undefined],
-    ['JQAAX', 'high-stakes', [0, 1, 4], undefined],
     ['QUEEM', 'typo', [0, 1, 2, 3, 4], 'queen'],
     ['QUEEM', 'fat-finger', [4], 'queen'],
     ['QEUEN', 'swapped', [1, 2], 'queen'],
@@ -77,5 +78,27 @@ describe('badge tiles and words', () => {
   ])('%s earns %s', (roll, id, tiles, word) => {
     expect(badge(roll, id)?.tiles).toEqual(tiles);
     expect(badge(roll, id)?.word).toBe(word);
+  });
+
+  it('suggests one word at most between Swapped, Fat Finger and Typo', () => {
+    // SOARE is one key from SPARE and one letter from SHARE.
+    expect(badge('SOARE', 'fat-finger')?.word).toBe('spare');
+    expect(badge('SOARE', 'typo')?.word).toBe('spare');
+    expect(badge('QEUEN', 'typo')?.word).toBe('queen');
+
+    const random = seededRandom(5);
+    const slips = ['swapped', 'fat-finger', 'typo'];
+    let both = 0;
+    // Start from words with two letters switched, so that Swapped turns up often.
+    const words = dictionary.everyday.filter((word) => word.length === 5);
+    for (let i = 0; i < 3000; i++) {
+      const word = words[random(words.length)]!.toUpperCase();
+      const roll = word[1]! + word[0]! + word.slice(2);
+      const earned = scoreRoll(roll).badges.filter(({ id }) => slips.includes(id));
+      if (earned.length === 3) both++;
+      const named = new Set(earned.flatMap((slip) => slip.word ?? []));
+      expect(named.size, roll).toBeLessThanOrEqual(1);
+    }
+    expect(both).toBeGreaterThan(20);
   });
 });
