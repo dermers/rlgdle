@@ -403,7 +403,6 @@ amnic
 amok
 amoks
 amole
-among
 amort
 amour
 amp
@@ -2027,7 +2026,6 @@ cires
 cirri
 cis
 cisco
-cissy
 cist
 cists
 cite
@@ -2867,11 +2865,6 @@ dig
 dight
 digit
 digs
-dike
-diked
-diker
-dikes
-dikey
 dill
 dills
 dilly
@@ -4490,7 +4483,6 @@ genet
 genic
 genie
 genii
-genip
 genoa
 genom
 genre
@@ -4568,8 +4560,6 @@ gink
 ginks
 ginny
 gins
-gip
-gipon
 gird
 girds
 girl
@@ -5145,7 +5135,6 @@ hefty
 heh
 hehs
 heigh
-heils
 heir
 heirs
 heist
@@ -7833,9 +7822,6 @@ ninja
 ninny
 ninon
 ninth
-nipa
-nipas
-nippy
 nisei
 nisi
 nisus
@@ -7876,10 +7862,6 @@ nodus
 noel
 noels
 noes
-nog
-nogg
-noggs
-nogs
 noh
 nohow
 noil
@@ -9168,7 +9150,6 @@ push
 pushy
 puss
 put
-puton
 puts
 putt
 putti
@@ -10736,14 +10717,10 @@ snibs
 snick
 snide
 sniff
-snip
-snipe
 snit
 snits
 snob
 snobs
-snog
-snogs
 snood
 snook
 snool
@@ -11009,7 +10986,6 @@ spur
 spurn
 spurs
 spurt
-sputa
 spy
 squab
 squad

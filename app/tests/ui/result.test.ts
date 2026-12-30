@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { RollRecord } from '../../src/play';
-import { bestLine, collectionLine, scrapLine, splitBadges, teaserWords, wordMoment } from '../../src/ui/result';
+import { bestLine, collectionLine, litPieces, scrapLine, splitBadges, teaserWords, wordMoment } from '../../src/ui/result';
 import { record } from './fakes';
 
 const day = (n: number) => `2026-12-${String(n).padStart(2, '0')}`;
@@ -66,5 +66,12 @@ describe('poem teaser', () => {
     const words = teaserWords(roll);
     expect(new Set(words).size).toBe(3);
     expect(teaserWords(roll)).toEqual(words);
+  });
+});
+
+describe('letters a badge lit', () => {
+  it('are split where there is a gap', () => {
+    expect(litPieces('CAXNY', [0, 1, 3, 4])).toEqual(['CA', 'NY']);
+    expect(litPieces('XMINX', [1, 2, 3])).toEqual(['MIN']);
   });
 });

@@ -230,7 +230,6 @@ amid	35
 amiss	35
 amoeba	35
 amok	35
-among	10
 amoral	35
 amount	10
 ampere	35
@@ -1389,7 +1388,6 @@ catchy	35
 cater	20
 caters	20
 catnap	35
-catnip	35
 cats	20
 cattle	20
 caucus	35
@@ -2329,9 +2327,6 @@ digest	20
 digit	10
 digits	10
 digs	20
-dike	35
-diked	35
-dikes	35
 diking	35
 dilate	35
 dill	35
@@ -6009,8 +6004,6 @@ ninety	35
 ninny	35
 ninth	35
 ninths	35
-nipped	35
-nippy	35
 nits	35
 nitwit	35
 noble	20
@@ -8394,11 +8387,6 @@ snide	35
 snider	35
 sniff	20
 sniffs	35
-snip	35
-snipe	35
-sniped	35
-sniper	35
-snipes	35
 snitch	35
 snob	35
 snobs	35
@@ -9630,7 +9618,6 @@ turkey	35
 turn	10
 turned	10
 turner	35
-turnip	35
 turns	10
 turret	35
 turtle	35

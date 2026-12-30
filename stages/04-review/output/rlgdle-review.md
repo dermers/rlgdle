@@ -38,6 +38,17 @@ No second roll through normal use, and no lost roll, in Chromium, WebKit and Fir
 
 The coordinator also blocked the 17 borderline terms the reviewer left to judgement, because the owner's rule is strict and they cost two obscure words.
 
+**Final round.** The reviewer replayed 140,853 reveals (10 million frames) and 42,741 rolls, and compared the list again with outside lists.
+
+| ID | Severity | Finding | Result |
+|---|---|---|---|
+| F1 | **Serious** | The Road Trip card joined two state codes across a gap. On 83 rolls that spelled a blocked term, and on others nonsense | Fixed: codes are named separately. Every pair of codes is tested |
+| F2 | **Serious** | More slurs and respellings could be rolled | Fixed: 51 terms added, including three short ones kept until then for the ordinary words they cost |
+| F3 | Moderate | Near Miss could say "Did you mean" with a different word from Typo or Autocorrect | Fixed: it has its own sentence |
+| F4 | Minor | Petting Zoo missed some animals | Fixed, except OX. It would more than double the badge's odds |
+
+The blocked list now has 221 terms. Two short terms, `wvt` and `nob` in ROT13, are left out on purpose, because they are nearly always read as something else and would cost common words. No list is complete, and slurs in languages other than English are only partly covered.
+
 ### Odds and scoring
 
 An independent recount matched every badge exactly.

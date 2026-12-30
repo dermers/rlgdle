@@ -19,6 +19,19 @@ export function wordMoment({ letters, words }: ScoredRoll): number[] {
   return start < 0 ? [] : Array.from(word, (_, i) => start + i);
 }
 
+/**
+ * The letters a badge lit, split wherever there is a gap. Never join the pieces:
+ * together they could spell something the roll doesn't.
+ */
+export function litPieces(letters: string, tiles: readonly number[]): string[] {
+  const pieces: string[] = [];
+  tiles.forEach((tile, i) => {
+    if (i > 0 && tile === tiles[i - 1]! + 1) pieces[pieces.length - 1] += letters[tile]!;
+    else pieces.push(letters[tile]!);
+  });
+  return pieces;
+}
+
 const LOWEST_RANK_SHOWN = 5;
 const ordinals = new Intl.PluralRules('en-US', { type: 'ordinal' });
 const SUFFIXES: Partial<Record<Intl.LDMLPluralRule, string>> = { one: 'st', two: 'nd', few: 'rd' };

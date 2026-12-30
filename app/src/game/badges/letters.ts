@@ -22,7 +22,7 @@ const LETTERS: [name: string, emoji: string, poem: string][] = [
   ['Quebec', '🍁', 'quilt quack quarrel'],
   ['Romeo', '💌', 'raisin rumble romantic'],
   ['Sierra', '🌲', 'spoon sparkle sleepy'],
-  ['Tango', '💃', 'teapot turnip tremble'],
+  ['Tango', '💃', 'teapot tulip tremble'],
   ['Uniform', '🎽', 'umbrella unicycle unusual'],
   ['Victor', '✌️', 'vegetable vanish velvet'],
   ['Whiskey', '🥃', 'walrus wander wicked'],

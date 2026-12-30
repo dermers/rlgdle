@@ -1,5 +1,6 @@
 import { badgeById, letterValues, type EarnedBadge } from '../../game';
 import { formatNumber, nameFromId } from '../format';
+import { litPieces } from '../result';
 import { badgeTier } from '../tiers';
 import { TierChip } from './TierChip';
 import { TileRow } from './Tile';
@@ -10,14 +11,17 @@ const WORD_NOTES: Record<string, readonly [before: string, after: string]> = {
   autocorrect: ['Did you mean', '?'],
   'fat-finger': ['Did you mean', '?'],
   swapped: ['Did you mean', '?'],
-  'near-miss': ['Did you mean', '?'],
+  'near-miss': ['Four of your letters are close to', '.'],
   backwords: ['You found', ', right to left.'],
   scrambled: ['Shuffled, it’s', '.'],
 };
 
 function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
   if (badgeById(id)?.group === 'finds') {
-    return { before: 'You found', word: word?.toUpperCase() ?? tiles.map((i) => letters[i]).join(''), after: '.' };
+    const pieces = word ? [word.toUpperCase()] : litPieces(letters, tiles);
+    // State codes can overlap, like MI and IN in MIN, which the lit tiles show better than a sentence.
+    if (id === 'road-trip' && pieces.some((piece) => piece.length > 2)) return undefined;
+    return { before: 'You found', word: pieces.join(' and '), after: '.' };
   }
   const note = WORD_NOTES[id];
   return note && word ? { before: note[0], word: word.toUpperCase(), after: note[1] } : undefined;
