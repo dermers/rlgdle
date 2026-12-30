@@ -42,7 +42,7 @@ describe('canAdd', () => {
 
   it('stops at the word limit, not counting punctuation', () => {
     const eleven = Array<string>(POEM_MAX_WORDS - 1).fill('the');
-    expect(canAdd(roll, [...eleven, ',', '—', '.'], 'crown')).toBe(true);
+    expect(canAdd(roll, ['the', ',', 'the', '—', ...eleven.slice(2), '.'], 'crown')).toBe(true);
     const twelve = [...eleven, 'the'];
     expect(canAdd(roll, twelve, 'crown')).toBe(false);
     expect(canAdd(roll, twelve, 'the')).toBe(false);
@@ -50,11 +50,20 @@ describe('canAdd', () => {
   });
 });
 
+it.each([',', '—', '.'])('allows "%s" only straight after a word', (mark) => {
+  expect(canAdd(record(), [], mark)).toBe(false);
+  expect(canAdd(record(), ['the'], mark)).toBe(true);
+  for (const before of [',', '—', '.']) expect(canAdd(record(), ['the', before], mark)).toBe(false);
+  expect(canAdd(record(), ['the', ',', 'crown'], mark)).toBe(true);
+});
+
 it('checks a whole poem', () => {
   expect(isAllowedPoem(record(), [])).toBe(true);
   expect(isAllowedPoem(record(), ['the', 'queen', 'is', 'not', 'in', '.'])).toBe(true);
   expect(isAllowedPoem(record(), ['crown', 'crown'])).toBe(false);
   expect(isAllowedPoem(record(), ['banana'])).toBe(false);
+  expect(isAllowedPoem(record(), ['.', 'crown'])).toBe(false);
+  expect(isAllowedPoem(record(), ['crown', '—', ',', 'the'])).toBe(false);
   expect(isAllowedPoem(record(), Array<string>(13).fill('the'))).toBe(false);
 });
 

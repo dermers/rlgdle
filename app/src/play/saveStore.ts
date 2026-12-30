@@ -40,6 +40,8 @@ export function createLocalSaveStore(storage?: Storage): SaveStore {
 
   function write(save: Save): void {
     const text = JSON.stringify(save);
+    // Anything that couldn't be loaded again (NaN becomes null, say) must not replace a good save.
+    if (parseSave(text).status !== 'ok') throw new PlayError('storage');
     const kept = withStorage((s) => {
       s.setItem(SAVE_KEY, text);
       return s.getItem(SAVE_KEY);

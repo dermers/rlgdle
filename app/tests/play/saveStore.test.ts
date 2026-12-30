@@ -38,6 +38,21 @@ describe('load and commitRoll', () => {
     expect(storage.getItem(KEY)).toBe(before);
   });
 
+  it.each([
+    ['NaN EP', { ep: NaN }],
+    ['infinite EP', { ep: Infinity }],
+    ['a badge worth NaN', { badges: [earned('echo', NaN)] }],
+    ['the wrong letters', { letters: 'queen' }],
+  ])('refuses a record with %s, which could not be loaded again', async (_name, over) => {
+    const store = createLocalSaveStore(storage);
+    await store.commitRoll(record('2026-12-29'));
+    const before = storage.getItem(KEY);
+    await expect(store.commitRoll(record('2026-12-30', over))).rejects.toMatchObject({ code: 'storage' });
+    expect(storage.getItem(KEY)).toBe(before);
+    expect(storage.getItem(BACKUP)).toBeNull();
+    expect(store.recovered).toBe(false);
+  });
+
   it('reports storage that refuses to write', async () => {
     vi.spyOn(storage, 'setItem').mockImplementation(() => {
       throw new DOMException('full', 'QuotaExceededError');
@@ -164,6 +179,8 @@ describe('setPoem', () => {
     ['too many words', '2026-12-30', Array<string>(13).fill('the')],
     ['a word outside the bank', '2026-12-30', ['banana']],
     ['a word used too often', '2026-12-30', ['crown', 'crown']],
+    ['punctuation at the start', '2026-12-30', [',', 'crown']],
+    ['punctuation twice in a row', '2026-12-30', ['crown', '.', '.']],
   ])('refuses %s', async (_name, day, words) => {
     const store = createLocalSaveStore(storage);
     await store.commitRoll(record('2026-12-29'));

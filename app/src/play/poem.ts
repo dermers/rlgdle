@@ -8,8 +8,8 @@ const LINKING: readonly string[] = ['a', 'the', 'and', 'of', 'to', 'in', 'on', '
 const PUNCTUATION: readonly string[] = [',', '—', '.'];
 
 /**
- * `words` can hold the same word more than once, and each copy can be used once. Linking words and
- * punctuation can be used any number of times.
+ * `words` can hold the same word more than once, and each copy can be used once. Linking words can
+ * be used any number of times, and so can punctuation, but only straight after a word.
  */
 export function poemBank(record: RollRecord): {
   words: string[];
@@ -24,7 +24,10 @@ export function poemBank(record: RollRecord): {
 }
 
 export function canAdd(record: RollRecord, poem: string[], token: string): boolean {
-  if (PUNCTUATION.includes(token)) return true;
+  if (PUNCTUATION.includes(token)) {
+    const previous = poem.at(-1);
+    return previous !== undefined && !PUNCTUATION.includes(previous);
+  }
   if (poem.filter((used) => !PUNCTUATION.includes(used)).length >= POEM_MAX_WORDS) return false;
   if (LINKING.includes(token)) return true;
   return count(poemBank(record).words, token) > count(poem, token);

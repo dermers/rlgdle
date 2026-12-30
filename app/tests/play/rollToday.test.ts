@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createHostRollSource } from '../../src/play/rollSource';
 import { rollToday } from '../../src/play/rollToday';
 import { createLocalSaveStore } from '../../src/play/saveStore';
+import type { RollSource } from '../../src/play/types';
 import { FakeStorage, fakeLocks, fakeSource, record, scored } from './helpers';
 
 vi.mock('../../src/game', async () => (await import('./helpers')).fakeGame());
@@ -17,6 +18,17 @@ afterEach(() => {
 });
 
 const savedRolls = async () => (await createLocalSaveStore(storage).load()).rolls;
+
+/** Two separate copies of the code over one storage, as in two tabs. */
+async function openTabs() {
+  const tabs = [];
+  for (let i = 0; i < 2; i++) {
+    vi.resetModules();
+    const play = await import('../../src/play');
+    tabs.push((source: RollSource) => play.rollToday(source, play.createLocalSaveStore(storage)));
+  }
+  return tabs;
+}
 
 describe.each([
   ['with Web Locks', () => ({ locks: fakeLocks() })],
@@ -48,15 +60,28 @@ describe.each([
 it('keeps one roll when two tabs roll at once', async () => {
   vi.stubGlobal('navigator', { locks: fakeLocks() });
   const source = fakeSource();
-  const tabs = [];
-  for (let i = 0; i < 2; i++) {
-    vi.resetModules(); // a separate copy of the code, as in a separate tab
-    tabs.push((await import('../../src/play/rollToday')).rollToday);
-  }
-  expect(tabs[0]).not.toBe(tabs[1]);
-  const results = await Promise.all(tabs.map((roll) => roll(source, createLocalSaveStore(storage))));
+  const results = await Promise.all((await openTabs()).map((roll) => roll(source)));
   expect(source.rollCount).toBe(1);
   expect(results[1]?.record).toEqual(results[0]?.record);
+});
+
+it('shows the kept roll in both tabs when Web Locks are missing', async () => {
+  vi.stubGlobal('navigator', {});
+  const source = fakeSource();
+  const results = await Promise.all((await openTabs()).map((roll) => roll(source)));
+  expect(source.rollCount).toBe(2); // both drew letters, but only one roll was kept
+  expect(results.map((r) => r.fresh).sort()).toEqual([false, true]);
+  expect(results[1]?.record).toEqual(results[0]?.record);
+  expect(await savedRolls()).toEqual([results[0]?.record]);
+});
+
+it('gives no roll when the scored roll could not be loaded again', async () => {
+  const store = createLocalSaveStore(storage);
+  await store.commitRoll(record('2026-12-29'));
+  const source = fakeSource();
+  vi.spyOn(source, 'roll').mockResolvedValue(scored('QUEEN', { ep: NaN }));
+  await expect(rollToday(source, store)).rejects.toMatchObject({ code: 'storage' });
+  expect((await savedRolls()).map((r) => r.day)).toEqual(['2026-12-29']);
 });
 
 it('returns the finished record, ready to save', async () => {
@@ -135,9 +160,9 @@ it.each([
   await expect(rollToday(fakeSource(), createLocalSaveStore(storage))).rejects.toMatchObject({ code: 'storage' });
 });
 
-it('gives no roll when the save reads back differently', async () => {
+it('gives no roll when the save reads back damaged', async () => {
   const setItem = storage.setItem.bind(storage);
-  vi.spyOn(storage, 'setItem').mockImplementation((key, value) => setItem(key, value.replace('QUEEN', 'LEVEL')));
+  vi.spyOn(storage, 'setItem').mockImplementation((key, value) => setItem(key, value.slice(0, 40)));
   await expect(rollToday(fakeSource(), createLocalSaveStore(storage))).rejects.toMatchObject({ code: 'storage' });
 });
 
