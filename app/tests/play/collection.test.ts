@@ -1,7 +1,9 @@
-import { expect, it } from 'vitest';
-import { bestRoll, collection, isNewBadge, lifetimeEp } from '../../src/play/collection';
+import { expect, it, vi } from 'vitest';
+import { badgesFound, bestRoll, collection, isNewBadge, lifetimeEp } from '../../src/play/collection';
 import type { Save } from '../../src/play/types';
 import { earned, record } from './helpers';
+
+vi.mock('../../src/game', async () => (await import('./helpers')).fakeGame());
 
 const first = record('2026-12-28', { ep: 50, badges: [earned('echo')] });
 const second = record('2026-12-29', { ep: 90, badges: [earned('typo'), earned('echo')] });
@@ -43,4 +45,10 @@ it('totals EP', () => {
 it('finds the best roll, keeping the earliest on a tie', () => {
   expect(bestRoll(save)).toBe(second);
   expect(bestRoll(empty)).toBeUndefined();
+});
+
+it('counts the badges found, leaving out any that no longer exist', () => {
+  expect(badgesFound(save)).toBe(2);
+  expect(badgesFound({ schema: 1, rolls: [record('2026-12-28', { badges: [earned('retired'), earned('echo')] })] })).toBe(1);
+  expect(badgesFound(empty)).toBe(0);
 });

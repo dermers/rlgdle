@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
 import { randomLetters, scoreRoll } from '../../src/game';
+import { nearestWord } from '../../src/play/nearestWord';
+import { createHostRollSource } from '../../src/play/rollSource';
 import { createLocalSaveStore } from '../../src/play/saveStore';
 import type { RollRecord } from '../../src/play/types';
 import { FakeStorage } from './helpers';
@@ -28,4 +30,18 @@ it('keeps 200 really scored rolls exactly as they were', async () => {
   const store = createLocalSaveStore(storage);
   expect((await store.load()).rolls).toEqual(records);
   expect(store.recovered).toBe(false);
+});
+
+it('rolls real letters by default', async () => {
+  const roll = await createHostRollSource().roll('2026-12-30');
+  expect(roll.letters).toMatch(/^[A-Z]{5}$/);
+  expect(roll).toEqual(scoreRoll(roll.letters));
+});
+
+it.each([
+  ['QUEEN', 'You spelled QUEEN.', undefined],
+  ['QUEEM', 'One slip from QUEEN.', 'One slip from QUEEN'],
+  ['PCKSY', 'Two slips from PICKS.', 'Two slips from PICKS'],
+])('says how close %s came to a word', (letters, screen, share) => {
+  expect(nearestWord({ ...scoreRoll(letters), day: '2026-12-30', poem: [] })).toEqual({ screen, share });
 });

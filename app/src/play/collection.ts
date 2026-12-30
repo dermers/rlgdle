@@ -1,3 +1,4 @@
+import { badgeById } from '../game';
 import type { DayKey, RollRecord, Save } from './types';
 
 /** Every badge ever earned, by ID. */
@@ -11,6 +12,11 @@ export function collection(save: Save): Map<string, { count: number; firstDay: D
     }
   }
   return found;
+}
+
+/** How many of today's catalog have been found. Badges that no longer exist don't count. */
+export function badgesFound(save: Save): number {
+  return [...collection(save).keys()].filter((id) => badgeById(id) !== undefined).length;
 }
 
 /** Whether this roll was the first to earn the badge. The roll doesn't have to be saved yet. */

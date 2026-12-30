@@ -1,7 +1,7 @@
 import { withPlayLock } from './playLock';
 import { isAllowedPoem } from './poem';
 import { parseSave } from './saveShape';
-import { PlayError, type Save, type SaveStore } from './types';
+import { DayOverError, PlayError, type Save, type SaveStore } from './types';
 
 const SAVE_KEY = 'rlgdle.save';
 const BACKUP_KEY = 'rlgdle.save.unreadable';
@@ -25,16 +25,21 @@ export function createLocalSaveStore(storage?: Storage): SaveStore {
    */
   function read(): Save {
     const raw = withStorage((s) => s.getItem(SAVE_KEY));
+    recovered = false;
     if (raw === null) return { schema: 1, rolls: [] };
 
     const parsed = parseSave(raw);
     if (parsed.status === 'ok') return parsed.save;
     if (parsed.status === 'newer') throw new PlayError('storage');
 
-    withStorage((s) => {
-      if (s.getItem(BACKUP_KEY) === null) s.setItem(BACKUP_KEY, raw);
-    });
     recovered = true;
+    try {
+      withStorage((s) => {
+        if (s.getItem(BACKUP_KEY) === null) s.setItem(BACKUP_KEY, raw);
+      });
+    } catch {
+      // No room for a second copy. Playing on matters more than keeping text nobody can read.
+    }
     return { schema: 1, rolls: [] };
   }
 
@@ -47,6 +52,7 @@ export function createLocalSaveStore(storage?: Storage): SaveStore {
       return s.getItem(SAVE_KEY);
     });
     if (kept !== text) throw new PlayError('storage');
+    recovered = false;
   }
 
   return {
@@ -70,7 +76,7 @@ export function createLocalSaveStore(storage?: Storage): SaveStore {
       withPlayLock(async () => {
         const { rolls } = read();
         const latest = rolls.at(-1);
-        if (latest?.day !== day) throw new RangeError('Only the latest roll can have its poem changed');
+        if (latest?.day !== day) throw new DayOverError();
         if (!isAllowedPoem(latest, poem)) throw new RangeError('That poem uses words this roll does not have');
         write({ schema: 1, rolls: [...rolls.slice(0, -1), { ...latest, poem }] });
       }),

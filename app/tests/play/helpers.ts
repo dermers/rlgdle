@@ -2,8 +2,15 @@ import type { BadgeInfo, EarnedBadge, ScoredRoll } from '../../src/game/types';
 import type { RollRecord, RollSource } from '../../src/play/types';
 
 /** Stands in for src/game, so these tests check play logic against known badges. */
-export function badge(id: string, name: string, emoji: string, tier: BadgeInfo['tier'], poemWords: string[]): BadgeInfo {
-  return { id, name, emoji, tier, poemWords, group: 'words', rule: 'A rule.', ep: 1, probability: 0.1 };
+export function badge(
+  id: string,
+  name: string,
+  emoji: string,
+  tier: BadgeInfo['tier'],
+  poemWords: string[],
+  group: BadgeInfo['group'] = 'words',
+): BadgeInfo {
+  return { id, name, emoji, tier, poemWords, group, rule: 'A rule.', ep: 1, probability: 0.1 };
 }
 
 export const FAKE_BADGES: BadgeInfo[] = [
@@ -11,11 +18,15 @@ export const FAKE_BADGES: BadgeInfo[] = [
   badge('double-letter', 'Double Letter', '👯', 'common', ['double', 'letter', 'twin']),
   badge('echo', 'Echo', '🔊', 'common', ['echo', 'sound']),
   badge('typo', 'Typo', '🤏', 'uncommon', ['typo', 'almost']),
+  badge('quebec', 'Quebec', '⚜️', 'common', ['quebec', 'quiet'], 'letters'),
+  badge('uniform', 'Uniform', '👔', 'common', ['uniform', 'under'], 'letters'),
 ];
 
 export function fakeGame() {
   return {
     badgeById: (id: string) => FAKE_BADGES.find((info) => info.id === id),
+    // Real thresholds, near enough: rarer badges are worth more.
+    earnedTier: (ep: number) => (ep > 100_000 ? 'epic' : ep > 1000 ? 'uncommon' : 'common'),
     randomLetters: () => 'QUEEN',
     scoreRoll: (letters: string) => scored(letters),
   };
