@@ -76,7 +76,8 @@ a,
   border-radius: 0.375rem;
 }
 
-.visually-hidden:not(:focus-visible) {
+/* Stays hidden with focus. Otherwise a focused heading moves the page, and a click can miss its button. */
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;

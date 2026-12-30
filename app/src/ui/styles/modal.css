@@ -1,5 +1,5 @@
 .modal {
-  width: min(100vw - 2rem, 40rem);
+  width: min(100vw - 2rem - env(safe-area-inset-left) - env(safe-area-inset-right), 40rem);
   max-width: none;
   max-height: min(100dvh - 2rem, 46rem);
   padding: 0;
