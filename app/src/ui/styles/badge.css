@@ -91,6 +91,36 @@
     0 0.25rem 2rem var(--glow);
 }
 
+/* The letter badges share one card, one to a row. */
+.letters-card {
+  grid-template-columns: minmax(0, 1fr);
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 0.625rem;
+  }
+}
+
+.letters-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.125rem 0.5rem;
+  font-weight: 600;
+}
+
 @media (width < 30rem) {
   .badge {
     padding: 0.75rem;
@@ -108,5 +138,18 @@
   /* Millions of EP need a line of their own. */
   .badge[data-tier='mythic'] :is(.badge-title, .badge-ep) {
     grid-column: 2 / -1;
+  }
+}
+
+@media (forced-colors: active) {
+  .badge {
+    border-color: CanvasText;
+  }
+  .badge:is([data-tier='epic'], [data-tier='legendary'], [data-tier='mythic']) {
+    border-width: 3px;
+  }
+  .badge :is(.tier-chip, .new-chip),
+  .verdict .tier-chip {
+    border: 1px solid CanvasText;
   }
 }

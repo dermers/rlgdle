@@ -1,4 +1,4 @@
-import { badgeById, type EarnedBadge } from '../../game';
+import { badgeById, letterValues, type EarnedBadge } from '../../game';
 import { formatNumber, nameFromId } from '../format';
 import { badgeTier } from '../tiers';
 import { TierChip } from './TierChip';
@@ -15,6 +15,14 @@ const WORD_NOTES: Record<string, readonly [before: string, after: string]> = {
   scrambled: ['Shuffled, it’s', '.'],
 };
 
+function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
+  if (badgeById(id)?.group === 'finds') {
+    return { before: 'You found', word: word?.toUpperCase() ?? tiles.map((i) => letters[i]).join(''), after: '.' };
+  }
+  const note = WORD_NOTES[id];
+  return note && word ? { before: note[0], word: word.toUpperCase(), after: note[1] } : undefined;
+}
+
 interface BadgeCardProps {
   badge: EarnedBadge;
   letters: string;
@@ -24,7 +32,7 @@ interface BadgeCardProps {
 export function BadgeCard({ badge, letters, isNew }: BadgeCardProps) {
   const info = badgeById(badge.id);
   const tier = badgeTier(badge);
-  const note = badge.word ? WORD_NOTES[badge.id] : undefined;
+  const note = noteFor(badge, letters);
   return (
     <article className="badge" data-tier={tier}>
       <span className="badge-emoji" aria-hidden="true">
@@ -42,11 +50,11 @@ export function BadgeCard({ badge, letters, isNew }: BadgeCardProps) {
         {info && <p className="badge-rule">{info.rule}</p>}
         {note && (
           <p className="badge-note">
-            {note[0]} <strong>{badge.word?.toUpperCase()}</strong>
-            {note[1]}
+            {note.before} <strong>{note.word}</strong>
+            {note.after}
           </p>
         )}
-        <TileRow letters={letters} size="mini" tier={tier} lit={badge.tiles} />
+        <TileRow letters={letters} size="mini" tier={tier} lit={badge.tiles} values={letterValues(badge.id, letters)} />
       </div>
     </article>
   );
