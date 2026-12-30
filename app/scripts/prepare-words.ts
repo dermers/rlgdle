@@ -27,8 +27,8 @@ const isClean = (word: string) =>
 
 const enable = new Set(readWords(enablePath).filter(isClean));
 
+enable.add(CREATOR);
 const words = [...enable].filter((word) => word.length >= 2 && word.length <= 5);
-words.push(CREATOR);
 
 const everyday = new Map<string, number>();
 for (const size of EVERYDAY_SIZES) {
@@ -40,7 +40,7 @@ for (const size of EVERYDAY_SIZES) {
     }
   }
 }
-everyday.set(CREATOR, 35);
+everyday.set(CREATOR, EVERYDAY_SIZES.at(-1)!);
 
 const lines = [...everyday].sort(([a], [b]) => (a < b ? -1 : 1)).map((entry) => entry.join('\t'));
 writeFileSync(join(dataFolder, 'words.txt'), `${words.sort().join('\n')}\n`);

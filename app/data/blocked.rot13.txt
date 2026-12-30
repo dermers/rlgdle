@@ -3,11 +3,13 @@
 # Longer terms are cut to the part that fits in five letters.
 arteb
 arten
+arter
 avt
 bsnl
 cbbs
 cbynp
 cbynx
+cnwrr
 cnxv
 cvpxn
 cvxrl
@@ -25,6 +27,7 @@ furzn
 fuvxf
 fxnax
 fyhg
+gebba
 genaa
 genal
 gjng
@@ -55,6 +58,7 @@ qlxr
 qnexl
 qnexv
 qntb
+qrtb
 rfxvz
 snt
 tbbx
@@ -71,6 +75,7 @@ urro
 uvgyr
 vawha
 wnc
+wrrg
 wvtno
 wvttn
 xenhg
