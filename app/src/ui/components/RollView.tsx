@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { badgeById, BADGES, type EarnedBadge } from '../../game';
-import { collection, isNewBadge, lifetimeEp, nearestWord, poemText, type RollRecord, type Save } from '../../play';
+import { badgesFound, isNewBadge, lifetimeEp, nearestWord, poemText, type RollRecord, type Save } from '../../play';
 import { handOffFocus } from '../focus';
 import { formatDay, formatNumber, plural } from '../format';
 import { bestLine, collectionLine, scrapLine, splitBadges, teaserWords, wordMoment } from '../result';
@@ -55,7 +55,7 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
 
   useEffect(() => {
     if (!expired) return;
-    notify(writing ? 'It’s a new day, so this poem stays as it is.' : 'A new roll is ready');
+    notify(writing ? 'It’s a new day, so this poem can’t be changed.' : 'A new roll is ready');
     // The poem editor may have just closed, leaving focus nowhere.
     if (document.activeElement === document.body) heading.current?.focus({ preventScroll: true });
   }, [expired, writing, notify]);
@@ -118,7 +118,7 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
           notify={notify}
         />
         <div className="reserved" inert={playing} aria-hidden={playing || undefined}>
-          <Progress save={game.save} record={record} fresh={fresh.size} playing={playing} />
+          <RollProgress save={game.save} record={record} fresh={fresh.size} />
           <NextRoll game={game} record={record} expired={expired} playing={playing} />
         </div>
       </div>
@@ -237,7 +237,7 @@ function RollActions({ game, record, editable, playing, played, writing, setWrit
           Skip
         </button>
       )}
-      {played && !playing && (
+      {played && !playing && !ready && (
         <span className="button skip skip-leaving" aria-hidden="true">
           Skip
         </span>
@@ -255,19 +255,16 @@ function RollActions({ game, record, editable, playing, played, writing, setWrit
   );
 }
 
-function Progress({ save, record, fresh, playing }: { save: Save; record: RollRecord; fresh: number; playing: boolean }) {
-  const earned = collection(save);
-  const found = BADGES.filter(({ id }) => earned.has(id)).length;
+function RollProgress({ save, record, fresh }: { save: Save; record: RollRecord; fresh: number }) {
   const best = bestLine(save, record);
-  const lifetime = lifetimeEp(save);
   return (
     <div className="progress-lines">
       {best && <p>{best}</p>}
       <p>
-        <a href={hrefFor('collection')}>{collectionLine({ fresh, found, total: BADGES.length })}</a>
+        <a href={hrefFor('collection')}>{collectionLine({ fresh, found: badgesFound(save), total: BADGES.length })}</a>
       </p>
       <p className="lifetime">
-        Lifetime EP: <CountUp value={playing ? lifetime - record.ep : lifetime} />
+        Lifetime EP: {formatNumber(lifetimeEp(save))}
       </p>
     </div>
   );

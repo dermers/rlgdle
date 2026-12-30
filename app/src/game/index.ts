@@ -4,7 +4,7 @@ import rankingData from '../generated/ranking.json';
 import { CATALOG } from './badges';
 import { createSearchCorrections } from './corrections';
 import { createDictionary } from './dictionary';
-import { createGuard, drawLetters, secureRandom } from './guard';
+import { createGuard, createRollGuard, drawLetters, secureRandom } from './guard';
 import { toNumbers } from './letters';
 import { badgeTier, type Ranking } from './ranking';
 import { describeBadge, scoreWith, type Rules } from './score';
@@ -61,8 +61,10 @@ export function canStillSpell(firstFour: string): boolean {
 
 const isBlocked = createGuard(dictionaryData.blocked);
 
+const cannotBeRolled = createRollGuard(dictionaryData);
+
 /** Whether text of any length has a blocked term in it. Anything but a letter breaks up the text. */
 export const containsBlocked = (text: string): boolean => isBlocked(toNumbers(text));
 
 export const randomLetters = (random: (max: number) => number = secureRandom): string =>
-  drawLetters(isBlocked, random);
+  drawLetters(cannotBeRolled, random);

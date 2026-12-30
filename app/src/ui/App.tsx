@@ -118,7 +118,7 @@ function useResultAnnouncement({ phase, record }: Game, route: Route, announce: 
   }, [phase, record, route, announce]);
 }
 
-export function describeRoll({ letters, tier, percentile, ep, badges }: RollRecord): string {
+function describeRoll({ letters, tier, percentile, ep, badges }: RollRecord): string {
   const spelled = [...letters].join(' ');
   return `You rolled ${spelled}. ${TIER_NAMES[tier]}, ${percentileText(percentile).toLowerCase()}. ${formatNumber(ep)} EP from ${plural(badges.length, 'badge')}.`;
 }

@@ -13,9 +13,10 @@ Rules that hold across features. Exact values live in code and data, listed at t
 
 - A slur never appears on screen, in a result or in any frame of the reveal.
 - A roll that contains a blocked term is redrawn whole, silently, before it is saved or shown.
+- The only exception is an ordinary five-letter word on the hand-checked list in `app/data/ordinary.txt`, like SPICE. It must be the whole roll, and the reveal never shows the blocked part by itself.
 - Excluded words may appear as letters but never count as words, corrections or poem words. They cover sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing stays in.
 - When a term is blocked, its short forms and alternate spellings are blocked too.
-- No word, poem word or badge name may contain a blocked term.
+- No other word, poem word or badge name may contain a blocked term.
 - Lists stay ROT13 in the repo. The site ships blocked terms only as numbers. Never print decoded entries in code, tests, logs, commits or reports.
 
 ## Scoring

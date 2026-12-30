@@ -1,7 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
+import { readOrdinaryWords } from '../../scripts/dictionary-data';
 import { badgeById, containsBlocked, randomLetters, scoreRoll } from '../../src/game';
 import { WORD_LISTS } from '../../src/game/badges/wordLists';
+import { litPieces } from '../../src/ui/result';
 import { BadgeCard } from '../../src/ui/components/BadgeCard';
 import { seededRandom } from '../game/shared';
 
@@ -34,6 +36,20 @@ it('never spells a blocked term, whatever two states a roll holds', () => {
   expect(shown).toBeGreaterThan(2000);
   expect(bad).toBe(0);
 }, 60_000);
+
+it('never picks a blocked term out of an ordinary word', () => {
+  for (const word of readOrdinaryWords()) {
+    const letters = word.toUpperCase();
+    const { badges } = scoreRoll(letters);
+    expect(badges.some(({ id }) => id === 'real-word')).toBe(true);
+    for (const badge of badges) {
+      const html = renderToStaticMarkup(<BadgeCard badge={badge} letters={letters} isNew={false} />);
+      const lit = [...html.matchAll(/class="tile"([^>]*)>/g)].flatMap(([, attributes], i) => (attributes!.includes('dim') ? [] : [i]));
+      expect(litPieces(letters, lit).filter((piece) => piece !== letters && containsBlocked(piece)).length, `${letters} ${badge.id}`).toBe(0);
+    }
+    expect(notesFor(letters).filter((note) => containsBlocked(note.replace(letters, '')))).toEqual([]);
+  }
+});
 
 it('never suggests two words for one roll', () => {
   const random = seededRandom(11);

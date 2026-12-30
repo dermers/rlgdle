@@ -72,3 +72,29 @@ test('Skip is centered', async ({ page }) => {
   const middle = await page.evaluate(() => document.documentElement.clientWidth / 2);
   expect(Math.abs(x + width / 2 - middle)).toBeLessThanOrEqual(1);
 });
+
+for (const [width, height] of [[844, 390], [667, 375], [390, 844], [320, 568]] as const) {
+  test(`Skip is on screen and can be pressed at ${width}x${height}`, async ({ page }) => {
+    await page.setViewportSize({ width, height });
+    await page.goto('./');
+    await rollButton(page).click();
+    const { y, height: tall } = await boxOf(skipButton(page));
+    expect(y).toBeGreaterThanOrEqual(0);
+    expect(y + tall).toBeLessThanOrEqual(height);
+    // Clicking at the spot itself fails if anything, such as the navigation, lies on top.
+    const { x, width: wide } = await boxOf(skipButton(page));
+    await page.mouse.click(x + wide / 2, y + tall / 2);
+    await expect(finishedRoll(page)).toBeVisible();
+  });
+}
+
+test('nothing below the buttons moves when the result appears', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('./');
+  await rollButton(page).click();
+  await expect(skipButton(page)).toBeVisible();
+  const before = await page.locator('.countdown').boundingBox();
+  await skipButton(page).click();
+  await expect(page.locator('.countdown strong')).toBeVisible();
+  await expect.poll(async () => (await page.locator('.countdown').boundingBox())!.y).toBeCloseTo(before!.y, 0);
+});

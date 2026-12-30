@@ -24,7 +24,7 @@ Open the address Vite prints. The site is served under `/rlgdle/`.
 | `npm run preview` | Serves the built site |
 | `npm run typecheck` | Type checks |
 | `npm test` | Unit tests |
-| `npm run test:e2e` | Browser tests. Run `npx playwright install` once first |
+| `npm run test:e2e` | Browser tests of the built site. Run `npm run build` first, and `npx playwright install` once |
 | `npm run data` | Scores every allowed roll and rewrites the odds and ranking data |
 | `npm run data -- --check` | Fails if the committed data is out of date |
 

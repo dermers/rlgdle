@@ -5,7 +5,7 @@ Protocol: [review-protocol.md](../../../shared/review-protocol.md). Offensive te
 ## Scope
 
 - **First round:** commit `1aaa6d9`, all code. Four adversarial reviewers (rerolls and saves; slurs and word lists; odds and scoring; accessibility and phones), then three collaborative reviewers (game feel, copy, code clarity) who answered each other in a second round.
-- **Final round:** commit `bdc0d22`, two fresh reviewers (filter and rules; whole site and code).
+- **Final round:** commits `bdc0d22` to `ddb1c4f`, two fresh reviewers (filter and rules; whole site and code).
 
 ## Findings
 
@@ -49,6 +49,8 @@ The coordinator also blocked the 17 borderline terms the reviewer left to judgem
 
 The blocked list now has 221 terms. Two short terms, `wvt` and `nob` in ROT13, are left out on purpose, because they are nearly always read as something else and would cost common words. No list is complete, and slurs in languages other than English are only partly covered.
 
+The owner then asked for ordinary five-letter words that contain a slur, like SPICE, to be allowed. Fifteen were chosen by hand. The coordinator added tests that the shorter term never stands alone on the tiles or on a badge card.
+
 ### Odds and scoring
 
 An independent recount matched every badge exactly.
@@ -75,6 +77,19 @@ axe found no violations in 34 screen states.
 | A6, A7 | Minor | Skip was off center in WebKit and covered badges | Fixed |
 | A10, A12 | Minor | Faint markers in the light theme; an old announcement stayed | Fixed |
 
+### Whole site and code, final round
+
+No second roll and no lost roll in Chromium or WebKit. L1 to L7 and A1 to A12 were confirmed fixed, except A11, which wasn't retested with text spacing.
+
+| ID | Severity | Finding | Result |
+|---|---|---|---|
+| S1 | Moderate | The tests guarding the reveal against slurs could not fail. The site itself was clean | Fixed. Each safeguard was then broken on purpose, and a test caught it |
+| S2 | Moderate | Skip was off screen on phones held sideways | Fixed, with a browser test at four sizes |
+| S3, S5 | Minor | Words tapped during a save were lost, and a failed save could go unnoticed | Fixed: the editor holds still until the save finishes |
+| S4 | Minor | The page jumped 28 px at the finish on phones | Fixed, with a browser test |
+| S6, S8 | Minor | A missing README step and an odd message | Fixed |
+| S7 | Minor | If midnight passes during a reveal, the "new roll" message can cut off the screen reader's result | Accepted. The result stays on the page |
+
 ## Suggestions
 
 | Suggestion | Decision |
@@ -91,3 +106,13 @@ axe found no violations in 34 screen states.
 | Leave jackpots out of the badge total | Rejected. It shrinks a number the owner wanted near 200 |
 | Rename About to Help; "Save and share" | Rejected. The design says About, and Safari may refuse to share after waiting for a save |
 | Clearer code and docs (14 items) | 13 accepted; moving tier colors into one file is only documented |
+
+## Open findings
+
+All minor: L8, L9, W7 and S7, accepted above.
+
+Not covered by any review: real phones, real Safari, real screen readers, and slurs in most other languages.
+
+## Verdict
+
+Ready to release. No serious or moderate finding is open. Types, unit tests, the odds check, the build and the browser tests (Chromium, and WebKit at phone size) all pass after the last fix.

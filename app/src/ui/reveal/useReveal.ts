@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { canStillSpell, secureRandom, type ScoredRoll } from '../../game';
 import { splitBadges, wordMoment } from '../result';
 import { badgeTier, isBigTier } from '../tiers';
-import { revealFrames } from './frames';
+import { revealFrames, settledCount } from './frames';
 import { buildTimeline, nextEventAt, viewAt, type RevealView } from './timeline';
 
 export interface RevealState extends Omit<RevealView, 'frame'> {
@@ -42,5 +42,5 @@ export function useReveal(roll: ScoredRoll, playing: boolean, onFinish: () => vo
   }, [playing, timeline, onFinish]);
 
   if (!playing) return { ...viewAt(timeline, timeline.finishAt), word: 'done', letters: [...roll.letters] };
-  return { ...view, letters: frames[view.frame]! };
+  return { ...view, locked: settledCount(roll.letters, view.locked), letters: frames[view.frame]! };
 }

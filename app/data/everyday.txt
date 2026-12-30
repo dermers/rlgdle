@@ -5,6 +5,7 @@ abated	35
 abates	35
 abbey	35
 abbeys	35
+abbot	35
 abduct	35
 abet	35
 abets	35
@@ -230,6 +231,7 @@ amid	35
 amiss	35
 amoeba	35
 amok	35
+among	10
 amoral	35
 amount	10
 ampere	35
@@ -5996,6 +5998,7 @@ nicks	20
 niece	35
 nieces	35
 nifty	35
+night	10
 nimble	35
 nimbly	35
 nine	10
@@ -6004,6 +6007,7 @@ ninety	35
 ninny	35
 ninth	35
 ninths	35
+nippy	35
 nits	35
 nitwit	35
 noble	20
@@ -8387,6 +8391,8 @@ snide	35
 snider	35
 sniff	20
 sniffs	35
+snipe	35
+snips	35
 snitch	35
 snob	35
 snobs	35
@@ -8563,9 +8569,12 @@ spewed	35
 spews	35
 sphere	20
 sphinx	35
+spice	35
+spicy	35
 spider	35
 spied	35
 spies	20
+spike	20
 spill	20
 spills	35
 spin	20
@@ -8596,6 +8605,7 @@ spoken	10
 spokes	35
 sponge	35
 spongy	35
+spoof	20
 spool	20
 spools	35
 spoon	35
@@ -9080,6 +9090,7 @@ tapes	10
 taping	35
 tapped	35
 taps	35
+tardy	35
 target	10
 tariff	35
 tarred	35

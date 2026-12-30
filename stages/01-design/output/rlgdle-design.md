@@ -366,7 +366,7 @@ Typo badges name the word they found, as in "Did you mean QUEEN?". A roll never 
 
 **Blocked and excluded words**
 
-- **Blocked** terms are slurs, including shortened and alternate spellings that fit in five letters. A roll containing one can't happen. This is deliberately strict, so a few innocent words that contain a slur, such as NIGHT and SPICE, can't be rolled either. **(call)**
+- **Blocked** terms are slurs, including shortened and alternate spellings that fit in five letters. A roll containing one can't happen. This is deliberately strict. The one exception is a short, hand-checked list of ordinary five-letter words that happen to contain one, such as NIGHT and SPICE: they can be rolled, but only as the whole word **(owner)**. In the reveal, the rest of such a word locks early, so the shorter term never stands alone.
 - **Excluded** words can appear as letters but never count as words, targets or poem words: terms for sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing stays in, in keeping with Text Speak. **(call)**
 - Both lists are stored in the repo in ROT13 so they aren't readable at a glance, and the site ships the blocked list only as number codes.
 - The lists are checked in the adversarial review before release. Later changes need a new ruleset version.
@@ -389,10 +389,10 @@ Hash routes, so it works on any static host.
 ```
               [ Q U E E N ]
             MYTHIC · TOP 0.13%
-                595,183 EP
+                594,937 EP
             You spelled QUEEN.
         1 new badge. 73 of 192 found.
-          Lifetime EP: 640,638
+          Lifetime EP: 640,392
       [ Share ]     [ Write a poem ]
           Next roll in 5h 08m 58s
 
@@ -423,7 +423,7 @@ RLGdle 🎲 QUEEN
 
 "the queen is not in"
 
-595,183 EP
+594,937 EP
 https://dermers.github.io/rlgdle/
 ```
 

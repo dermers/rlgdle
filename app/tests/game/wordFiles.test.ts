@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { readDictionaryData } from '../../scripts/dictionary-data';
+import { readDictionaryData, readOrdinaryWords } from '../../scripts/dictionary-data';
 import { createWordFilter } from '../../scripts/word-filter';
 import { encode, toNumbers } from '../../src/game/letters';
 import { blockedTerms, dataLines, dictionary, excludedWords } from './support';
 
 describe('word filter', () => {
-  const isClean = createWordFilter(['bad'], ['rude']);
+  const isClean = createWordFilter(['bad'], ['rude'], ['badge']);
 
   it('drops words with a blocked term anywhere in them', () => {
-    expect(['bad', 'badge', 'forbade', 'bed'].filter(isClean)).toEqual(['bed']);
+    expect(['bad', 'badges', 'forbade', 'bed'].filter(isClean)).toEqual(['bed']);
+  });
+
+  it('keeps an ordinary word that contains one', () => {
+    expect(isClean('badge')).toBe(true);
   });
 
   it('drops excluded words only when they match exactly', () => {
@@ -16,7 +20,7 @@ describe('word filter', () => {
   });
 
   it('has nothing left to remove from the committed lists', () => {
-    const isAllowed = createWordFilter(blockedTerms(), excludedWords());
+    const isAllowed = createWordFilter(blockedTerms(), excludedWords(), readOrdinaryWords());
     const words = [...dataLines('words.txt'), ...dataLines('everyday.txt').map((line) => line.split('\t')[0]!)];
     expect(words.filter((word) => !isAllowed(word)).length).toBe(0);
   });

@@ -8,6 +8,9 @@ const dataFolder = join(import.meta.dirname, '..', 'data');
 const readLines = (file: string) =>
   readFileSync(join(dataFolder, file), 'utf8').split(/\r?\n/).filter(Boolean);
 
+/** Innocent five-letter words that contain a blocked term. */
+export const readOrdinaryWords = () => readLines('ordinary.txt');
+
 /** Turns the word files in data/ into the form the site ships. */
 export function readDictionaryData(): DictionaryData {
   const everyday = readLines('everyday.txt').map((line) => {
@@ -27,5 +30,6 @@ export function readDictionaryData(): DictionaryData {
     blocked: readRot13List(join(dataFolder, 'blocked.rot13.txt'))
       .map((term) => stringKey(encode(toNumbers(term)), term.length))
       .sort((a, b) => a - b),
+    ordinary: readOrdinaryWords().map((word) => encode(toNumbers(word))),
   };
 }

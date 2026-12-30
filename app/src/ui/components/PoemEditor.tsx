@@ -26,7 +26,7 @@ interface PoemEditorProps {
 const PUNCTUATION_NAMES: Record<string, string> = { ',': 'comma', '—': 'dash', '.': 'period' };
 
 function problemWith(error: unknown): string {
-  if (error instanceof DayOverError) return 'It’s a new day, so this poem stays as it is.';
+  if (error instanceof DayOverError) return 'It’s a new day, so this poem can’t be changed.';
   if (error instanceof PlayError && error.code === 'offline') {
     return 'Can’t save right now. Check your connection and try again.';
   }
@@ -41,7 +41,9 @@ export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEdit
   const [saving, setSaving] = useState(false);
   const wordCount = poem.filter((token) => !punctuation.includes(token)).length;
 
+  // Saving waits for the host, so hold the poem still until it is done.
   const change = (next: string[]) => {
+    if (saving) return;
     keepDraft(record.day, next);
     onChange(next);
   };
@@ -65,13 +67,13 @@ export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEdit
   };
 
   const wordButton = (word: string) => (
-    <WordButton key={word} word={word} enabled={canAdd(record, poem, word)} onAdd={() => change([...poem, word])} />
+    <WordButton key={word} word={word} enabled={!saving && canAdd(record, poem, word)} onAdd={() => change([...poem, word])} />
   );
 
   return (
-    <Modal title="Write a poem" onClose={onClose}>
+    <Modal title="Write a poem" onClose={() => !saving && onClose()}>
       <div className="poem-paper">
-        <Draft poem={poem} onRemove={(index) => change(removeAt(record, poem, index))} />
+        <Draft poem={poem} onRemove={(index) => change(removeAt(poem, index))} />
         <p className="poem-count">
           <span>
             {wordCount} of {POEM_MAX_WORDS} words
@@ -92,14 +94,14 @@ export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEdit
             {problem}
           </p>
         )}
-        <ActionButton enabled={poem.length > 0} onClick={() => change(removeAt(record, poem, poem.length - 1))}>
+        <ActionButton enabled={poem.length > 0} onClick={() => change(removeAt(poem, poem.length - 1))}>
           Remove last
         </ActionButton>
         <ActionButton enabled={poem.length > 0} onClick={() => change([])}>
           Clear
         </ActionButton>
         <button type="button" className="button button-main" aria-disabled={saving} onClick={() => !saving && void save()}>
-          Save
+          {saving ? 'Saving' : 'Save'}
         </button>
       </footer>
     </Modal>

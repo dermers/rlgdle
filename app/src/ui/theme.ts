@@ -9,7 +9,7 @@ const BACKGROUND = { light: '#dfe7e3', dark: '#0c1719' };
 const listeners = new Set<() => void>();
 let unsaved: Theme | undefined;
 
-export function readTheme(): Theme {
+function readTheme(): Theme {
   if (unsaved) return unsaved;
   try {
     const stored = localStorage.getItem(THEME_KEY);
@@ -31,7 +31,7 @@ export function saveTheme(theme: Theme): void {
   listeners.forEach((listener) => listener());
 }
 
-export function applyTheme(theme: Theme): void {
+function applyTheme(theme: Theme): void {
   const meta = document.querySelector<HTMLMetaElement>('meta[name="color-scheme"]');
   if (meta) meta.content = theme === 'system' ? 'light dark' : theme;
   for (const scheme of ['light', 'dark'] as const) {

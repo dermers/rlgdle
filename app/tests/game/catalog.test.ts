@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { readOrdinaryWords } from '../../scripts/dictionary-data';
+import { createWordFilter } from '../../scripts/word-filter';
 import { BADGES } from '../../src/game';
 import { CATALOG } from '../../src/game/badges';
 import { defineBadges } from '../../src/game/badges/definition';
@@ -72,14 +74,9 @@ describe('catalog', () => {
   });
 
   it('keeps blocked terms and excluded words out of the lists badges look for', () => {
-    const blocked = blockedTerms();
-    const excluded = new Set(excludedWords());
+    const isAllowed = createWordFilter(blockedTerms(), excludedWords(), readOrdinaryWords());
     const problems = Object.entries(WORD_LISTS).flatMap(([list, entries]) =>
-      entries.flatMap((entry, index) => {
-        const word = entry.toLowerCase();
-        const bad = excluded.has(word) || blocked.some((term) => word.includes(term));
-        return bad ? [`${list} ${index}`] : [];
-      }),
+      entries.flatMap((entry, index) => (isAllowed(entry.toLowerCase()) ? [] : [`${list} ${index}`])),
     );
     expect(problems).toEqual([]);
   });

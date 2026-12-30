@@ -125,7 +125,7 @@ describe('midnight', () => {
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(screen.queryByRole('button', { name: /poem/ })).toBeNull();
     expect(button(ROLL)).toBeTruthy();
-    expect(screen.getByRole('status').textContent).toBe('It’s a new day, so this poem stays as it is.');
+    expect(screen.getByRole('status').textContent).toBe('It’s a new day, so this poem can’t be changed.');
     expect(document.activeElement?.textContent).toBe('Your last roll');
     // The old result can still be read until the next roll.
     expect(screen.getByRole('img', { name: 'Q U E E N' })).toBeTruthy();

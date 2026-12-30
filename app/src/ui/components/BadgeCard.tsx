@@ -1,4 +1,4 @@
-import { badgeById, letterValues, type EarnedBadge } from '../../game';
+import { badgeById, containsBlocked, letterValues, type EarnedBadge } from '../../game';
 import { formatNumber, nameFromId } from '../format';
 import { litPieces } from '../result';
 import { badgeTier } from '../tiers';
@@ -25,6 +25,11 @@ function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
   }
   const note = WORD_NOTES[id];
   return note && word ? { before: note[0], word: word.toUpperCase(), after: note[1] } : undefined;
+}
+
+/** Lights the whole roll when the badge's own tiles would pick a blocked term out of a word like SPICE. */
+function tilesToLight({ tiles }: EarnedBadge, letters: string): number[] {
+  return litPieces(letters, tiles).some(containsBlocked) ? [...letters].map((_, i) => i) : tiles;
 }
 
 interface BadgeCardProps {
@@ -58,7 +63,7 @@ export function BadgeCard({ badge, letters, isNew }: BadgeCardProps) {
             {note.after}
           </p>
         )}
-        <TileRow letters={letters} size="mini" tier={tier} lit={badge.tiles} values={letterValues(badge.id, letters)} />
+        <TileRow letters={letters} size="mini" tier={tier} lit={tilesToLight(badge, letters)} values={letterValues(badge.id, letters)} />
       </div>
     </article>
   );

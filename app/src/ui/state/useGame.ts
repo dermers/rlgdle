@@ -43,7 +43,7 @@ export interface Game {
 }
 
 /** The latest roll if it belongs to `day`. With no known day, the latest roll whatever its date. */
-export function currentRoll(save: Save, day: DayKey | undefined): RollRecord | undefined {
+function currentRoll(save: Save, day: DayKey | undefined): RollRecord | undefined {
   const latest = save.rolls.at(-1);
   return latest && (day === undefined || latest.day >= day) ? latest : undefined;
 }

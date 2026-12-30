@@ -156,7 +156,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Typo',
     emoji: '✏️',
-    rule: 'Not a word, but one change from a common one.',
+    rule: 'Not a word, but one change away from a common word.',
     poem: 'typo oops almost pencil wobble',
     ...correction('typo'),
     // The same word as the badge for that kind of mistake, so a roll never suggests two.
@@ -168,7 +168,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Autocorrect',
     emoji: '🤖',
-    rule: 'Not a word, but two changes from a common one.',
+    rule: 'Not a word, but two changes away from a common word.',
     poem: 'autocorrect robot meant politely ducking',
     ...correction('autocorrect'),
     test: (roll) =>

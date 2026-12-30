@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
+import { readOrdinaryWords } from '../../scripts/dictionary-data';
 import { randomLetters } from '../../src/game';
-import { FRAMES_PER_LETTER, lockedCount, revealFrames } from '../../src/ui/reveal/frames';
+import { FRAMES_PER_LETTER, lockedCount, revealFrames, settledCount } from '../../src/ui/reveal/frames';
 import { blockedTerms, seededRandom } from '../game/shared';
 
-const blocked = blockedTerms();
+// In capitals, like the frames. Otherwise nothing here could ever fail.
+const blocked = blockedTerms().map((term) => term.toUpperCase());
 
 describe('revealFrames', () => {
   it('never shows a blocked term, never changes a locked letter, and ends on the roll', () => {
@@ -42,6 +44,25 @@ describe('revealFrames', () => {
       }
     }
     expect(badFrames).toBe(0);
+  });
+
+  it('never shows a blocked term by itself while an ordinary word around it locks', () => {
+    let badFrames = 0;
+    for (const word of readOrdinaryWords()) {
+      const letters = word.toUpperCase();
+      for (let seed = 0; seed < 40; seed += 1) {
+        const texts = revealFrames(letters, seededRandom(seed)).map((frame) => frame.join(''));
+        expect(texts.at(-1)).toBe(letters);
+        badFrames += texts.filter((text) => text !== letters && blocked.some((term) => text.includes(term))).length;
+      }
+    }
+    expect(badFrames).toBe(0);
+  });
+
+  it('locks the rest of an ordinary word before a blocked term in it could stand alone', () => {
+    expect([1, 2, 3, 4, 5].map((locked) => settledCount('SPICE', locked))).toEqual([1, 2, 3, 5, 5]);
+    expect([1, 2, 3, 4, 5].map((locked) => settledCount('NIGHT', locked))).toEqual([1, 2, 5, 5, 5]);
+    expect([1, 2, 3, 4, 5].map((locked) => settledCount('QUEEN', locked))).toEqual([1, 2, 3, 4, 5]);
   });
 
   it('locks one letter at a time, left to right', () => {

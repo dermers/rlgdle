@@ -1,4 +1,4 @@
-import { ALPHABET, ROLL_LENGTH, stringKey } from './letters';
+import { ALPHABET, encode, ROLL_LENGTH, stringKey } from './letters';
 
 export type Guard = (letters: readonly number[]) => boolean;
 
@@ -21,6 +21,16 @@ export function createGuard(blocked: readonly number[]): Guard {
     }
     return false;
   };
+}
+
+/**
+ * Decides which rolls can't happen: any with a blocked term in it, unless all five letters
+ * together are one of the ordinary words that happen to contain one.
+ */
+export function createRollGuard(data: { blocked: readonly number[]; ordinary: readonly number[] }): Guard {
+  const hasBlockedTerm = createGuard(data.blocked);
+  const ordinary = new Set(data.ordinary);
+  return (letters) => hasBlockedTerm(letters) && !ordinary.has(encode(letters));
 }
 
 /** A fair whole number from 0 up to, but not including, max. */

@@ -8,6 +8,8 @@ export interface DictionaryData {
   everyday: string;
   /** Blocked terms as string keys; see `stringKey`. */
   blocked: readonly number[];
+  /** Five-letter words, as codes, that may be rolled although they contain a blocked term. */
+  ordinary: readonly number[];
 }
 
 export interface Dictionary {
@@ -28,7 +30,7 @@ function sortedCode(letters: readonly number[]): number {
   return encode([...letters].sort((a, b) => a - b));
 }
 
-export function createDictionary(data: Omit<DictionaryData, 'blocked'>): Dictionary {
+export function createDictionary(data: Pick<DictionaryData, 'words' | 'everyday'>): Dictionary {
   const words = data.words.split(' ');
   const everyday = data.everyday.split(' ');
   const wordKeys = new Set(

@@ -24,6 +24,7 @@ abbas
 abbe
 abbes
 abbey
+abbot
 abeam
 abed
 abele
@@ -403,6 +404,7 @@ amnic
 amok
 amoks
 amole
+among
 amort
 amour
 amp
@@ -617,6 +619,7 @@ asks
 asp
 aspen
 asper
+aspic
 aspis
 asps
 ass
@@ -5738,6 +5741,7 @@ jams
 jane
 janes
 janty
+japan
 jar
 jarl
 jarls
@@ -7808,6 +7812,7 @@ nidus
 niece
 nieve
 nifty
+night
 nihil
 nil
 nill
@@ -7822,6 +7827,7 @@ ninja
 ninny
 ninon
 ninth
+nippy
 nisei
 nisi
 nisus
@@ -10717,6 +10723,8 @@ snibs
 snick
 snide
 sniff
+snipe
+snips
 snit
 snits
 snob
@@ -10929,11 +10937,15 @@ spend
 spent
 spew
 spews
+spice
+spicy
 spied
 spiel
 spier
 spies
 spiff
+spike
+spiky
 spile
 spill
 spilt
@@ -10956,6 +10968,7 @@ split
 spode
 spoil
 spoke
+spoof
 spool
 spoon
 spoor
@@ -11357,6 +11370,7 @@ tag
 tags
 tahr
 tahrs
+taiga
 tail
 tails
 tain
@@ -11422,6 +11436,7 @@ tapir
 tapis
 taps
 tar
+tardy
 tare
 tared
 tares

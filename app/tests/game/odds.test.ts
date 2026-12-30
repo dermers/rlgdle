@@ -5,7 +5,7 @@ import { CATALOG } from '../../src/game/badges';
 import { createContext } from '../../src/game/context';
 import type { Corrections } from '../../src/game/corrections';
 import { createDictionary } from '../../src/game/dictionary';
-import { createGuard } from '../../src/game/guard';
+import { createRollGuard } from '../../src/game/guard';
 import { ALPHABET, decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
 import odds from '../../src/generated/odds.json';
 import { ep, seededRandom } from './support';
@@ -145,7 +145,7 @@ describe('odds', () => {
   // The shipped counts leave out blocked rolls. Adding those back gives totals that can be worked out
   // by hand, which checks both the badge rules and the build.
   it('match hand-worked counts once blocked rolls are added back', () => {
-    const isBlocked = createGuard(readDictionaryData().blocked);
+    const isBlocked = createRollGuard(readDictionaryData());
     const counts: Record<string, number> = { ...odds.counts };
     let blocked = 0;
     for (let code = 0; code < ROLL_COUNT; code++) {

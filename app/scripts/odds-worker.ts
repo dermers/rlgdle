@@ -2,7 +2,7 @@ import { parentPort, workerData } from 'node:worker_threads';
 import { CATALOG } from '../src/game/badges';
 import { createContext } from '../src/game/context';
 import { createDictionary, type DictionaryData } from '../src/game/dictionary';
-import { createGuard } from '../src/game/guard';
+import { createRollGuard } from '../src/game/guard';
 import { lettersOf, POWERS } from '../src/game/letters';
 import { markEverydayWords, tableCorrections, type EditTables } from './edit-tables';
 
@@ -38,7 +38,7 @@ function run(task: WorkerTask): WorkerResult {
     return result;
   }
 
-  const isBlocked = createGuard(task.dictionaryData.blocked);
+  const isBlocked = createRollGuard(task.dictionaryData);
   const corrections = tableCorrections(task.tables);
   const rollsPerLetter = POWERS[4]!;
 

@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { readOrdinaryWords } from '../../scripts/dictionary-data';
 import { containsBlocked, randomLetters, secureRandom } from '../../src/game';
 import { ALPHABET } from '../../src/game/letters';
 import { blockedTerms, dataLines, excludedWords } from './support';
@@ -52,6 +53,17 @@ describe('randomLetters', () => {
     expect(draws).toEqual([]);
   });
 
+  it('allows an ordinary word that contains a blocked term, but not the same letters around it', () => {
+    for (const word of readOrdinaryWords()) {
+      expect(word).toMatch(/^[a-z]{5}$/);
+      expect(containsBlocked(word), `${word} no longer needs to be listed`).toBe(true);
+      const draws = [...word.toUpperCase()].map((letter) => ALPHABET.indexOf(letter));
+      expect(randomLetters(() => draws.shift()!)).toBe(word.toUpperCase());
+    }
+    const draws = [...'QNIGHQUEEN'].map((letter) => ALPHABET.indexOf(letter));
+    expect(randomLetters(() => draws.shift()!)).toBe('QUEEN');
+  });
+
   it('returns five letters', () => {
     for (let i = 0; i < 200; i++) expect(randomLetters()).toMatch(/^[A-Z]{5}$/);
   });
@@ -83,18 +95,20 @@ describe('word lists', () => {
   const words = [...dataLines('words.txt'), ...dataLines('everyday.txt').map((line) => line.split('\t')[0]!)];
 
   it('contain no blocked terms or excluded words', () => {
-    const excluded = new Set(excludedWords());
+    const excluded = new Set([...excludedWords(), ...terms.map(({ term }) => term)]);
+    const ordinary = new Set(readOrdinaryWords());
     const problems = words.filter(
-      (word) => excluded.has(word) || terms.some(({ term }) => word.includes(term)),
+      (word) => excluded.has(word) || (!ordinary.has(word) && terms.some(({ term }) => word.includes(term))),
     );
     expect(problems.length).toBe(0);
   });
 
   it('leave no readable blocked term in the files the site ships', () => {
     const folder = join(import.meta.dirname, '..', '..', 'src', 'generated');
+    const ordinary = new Set(readOrdinaryWords());
     for (const file of readdirSync(folder)) {
       const text = readFileSync(join(folder, file), 'utf8').toLowerCase().split(/[^a-z]+/);
-      const found = terms.filter(({ term }) => text.some((word) => word.includes(term)));
+      const found = terms.filter(({ term }) => text.some((word) => !ordinary.has(word) && word.includes(term)));
       expect(found.map(({ index }) => index), file).toEqual([]);
     }
   });

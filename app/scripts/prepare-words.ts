@@ -10,6 +10,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { readOrdinaryWords } from './dictionary-data';
 import { readRot13List } from './rot13';
 import { createWordFilter } from './word-filter';
 
@@ -26,6 +27,7 @@ const dataFolder = join(import.meta.dirname, '..', 'data');
 const isAllowed = createWordFilter(
   readRot13List(join(dataFolder, 'blocked.rot13.txt')),
   readRot13List(join(dataFolder, 'excluded.rot13.txt')),
+  readOrdinaryWords(),
 );
 
 const readLines = (path: string) => readFileSync(path, 'latin1').split(/\r?\n/).filter(Boolean);

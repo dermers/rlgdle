@@ -26,5 +26,5 @@ The [design](../../01-design/output/rlgdle-design.md) has been updated to match.
 ## Open concerns
 
 - Never tried on a real phone, in real Safari or with a real screen reader. Safari's engine was tested through Playwright.
-- In landscape on a phone, badges land below the visible area during the reveal.
+- In landscape on a phone, badges land below the visible area during the reveal. Skip stays on screen.
 - On short phones the badge list moves down once, when the buttons appear.

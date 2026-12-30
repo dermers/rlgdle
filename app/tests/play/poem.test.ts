@@ -85,7 +85,7 @@ it('spaces punctuation properly', () => {
 });
 
 describe('removeAt', () => {
-  const remove = (poem: string[], index: number) => removeAt(record(), poem, index);
+  const remove = (poem: string[], index: number) => removeAt(poem, index);
 
   it('takes out one word or mark', () => {
     expect(remove(['the', 'queen', '.'], 1)).toEqual(['the', '.']);

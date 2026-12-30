@@ -50,7 +50,7 @@ export function poemText(poem: string[]): string {
 }
 
 /** The poem without the word at `index`, and without punctuation that no longer follows a word. */
-export function removeAt(_record: RollRecord, poem: string[], index: number): string[] {
+export function removeAt(poem: string[], index: number): string[] {
   const kept: string[] = [];
   for (const token of poem.toSpliced(index, 1)) {
     if (!PUNCTUATION.includes(token) || followsWord(kept)) kept.push(token);

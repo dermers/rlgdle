@@ -322,6 +322,17 @@
   }
 }
 
+/* On a phone held sideways, or zoomed in a lot, Skip would start below the screen, so it sits in the corner. */
+@media (height < 30rem) {
+  .skip:not(.skip-leaving) {
+    position: fixed;
+    z-index: 2;
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(var(--nav-height, 0rem) + 0.75rem);
+    min-width: 0;
+  }
+}
+
 /* On a short phone that space would push every badge out of sight, so it opens at the finish instead. */
 @media (width < 44rem) and (height < 48rem) {
   .roll:has(.skip:not(.skip-leaving)) .roll-after .reserved {

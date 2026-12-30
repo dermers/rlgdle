@@ -6,13 +6,14 @@
 | `everyday.txt` | Familiar words of four to six letters that typo badges correct to, with their SCOWL size. Smaller sizes are more common |
 | `blocked.rot13.txt` | Slurs. A roll containing one can never happen |
 | `excluded.rot13.txt` | Words that never count as words, corrections or poem words: sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing isn't listed |
+| `ordinary.txt` | Innocent five-letter words that contain a blocked term, like `spice`. They can be rolled, but only as the whole roll |
 | `SCOWL-COPYRIGHT.txt` | SCOWL's licence notice, which must stay with `everyday.txt` |
 
 The two ROT13 files are encoded so that nobody reads them by accident.
 
 ## Changing the lists
 
-Edit only the two ROT13 files. The script builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
+Edit only the two ROT13 files and `ordinary.txt`. The script builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
 
 | To | Run in `app/`, then `npm run data` |
 |---|---|
@@ -20,7 +21,8 @@ Edit only the two ROT13 files. The script builds `words.txt` and `everyday.txt`,
 | Bring a word back, or rebuild from scratch | `npx tsx scripts/prepare-words.ts <enable1.txt> <scowl final folder>`, using the sources below |
 
 - A blocked term must have three to five letters, because a roll has five. Cut longer ones to the part that fits, and block the shortest form that is a slur.
-- Blocking a term also blocks every roll that contains it. Check which ordinary words that costs.
+- Blocking a term also blocks every roll that contains it. Check which ordinary words that costs. A five-letter one can go in `ordinary.txt` if it is innocent by itself: never a slur, a plural of one or a respelling.
+- After adding to `ordinary.txt`, rebuild from scratch to bring the word back.
 - Raise `RULESET_VERSION` in `src/game/index.ts` if the site has already been released with the old lists.
 
 The words that Finds badges look for, such as animals and foods, are in `src/game/badges/wordLists.ts`.
