@@ -265,7 +265,7 @@ RLGdle 🎲 QUEEN
 
 🟪 👑 Real Word
 ⬜ 👯 Double Letter
-⬜ 🎯 Letter Badge
+⬜ 🔊 Echo
 +5 more
 
 "the queen is not in"
