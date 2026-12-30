@@ -17,8 +17,12 @@ export function readDictionaryData(): DictionaryData {
   // A smaller size means a more common word.
   everyday.sort((a, b) => a.size - b.size || (a.word < b.word ? -1 : 1));
 
+  const everydayWords = new Set(everyday.map(({ word }) => word));
+
   return {
-    words: [...new Set(readLines('words.txt'))].join(' '),
+    words: readLines('words.txt')
+      .filter((word) => !everydayWords.has(word))
+      .join(' '),
     everyday: everyday.map(({ word }) => word).join(' '),
     blocked: readRot13List(join(dataFolder, 'blocked.rot13.txt'))
       .map((term) => stringKey(encode(toNumbers(term)), term.length))

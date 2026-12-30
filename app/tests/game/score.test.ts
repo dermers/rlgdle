@@ -1,6 +1,13 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createEditTables, markEverydayWords, tableCorrections } from '../../scripts/edit-tables';
-import { badgeById, BADGES, containsBlocked, RULESET_VERSION, scoreRoll } from '../../src/game';
+import {
+  badgeById,
+  BADGES,
+  containsBlocked,
+  letterValues,
+  RULESET_VERSION,
+  scoreRoll,
+} from '../../src/game';
 import { CATALOG } from '../../src/game/badges';
 import { createContext } from '../../src/game/context';
 import { decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
@@ -64,6 +71,35 @@ describe('scoreRoll', () => {
 
   it('returns undefined for a badge that no longer exists', () => {
     expect(badgeById('retired-badge')).toBeUndefined();
+  });
+});
+
+describe('letterValues', () => {
+  it.each([
+    ['high-scorer', [10, 1, 1, 1, 1]],
+    ['triple-word-score', [10, 1, 1, 1, 1]],
+    ['blackjack', [10, 1, 1, 1, 1]],
+    ['nice', [17, 21, 5, 5, 14]],
+    ['the-answer', [17, 21, 5, 5, 14]],
+    ['prime-time', [17, 21, 5, 5, 14]],
+    ['century-club', [17, 21, 5, 5, 14]],
+  ])('shows the numbers behind %s', (id, values) => {
+    expect(letterValues(id, 'QUEEN')).toEqual(values);
+  });
+
+  it('is undefined for badges that do not add letters up', () => {
+    for (const id of ['cheap-tiles', 'easy-street', 'even-stevens', 'real-word', 'retired-badge']) {
+      expect(letterValues(id, 'QUEEN'), id).toBeUndefined();
+    }
+  });
+
+  it('adds up to the total each badge asks for', () => {
+    const total = (id: string, roll: string) =>
+      letterValues(id, roll)?.reduce((sum, value) => sum + value, 0);
+    expect(total('blackjack', 'QJAAA')).toBe(21);
+    expect(total('nice', 'ZYPAA')).toBe(69);
+    expect(total('the-answer', 'ZLBAA')).toBe(42);
+    expect(total('century-club', 'ZZZUA')).toBe(100);
   });
 });
 

@@ -93,7 +93,7 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
   {
     name: 'Flip Phone',
     emoji: '📞',
-    rule: 'Every letter is on the same phone key, like ABC on the 2.',
+    rule: 'Every letter shares one key on an old phone, like ABC on 2.',
     poem: 'flip phone ring call pocket',
     test: ({ letters }) => letters.every((letter) => PHONE_KEY[letter] === PHONE_KEY[letters[0]!]),
   },

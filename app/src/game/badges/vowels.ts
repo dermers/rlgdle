@@ -94,13 +94,6 @@ export const VOWEL_BADGES = defineBadges('vowels', [
     tiles: () => [0, 4],
   },
   {
-    name: 'Tongue Twister',
-    emoji: '👅',
-    rule: 'You have five different letters and not one vowel.',
-    poem: 'tongue twister seashells mumbled knots',
-    test: (roll) => roll.groups.length === 5 && vowelCount(roll) === 0,
-  },
-  {
     name: 'Y Not',
     emoji: '🙃',
     rule: 'You have a Y but no A, E, I, O or U.',

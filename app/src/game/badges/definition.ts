@@ -10,20 +10,27 @@ export interface BadgeDefinition
   tiles(roll: RollContext): number[];
   /** The word it found or corrected to, for a roll that has earned it. */
   word?(roll: RollContext): string | undefined;
+  /** What each letter counts for, if the badge adds letters up. */
+  letterValue?(letter: number): number;
 }
 
-type Written = Pick<BadgeDefinition, 'name' | 'emoji' | 'rule' | 'test' | 'word'> & {
+type Written = Pick<
+  BadgeDefinition,
+  'name' | 'emoji' | 'rule' | 'test' | 'word' | 'letterValue'
+> & {
+  /** Only for a badge renamed after release: the ID it had before, so that players keep it. */
+  id?: string;
   /** Separated by spaces. */
   poem: string;
   /** Left out when the whole roll counts. */
   tiles?: BadgeDefinition['tiles'];
 };
 
-/** Builds a group of badges. IDs come from names, are saved with rolls, and must never be reused. */
+/** Builds a group of badges. IDs are saved with rolls and must never be reused. */
 export const defineBadges = (group: BadgeInfo['group'], badges: Written[]): BadgeDefinition[] =>
   badges.map(({ poem, tiles = allTiles, ...badge }) => ({
-    ...badge,
     id: badge.name.toLowerCase().replaceAll(' ', '-'),
+    ...badge,
     group,
     poemWords: poem.split(' '),
     tiles,
