@@ -2424,7 +2424,6 @@ crier
 cries
 crime
 crimp
-cripe
 cris
 crisp
 croak
@@ -10131,7 +10130,6 @@ scrap
 scree
 screw
 scrim
-scrip
 scrod
 scrub
 scrum

@@ -389,15 +389,15 @@ Hash routes, so it works on any static host.
 ```
               [ Q U E E N ]
             MYTHIC · TOP 0.13%
-                595,148 EP
+                595,221 EP
             You spelled QUEEN.
         1 new badge. 73 of 192 found.
-          Lifetime EP: 640,603
+          Lifetime EP: 640,676
       [ Share ]     [ Write a poem ]
           Next roll in 5h 08m 58s
 
               BADGE BREAKDOWN
- 🤴 ROYAL COURT    EPIC  NEW   +430,055 EP
+ 🤴 ROYAL COURT    EPIC  NEW   +430,126 EP
     Your roll is hiding a title, like KING or DUKE.
     [Q][U][E][E][N]
 ```
@@ -423,7 +423,7 @@ RLGdle 🎲 QUEEN
 
 "the queen is not in"
 
-595,148 EP
+595,221 EP
 https://dermers.github.io/rlgdle/
 ```
 

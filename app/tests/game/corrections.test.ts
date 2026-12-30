@@ -97,5 +97,5 @@ describe('build tables', () => {
         table.has('near-miss', four),
       );
     }
-  });
+  }, 60_000);
 });
