@@ -1,0 +1,111 @@
+/* Every color, type and size decision lives here. Components only use these names. */
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+
+  /* The table the tiles sit on: green felt at night, sage in daylight. */
+  --table: light-dark(#dfe7e3, #0c1719);
+  --surface: light-dark(#f5f8f4, #142528);
+  --surface-raised: light-dark(#ffffff, #1c3135);
+  --edge: light-dark(#bccac4, #29434a);
+  --edge-strong: light-dark(#71857f, #6d8a8e);
+  --text: light-dark(#12262a, #f1ecdd);
+  --text-muted: light-dark(#475c5f, #a3b8b7);
+  --shadow: light-dark(#23413a33, #00000080);
+
+  /* Tiles keep their ivory in both themes. */
+  --ivory-1: #fffcf3;
+  --ivory-2: #ede3cc;
+  --ivory-edge: #cfc2a3;
+  --ink: #1b2b2e;
+
+  /* Red lacquer and gilt, kept for Mythic. */
+  --lacquer-1: #a50f37;
+  --lacquer-2: #6b0a26;
+  --lacquer-text: #fff0c9;
+  --gilt: #ffd27a;
+
+  /* Our own color: lamp yellow, used for tile backs and the main action. */
+  --lamp: #f6c945;
+  --lamp-deep: #b98a12;
+  --lamp-ink: #3b2b00;
+  /* Lamp yellow where it has to stand out by itself: bars, and what is selected. */
+  --marker: light-dark(#7d5800, #f6c945);
+  --focus: light-dark(#0b5cad, #ffd968);
+  --alert: light-dark(#a01526, #ff9ca3);
+
+  --display: 'Solway', 'Rockwell', 'Roboto Slab', serif;
+  --body: 'Familjen Grotesk Variable', system-ui, sans-serif;
+
+  --radius: 0.875rem;
+  --page: 42rem;
+  --nav-height: 0rem;
+}
+
+/* A tier sets the resin on a tile's back, and everything that glows or speaks for that tier. */
+:root,
+[data-tier='common'] {
+  --back: #c3bba4;
+  --back-deep: #8d8570;
+  --tier-text: light-dark(#575243, #d9d3c0);
+  --glow: transparent;
+}
+[data-tier='scrap'] {
+  --back: #69757a;
+  --back-deep: #414b50;
+  --tier-text: light-dark(#4b575b, #a9b6ba);
+  --glow: transparent;
+}
+[data-tier='uncommon'] {
+  --back: #2eae74;
+  --back-deep: #197049;
+  --tier-text: light-dark(#0c663f, #6fdea8);
+  --glow: transparent;
+}
+[data-tier='rare'] {
+  --back: #3388ee;
+  --back-deep: #1b56a6;
+  --tier-text: light-dark(#17539f, #8fc1ff);
+  --glow: light-dark(#3388ee40, #3388ee66);
+}
+[data-tier='epic'] {
+  --back: #9159ec;
+  --back-deep: #5b2eab;
+  --tier-text: light-dark(#6230b5, #ccadff);
+  --glow: light-dark(#9159ec55, #9159ec99);
+}
+[data-tier='legendary'] {
+  --back: #f57e17;
+  --back-deep: #a94c00;
+  --tier-text: light-dark(#8f4100, #ffb571);
+  --glow: light-dark(#f57e1766, #f57e17a6);
+}
+[data-tier='mythic'] {
+  --back: #dc1f4b;
+  --back-deep: #8b0b2c;
+  --tier-text: light-dark(#a80f35, #ff9cb0);
+  --glow: light-dark(#dc1f4b70, #ff2f60b0);
+}
+
+/* Anything drawn in lacquer uses its own text colors, in both themes. */
+.badge[data-tier='mythic'],
+.group[data-group='jackpots'] {
+  --text: var(--lacquer-text);
+  --text-muted: #f2cdb9;
+  --tier-text: var(--gilt);
+  --edge: #ffd27a66;
+  --focus: var(--gilt);
+  --marker: var(--gilt);
+}
+
+@media (19rem <= width < 44rem) {
+  :root {
+    --nav-height: calc(3.75rem + env(safe-area-inset-bottom));
+  }
+}
