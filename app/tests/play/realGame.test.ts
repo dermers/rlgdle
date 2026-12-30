@@ -31,8 +31,8 @@ it('rolls real letters by default', async () => {
 
 it.each([
   ['QUEEN', 'You spelled QUEEN.', undefined],
-  ['QUEEM', 'One slip from QUEEN.', 'One slip from QUEEN'],
-  ['PCKSY', 'Two slips from PICKS.', 'Two slips from PICKS'],
+  ['QUEEM', 'One change from QUEEN.', 'One change from QUEEN'],
+  ['PCKSY', 'Two changes from PICKS.', 'Two changes from PICKS'],
 ])('says how close %s came to a word', (letters, screen, share) => {
   expect(nearestWord({ ...scoreRoll(letters), day: '2026-12-30', poem: [] })).toEqual({ screen, share });
 });

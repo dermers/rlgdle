@@ -409,7 +409,7 @@ Hash routes, so it works on any static host.
 
 **Reveal:** letters lock left to right over about six seconds, and each letter's badge is awarded as it locks. If the roll holds a word, its tiles react. The other badges then appear from lowest to highest EP while the total counts up. Tier, percentile, nearest word and buttons come last. Letter badges share one "Your letters" card at the bottom of the list. Skip is always available. With reduced motion turned on, the result appears at once.
 
-**Share** uses the device share sheet on phones and copies to the clipboard elsewhere. It follows the shape of the RNGdle share the owner supplied, with the top three badges by EP. Letter badges are used only if there are fewer than three others. Unless the roll is a real word, a line under the tier says how close it came, like "Two slips from PICKS":
+**Share** uses the device share sheet on phones and copies to the clipboard elsewhere. It follows the shape of the RNGdle share the owner supplied, with the top three badges by EP. Letter badges are used only if there are fewer than three others. Unless the roll is a real word, a line under the tier says how close it came, like "Two changes from PICKS":
 
 ```
 RLGdle 🎲 QUEEN

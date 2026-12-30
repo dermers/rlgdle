@@ -87,16 +87,16 @@ describe('badge tiles and words', () => {
     expect(badge('QEUEN', 'typo')?.word).toBe('queen');
 
     const random = seededRandom(5);
-    const slips = ['swapped', 'fat-finger', 'typo'];
+    const changes = ['swapped', 'fat-finger', 'typo'];
     let both = 0;
     // Start from words with two letters switched, so that Swapped turns up often.
     const words = dictionary.everyday.filter((word) => word.length === 5);
     for (let i = 0; i < 3000; i++) {
       const word = words[random(words.length)]!.toUpperCase();
       const roll = word[1]! + word[0]! + word.slice(2);
-      const earned = scoreRoll(roll).badges.filter(({ id }) => slips.includes(id));
+      const earned = scoreRoll(roll).badges.filter(({ id }) => changes.includes(id));
       if (earned.length === 3) both++;
-      const named = new Set(earned.flatMap((slip) => slip.word ?? []));
+      const named = new Set(earned.flatMap((change) => change.word ?? []));
       expect(named.size, roll).toBeLessThanOrEqual(1);
     }
     expect(both).toBeGreaterThan(20);

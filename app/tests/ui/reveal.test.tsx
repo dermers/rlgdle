@@ -9,7 +9,7 @@ import { fakeSource, fakeStore, record } from './fakes';
 
 vi.mock('../../src/play', async (load) => ({
   ...(await load<typeof import('../../src/play')>()),
-  nearestWord: () => ({ screen: 'Two slips from PICKS.', share: undefined }),
+  nearestWord: () => ({ screen: 'Two changes from PICKS.', share: undefined }),
 }));
 
 setUpApp();
@@ -229,7 +229,7 @@ describe('the order of the reveal', () => {
 describe('the result', () => {
   it('says how close the letters came, what is new and how the roll ranks', async () => {
     await show('XDJYN');
-    expect(document.querySelector('.roll-hero')!.textContent).toContain('Two slips from PICKS.');
+    expect(document.querySelector('.roll-hero')!.textContent).toContain('Two changes from PICKS.');
     const badges = record('XDJYN', DAY).badges.length;
     const link = screen.getByRole('link', { name: `${badges} new badges. ${badges} of ${BADGES.length} found.` });
     expect(link.getAttribute('href')).toBe('#/collection');

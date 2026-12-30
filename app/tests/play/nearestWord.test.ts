@@ -12,21 +12,21 @@ it('says which word was spelled, and leaves it to the tiles in the share text', 
   });
 });
 
-it.each(['swapped', 'fat-finger', 'typo'])('says one slip for %s', (id) => {
-  expect(near([id, 'picks'])).toEqual({ screen: 'One slip from PICKS.', share: 'One slip from PICKS' });
+it.each(['swapped', 'fat-finger', 'typo'])('says one change for %s', (id) => {
+  expect(near([id, 'picks'])).toEqual({ screen: 'One change from PICKS.', share: 'One change from PICKS' });
 });
 
 it('names the word from Swapped, then Fat Finger, then Typo', () => {
-  expect(near(['typo', 'c'], ['fat-finger', 'b'], ['swapped', 'a']).screen).toBe('One slip from A.');
-  expect(near(['typo', 'c'], ['fat-finger', 'b']).screen).toBe('One slip from B.');
+  expect(near(['typo', 'c'], ['fat-finger', 'b'], ['swapped', 'a']).screen).toBe('One change from A.');
+  expect(near(['typo', 'c'], ['fat-finger', 'b']).screen).toBe('One change from B.');
 });
 
-it('offers a shuffle before two slips', () => {
+it('offers a shuffle before two changes', () => {
   expect(near(['autocorrect', 'chats'], ['scrambled', 'chant'])).toEqual({
     screen: 'Shuffle it and you get CHANT.',
     share: 'Shuffles into CHANT',
   });
-  expect(near(['autocorrect', 'picks'])).toEqual({ screen: 'Two slips from PICKS.', share: 'Two slips from PICKS' });
+  expect(near(['autocorrect', 'picks'])).toEqual({ screen: 'Two changes from PICKS.', share: 'Two changes from PICKS' });
 });
 
 it('admits it when nothing is close, whatever else the roll earned', () => {

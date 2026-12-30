@@ -17,7 +17,7 @@ For every word a player can see: screens, buttons, errors, badge rules and share
 - Errors say what happened and what to do next. No blame, no codes.
 - Say "Copied" only when the copy worked.
 - Write the tier as a word, not only a color.
-- Say "slip" for the distance from a word, "found" for a badge the player has, and "roll" for the button and the result.
+- Say "change" for the distance from a word, "found" for a badge the player has, and "roll" for the button and the result.
 - Use curly apostrophes in site text: ’ not '.
 - Never use an offensive word. Mild swearing that already counts as a game word is the only exception.
 - The about page covers how to play, what the tiers mean and credit to RNGdle.

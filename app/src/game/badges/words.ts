@@ -156,10 +156,10 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Typo',
     emoji: '✏️',
-    rule: 'Not a word, but one slip from a common one.',
+    rule: 'Not a word, but one change from a common one.',
     poem: 'typo oops almost pencil wobble',
     ...correction('typo'),
-    // The same word as the badge for that kind of slip, so a roll never suggests two.
+    // The same word as the badge for that kind of mistake, so a roll never suggests two.
     word: ({ corrections, code }) =>
       corrections.find('swapped', code) ??
       corrections.find('fat-finger', code) ??
@@ -168,7 +168,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Autocorrect',
     emoji: '🤖',
-    rule: 'Not a word, but two slips from a common one.',
+    rule: 'Not a word, but two changes from a common one.',
     poem: 'autocorrect robot meant politely ducking',
     ...correction('autocorrect'),
     test: (roll) =>
@@ -198,7 +198,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Near Miss',
     emoji: '🎯',
-    rule: 'So close: four letters in a row are one slip from a common four-letter word.',
+    rule: 'So close: four letters in a row are one change from a common four-letter word.',
     poem: 'near miss arrow barely whoosh',
     test: (roll) =>
       !roll.isWord && roll.wordStarts[4].length === 0 && nearMissStart(roll) !== undefined,

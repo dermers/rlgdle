@@ -187,7 +187,7 @@ describe('odds', () => {
     }
   }, 60_000);
 
-  it('make Real Word worth more than anything else in its group, and all three slips together', () => {
+  it('make Real Word worth more than anything else in its group, and than Typo, Fat Finger and Swapped together', () => {
     const words = BADGES.filter(({ group, id }) => group === 'words' && id !== 'real-word');
     const realWord = ep('real-word');
     expect(words.filter((info) => info.ep >= realWord).map(({ id }) => id)).toEqual([]);

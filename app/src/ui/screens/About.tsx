@@ -28,8 +28,8 @@ export function About() {
         <li>Write a short poem with words from your badges, then share your roll.</li>
       </ol>
       <p>
-        Spelling a real word is worth a lot. Getting close counts too: one slip away beats two. A slip is a wrong, missing or
-        extra letter, or two neighbors swapped. A new roll is ready every day at midnight UTC.
+        Spelling a real word is worth a lot. Getting close counts too: one change away beats two. A change is
+        adding, removing or replacing a letter, or swapping two neighbors. A new roll is ready every day at midnight UTC.
       </p>
 
       <h2>What the tiers mean</h2>

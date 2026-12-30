@@ -51,7 +51,7 @@ const nearMiss = record(undefined, {
 });
 
 it('says how close the letters came to a word, right under the tier', () => {
-  expect(shareText(nearMiss)).toContain('⬜ COMMON • Bottom 28%\nTwo slips from PICKS\n\n');
+  expect(shareText(nearMiss)).toContain('⬜ COMMON • Bottom 28%\nTwo changes from PICKS\n\n');
 });
 
 it('leads with other badges, however much the letter badges are worth', () => {
