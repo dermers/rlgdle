@@ -19,6 +19,8 @@ const TITLES: Record<Route, string> = {
   settings: 'Settings | RLGdle',
 };
 const TOAST_MS = 3200;
+/** Long enough to be read out. After that it would only be clutter at the end of the page. */
+const ANNOUNCEMENT_MS = 10_000;
 
 export function App({ source, store }: { source: RollSource; store: SaveStore }) {
   const route = useRoute();
@@ -27,8 +29,14 @@ export function App({ source, store }: { source: RollSource; store: SaveStore })
   const [announcement, setAnnouncement] = useState('');
   const [toast, setToast] = useState<string>();
 
-  useRouteChange(route, main);
+  useRouteChange(route, main, setAnnouncement);
   useResultAnnouncement(game, route, setAnnouncement);
+
+  useEffect(() => {
+    if (announcement === '') return;
+    const timer = setTimeout(() => setAnnouncement(''), ANNOUNCEMENT_MS);
+    return () => clearTimeout(timer);
+  }, [announcement]);
 
   const { phase, finishReveal } = game;
   useEffect(() => {
@@ -81,16 +89,17 @@ export function App({ source, store }: { source: RollSource; store: SaveStore })
 }
 
 /** After following a link, start at the top of the new page, with focus on its heading. */
-function useRouteChange(route: Route, main: React.RefObject<HTMLElement | null>) {
+function useRouteChange(route: Route, main: React.RefObject<HTMLElement | null>, announce: (text: string) => void) {
   const shown = useRef(route);
   useEffect(() => {
     document.title = TITLES[route];
     if (shown.current === route) return;
     shown.current = route;
+    announce('');
     window.scrollTo(0, 0);
     const heading = main.current?.querySelector<HTMLElement>('h1[tabindex]');
     (heading ?? main.current)?.focus({ preventScroll: true });
-  }, [route, main]);
+  }, [route, main, announce]);
 }
 
 /** Reads a new result out once, when it is finished. A result that was already there stays quiet. */

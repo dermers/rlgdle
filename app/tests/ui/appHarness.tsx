@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { App } from '../../src/ui/App';
+import { dropDraft } from '../../src/ui/state/poemDraft';
 import { fakeSource, fakeStore } from './fakes';
 
 
@@ -58,6 +59,7 @@ export function setUpApp() {
 
   afterEach(() => {
     cleanup();
+    dropDraft();
     vi.useRealTimers();
     vi.unstubAllGlobals();
   });

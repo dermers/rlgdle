@@ -1,5 +1,18 @@
-import { useMemo, useState } from 'react';
-import { canAdd, PlayError, poemBank, poemText, POEM_MAX_WORDS, type RollRecord } from '../../play';
+import { useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import {
+  canAdd,
+  dealHand,
+  HAND_SIZE,
+  PlayError,
+  DayOverError,
+  poemBank,
+  poemText,
+  POEM_MAX_WORDS,
+  removeAt,
+  shuffledBadgeWords,
+  type RollRecord,
+} from '../../play';
+import { dropDraft, keepDraft, keptDraft } from '../state/poemDraft';
 import { Modal } from './Modal';
 
 interface PoemEditorProps {
@@ -10,63 +23,68 @@ interface PoemEditorProps {
   onClose: () => void;
 }
 
-const PUNCTUATION_NAMES: Record<string, string> = { ',': 'comma', '—': 'dash', '.': 'full stop' };
+const PUNCTUATION_NAMES: Record<string, string> = { ',': 'comma', '—': 'dash', '.': 'period' };
+const PLACEHOLDER = 'Tap a word to begin';
+
+function problemWith(error: unknown): string {
+  if (error instanceof DayOverError) return 'It’s a new day, so this poem stays as it is.';
+  if (error instanceof PlayError && error.code === 'offline') {
+    return 'Can’t save right now. Check your connection and try again.';
+  }
+  return 'Your poem couldn’t be saved. Try again.';
+}
 
 /** Build a poem by tapping words. Nothing can be typed, so a poem holds only words we offer. */
 export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEditorProps) {
-  const bank = useMemo(() => groupBank(record), [record]);
+  const { linking, punctuation } = useMemo(() => poemBank(record), [record]);
+  const inLetters = record.words.filter((word) => !linking.includes(word));
   const [problem, setProblem] = useState<string>();
   const [saving, setSaving] = useState(false);
-  const wordCount = poem.filter((token) => !bank.punctuation.includes(token)).length;
+  const wordCount = poem.filter((token) => !punctuation.includes(token)).length;
+
+  const change = (next: string[]) => {
+    keepDraft(record.day, next);
+    onChange(next);
+  };
+
+  // Pick up where the player left off before visiting another page.
+  useLayoutEffect(() => {
+    const draft = keptDraft(record.day);
+    if (draft && poem === record.poem) onChange(draft);
+  }, []);
 
   const save = async () => {
     setSaving(true);
     setProblem(undefined);
     try {
       await onSave(poem);
+      dropDraft();
     } catch (error) {
-      setProblem(
-        error instanceof PlayError ? "Your poem couldn't be saved. Try again." : "This roll's poem can't be changed any more.",
-      );
+      setProblem(problemWith(error));
       setSaving(false);
     }
   };
 
-  const wordButton = (word: string, copies = Infinity) => {
-    const left = copies - poem.filter((token) => token === word).length;
-    return (
-      <WordButton
-        key={word}
-        word={word}
-        left={left}
-        enabled={left > 0 && canAdd(record, poem, word)}
-        onAdd={() => onChange([...poem, word])}
-      />
-    );
-  };
+  const wordButton = (word: string) => (
+    <WordButton key={word} word={word} enabled={canAdd(record, poem, word)} onAdd={() => change([...poem, word])} />
+  );
 
   return (
     <Modal title="Write a poem" onClose={onClose}>
       <div className="poem-paper">
-        <p className="poem-draft" aria-live="polite" aria-atomic="true">
-          {poem.length > 0 ? poemText(poem) : <span className="poem-placeholder">Tap a word to begin</span>}
-        </p>
+        <Draft poem={poem} onRemove={(index) => change(removeAt(record, poem, index))} />
         <p className="poem-count">
-          {wordCount} of {POEM_MAX_WORDS} words
+          <span>
+            {wordCount} of {POEM_MAX_WORDS} words
+          </span>
+          {poem.length > 0 && <span>Tap a word to take it back.</span>}
         </p>
       </div>
 
       <div className="poem-bank">
-        <WordGroup title="Little words">
-          {bank.linking.map((word) => wordButton(word))}
-          {bank.punctuation.map((mark) => wordButton(mark))}
-        </WordGroup>
-        {bank.fromRoll.length > 0 && (
-          <WordGroup title="In your letters">{bank.fromRoll.map(([word, copies]) => wordButton(word, copies))}</WordGroup>
-        )}
-        <WordGroup title="From your badges">
-          {bank.fromBadges.map(([word, copies]) => wordButton(word, copies))}
-        </WordGroup>
+        {inLetters.length > 0 && <WordGroup title="In your letters">{inLetters.map(wordButton)}</WordGroup>}
+        <BadgeWords record={record} wordButton={wordButton} />
+        <WordGroup title="Little words">{[...linking, ...punctuation].map(wordButton)}</WordGroup>
       </div>
 
       <footer className="modal-foot">
@@ -75,10 +93,10 @@ export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEdit
             {problem}
           </p>
         )}
-        <ActionButton enabled={poem.length > 0} onClick={() => onChange(poem.slice(0, -1))}>
+        <ActionButton enabled={poem.length > 0} onClick={() => change(removeAt(record, poem, poem.length - 1))}>
           Remove last
         </ActionButton>
-        <ActionButton enabled={poem.length > 0} onClick={() => onChange([])}>
+        <ActionButton enabled={poem.length > 0} onClick={() => change([])}>
           Clear
         </ActionButton>
         <button type="button" className="button button-main" aria-disabled={saving} onClick={() => !saving && void save()}>
@@ -89,17 +107,88 @@ export function PoemEditor({ record, poem, onChange, onSave, onClose }: PoemEdit
   );
 }
 
-function WordGroup({ title, children }: { title: string; children: React.ReactNode }) {
+/** The poem so far. Each word can be tapped to take it back. */
+function Draft({ poem, onRemove }: { poem: string[]; onRemove: (index: number) => void }) {
+  const box = useRef<HTMLDivElement>(null);
+  const removed = useRef<number>(undefined);
+
+  // The pressed word has gone, so move focus to the one now in its place, or the last one.
+  useLayoutEffect(() => {
+    if (removed.current === undefined) return;
+    const words = box.current!.querySelectorAll('button');
+    (words[Math.min(removed.current, words.length - 1)] ?? box.current!).focus();
+    removed.current = undefined;
+  }, [poem]);
+
+  return (
+    <div ref={box} className="poem-draft" role="group" aria-label="Your poem" tabIndex={-1}>
+      {poem.length === 0 && (
+        <p className="poem-placeholder" aria-hidden="true">
+          {PLACEHOLDER}
+        </p>
+      )}
+      {poem.map((token, i) => (
+        <button
+          key={i}
+          type="button"
+          className="word"
+          aria-label={`Remove ${PUNCTUATION_NAMES[token] ?? token}`}
+          onClick={() => {
+            removed.current = i;
+            onRemove(i);
+          }}
+        >
+          {token}
+        </button>
+      ))}
+      <p className="visually-hidden" aria-live="polite" aria-atomic="true">
+        {poem.length > 0 ? poemText(poem) : PLACEHOLDER}
+      </p>
+    </div>
+  );
+}
+
+/** A dealt hand of words, because all of them at once is a lot to read. */
+function BadgeWords({ record, wordButton }: { record: RollRecord; wordButton: (word: string) => ReactNode }) {
+  const words = useMemo(() => shuffledBadgeWords(record), [record]);
+  const [turn, setTurn] = useState(0);
+  const [all, setAll] = useState(false);
+  if (words.length === 0) return null;
+  return (
+    <WordGroup
+      title="From your badges"
+      actions={
+        words.length > HAND_SIZE && (
+          <>
+            {!all && (
+              <button type="button" className="button button-quiet" onClick={() => setTurn(turn + 1)}>
+                New words
+              </button>
+            )}
+            <button type="button" className="button button-quiet" onClick={() => setAll(!all)}>
+              {all ? 'Show fewer' : 'Show all'}
+            </button>
+          </>
+        )
+      }
+    >
+      {(all ? words : dealHand(words, turn)).map(wordButton)}
+    </WordGroup>
+  );
+}
+
+function WordGroup({ title, actions, children }: { title: string; actions?: ReactNode; children: ReactNode }) {
   return (
     <section>
       <h2>{title}</h2>
       <div className="word-buttons">{children}</div>
+      {actions && <div className="word-actions">{actions}</div>}
     </section>
   );
 }
 
 /** Stays focusable when used up, so keyboard players keep their place. */
-function WordButton({ word, left, enabled, onAdd }: { word: string; left: number; enabled: boolean; onAdd: () => void }) {
+function WordButton({ word, enabled, onAdd }: { word: string; enabled: boolean; onAdd: () => void }) {
   return (
     <button
       type="button"
@@ -109,7 +198,6 @@ function WordButton({ word, left, enabled, onAdd }: { word: string; left: number
       onClick={() => enabled && onAdd()}
     >
       {word}
-      {left > 1 && left < Infinity && <small aria-hidden="true"> ×{left}</small>}
     </button>
   );
 }
@@ -120,21 +208,4 @@ function ActionButton({ enabled, onClick, children }: { enabled: boolean; onClic
       {children}
     </button>
   );
-}
-
-/** The bank can repeat a word, so count the copies and show each word once. */
-function groupBank(record: RollRecord) {
-  const { words, linking, punctuation } = poemBank(record);
-  const copies = new Map<string, number>();
-  for (const word of words) {
-    if (!linking.includes(word)) copies.set(word, (copies.get(word) ?? 0) + 1);
-  }
-  const inRoll = new Set(record.words);
-  const entries = [...copies];
-  return {
-    fromRoll: entries.filter(([word]) => inRoll.has(word)),
-    fromBadges: entries.filter(([word]) => !inRoll.has(word)),
-    linking,
-    punctuation,
-  };
 }
