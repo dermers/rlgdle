@@ -7841,7 +7841,6 @@ screw	20
 screws	20
 screwy	35
 scribe	35
-script	10
 scroll	20
 scrub	35
 scrubs	35
