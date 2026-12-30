@@ -54,7 +54,7 @@ const FINDS: Row[] = [
   ['Passport Stamp', '🛂', 'Your roll is hiding a country, like PERU or ITALY.', 'passport stamp border postcard faraway', 'countries'],
   ['City Break', '🌆', 'Your roll is hiding a city, like ROME or PARIS.', 'city break skyline taxi lost', 'cities'],
   ['Channel Surfing', '📡', 'Your roll contains a TV channel, like HBO or MTV.', 'channel surfing remote static rerun', 'channels'],
-  ['Swear Jar', '🤬', 'Your roll contains a very mild swear, like DRAT or HECK.', 'swear jar quarter goodness stubbed', 'mildSwears'],
+  ['Swear Jar', '🤬', 'Your roll contains a very mild swear, like DRAT or HECK.', 'swear jar coin goodness stubbed', 'mildSwears'],
   ['Straight Answer', '👍', 'Your roll contains a yes or a no, like YEP or NOPE.', 'straight answer yes no perhaps', 'answers'],
 ];
 
