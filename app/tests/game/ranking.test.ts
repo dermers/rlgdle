@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import rankingData from '../../src/generated/ranking.json';
 import { buildRanking, percentLabel, rankRoll } from '../../src/game/ranking';
 
 describe('percentLabel', () => {
@@ -45,6 +46,16 @@ describe('rankRoll', () => {
   it('gives tied rolls the same rank', () => {
     const tied = buildRanking(Int32Array.from([1, 1, 1, 1, 1, 1, 2, 2, 2, 3]));
     expect(rankRoll(tied, 2).percentile).toEqual({ side: 'top', percent: '40' });
-    expect(rankRoll(tied, 1).percentile).toEqual({ side: 'bottom', percent: '60' });
+  });
+
+  it('never shows more than 50% on either side', () => {
+    const tied = buildRanking(Int32Array.from([1, 1, 1, 1, 1, 1, 2, 2, 2, 3]));
+    expect(rankRoll(tied, 1)).toEqual({
+      tier: 'common',
+      percentile: { side: 'bottom', percent: '50' },
+    });
+    for (const [, side, percent] of rankingData.labels) {
+      expect(Number(percent), `${side} ${percent}`).toBeLessThanOrEqual(50);
+    }
   });
 });

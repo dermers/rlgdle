@@ -1,6 +1,6 @@
 import type { RollContext } from '../context';
 import { toNumbers } from '../letters';
-import { defineBadges } from './definition';
+import { defineBadges, onlyFrom, tilesWhere } from './definition';
 
 const TILE_VALUES = new Array<number>(26);
 const LETTERS_BY_VALUE = {
@@ -34,6 +34,9 @@ function isPrime(value: number) {
   for (let factor = 2; factor * factor <= value; factor++) if (value % factor === 0) return false;
   return true;
 }
+
+const PRECIOUS = new Set(toNumbers('JQXZ'));
+const isPrecious = (letter: number) => PRECIOUS.has(letter);
 
 export const VALUE_BADGES = defineBadges('values', [
   {
@@ -77,5 +80,63 @@ export const VALUE_BADGES = defineBadges('values', [
     rule: 'Count A as 1 up to Z as 26, and your letters add up to a prime number.',
     poem: 'prime time television evening snacks',
     test: (roll) => isPrime(alphabetTotal(roll)),
+  },
+  {
+    name: 'Blackjack',
+    emoji: '🃏',
+    rule: 'Your letters are worth exactly 21 points in Scrabble.',
+    poem: 'blackjack cards dealer lucky gamble',
+    test: (roll) => tileTotal(roll) === 21,
+  },
+  {
+    name: 'Easy Street',
+    emoji: '😌',
+    rule: 'Every letter is one people guess first, R, S, T, L, N or E.',
+    poem: 'easy street stroll breezy hammock',
+    ...onlyFrom('RSTLNE'),
+  },
+  {
+    name: 'Hard Mode',
+    emoji: '💀',
+    rule: 'Every letter is an awkward one, from B, J, K, P, Q, V, W, X, Y and Z.',
+    poem: 'hard mode sweat stubborn boss',
+    ...onlyFrom('BJKPQVWXYZ'),
+  },
+  {
+    name: 'High Stakes',
+    emoji: '🎰',
+    rule: 'You have three or more tiles from J, Q, X and Z, counting repeats.',
+    poem: 'high stakes casino jackpot reckless',
+    test: (roll) => tilesWhere(roll, isPrecious).length >= 3,
+    tiles: (roll) => tilesWhere(roll, isPrecious),
+  },
+  {
+    name: 'Even Stevens',
+    emoji: '🤝',
+    rule: 'Count A as 1 up to Z as 26, and every letter is an even number.',
+    poem: 'even stevens fair share truce',
+    ...onlyFrom('BDFHJLNPRTVXZ'),
+  },
+  {
+    name: 'Odd Squad',
+    emoji: '👽',
+    rule: 'Count A as 1 up to Z as 26, and every letter is an odd number.',
+    poem: 'odd squad peculiar misfits lopsided',
+    ...onlyFrom('ACEGIKMOQSUWY'),
+  },
+  {
+    name: 'Balancing Act',
+    emoji: '🎪',
+    rule: 'Count A as 1 up to Z as 26, and your first two letters add up to the same as your last two.',
+    poem: 'balancing act tightrope steady circus',
+    test: ({ letters: [a, b, , d, e] }) => a! + b! === d! + e!,
+    tiles: () => [0, 1, 3, 4],
+  },
+  {
+    name: 'Century Club',
+    emoji: '💯',
+    rule: 'Count A as 1 up to Z as 26, and your letters add up to 100.',
+    poem: 'century club hundred candles ancient',
+    test: (roll) => alphabetTotal(roll) === 100,
   },
 ]);

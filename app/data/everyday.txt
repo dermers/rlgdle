@@ -4345,7 +4345,6 @@ honey	20
 honeys	35
 honing	35
 honk	35
-honked	35
 honks	35
 honor	20
 honors	20
@@ -6365,7 +6364,6 @@ panic	20
 panics	35
 panned	35
 pans	35
-pansy	35
 pant	20
 panted	35
 pantie	35

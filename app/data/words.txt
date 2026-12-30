@@ -1264,7 +1264,6 @@ bobby
 bobs
 bocce
 bocci
-boche
 bock
 bocks
 bod
@@ -5017,8 +5016,6 @@ hairs
 hairy
 haj
 hajes
-haji
-hajis
 hajj
 hake
 hakes
@@ -8435,7 +8432,6 @@ pangs
 panic
 panne
 pans
-pansy
 pant
 panto
 pants
@@ -8957,7 +8953,6 @@ poop
 poops
 poor
 poori
-poove
 pop
 pope
 popes
@@ -8995,9 +8990,6 @@ potsy
 potto
 potty
 pouch
-pouf
-pouff
-poufs
 poult
 pound
 pour

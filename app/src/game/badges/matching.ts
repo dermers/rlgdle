@@ -1,5 +1,7 @@
 import type { RollContext } from '../context';
+import { letterNumber } from '../letters';
 import { countOf, defineBadges, tilesCovering, tilesWhere } from './definition';
+import { findLetters } from './finder';
 
 /** Tests for exact group sizes, largest first: [2, 2, 1] is two pairs. */
 const groupsAre =
@@ -20,6 +22,26 @@ function sameStarts({ steps }: RollContext, length: number): number[] {
   }
   return starts;
 }
+
+/** Where a pair of letters and its repeat start, if they don't overlap. */
+const chorusStarts = ({ letters }: RollContext) =>
+  [[0, 2], [0, 3], [1, 3]].find(
+    ([first, second]) =>
+      letters[first!] === letters[second!] && letters[first! + 1] === letters[second! + 1],
+  );
+
+/** Where four letters in a row make a palindrome. */
+const mirroredFours = ({ letters }: RollContext) =>
+  [0, 1].filter(
+    (start) =>
+      letters[start] === letters[start + 3] && letters[start + 1] === letters[start + 2],
+  );
+
+/** Where a letter appears again two tiles later. */
+const hopStarts = ({ letters }: RollContext) =>
+  [0, 1, 2].filter((start) => letters[start] === letters[start + 2]);
+
+const Z = letterNumber('Z');
 
 export const MATCHING_BADGES = defineBadges('matching', [
   {
@@ -112,5 +134,55 @@ export const MATCHING_BADGES = defineBadges('matching', [
     rule: 'Two letters bounce back and forth, like ABABA.',
     poem: 'ping pong bounce table forever',
     test: ({ letters: [a, b, c, d, e] }) => a !== b && a === c && c === e && b === d,
+  },
+  {
+    name: 'Chorus',
+    emoji: '🎸',
+    rule: 'The same two letters come up twice in the same order, like ABCAB.',
+    poem: 'chorus guitar crowd repeat sing',
+    test: (roll) => chorusStarts(roll) !== undefined,
+    tiles: (roll) => tilesCovering(chorusStarts(roll)!, 2),
+  },
+  {
+    name: 'Club Sandwich',
+    emoji: '🥪',
+    rule: 'Your middle three letters match, with something different at each end.',
+    poem: 'club sandwich toast pickle stacked',
+    test: ({ letters: [a, b, c, d, e] }) => b === c && c === d && a !== b && e !== b,
+    tiles: () => [1, 2, 3],
+  },
+  {
+    name: 'Dancing Queen',
+    emoji: '🕺',
+    rule: 'Four letters in a row read the same both ways, like ABBA.',
+    poem: 'dancing queen glitter disco spin',
+    test: (roll) => mirroredFours(roll).length > 0,
+    tiles: (roll) => tilesCovering(mirroredFours(roll), 4),
+  },
+  {
+    name: 'Hopscotch',
+    emoji: '🦘',
+    rule: 'A letter comes back after skipping one tile, like the A in ABA.',
+    poem: 'hopscotch skip chalk sidewalk leap',
+    test: (roll) => hopStarts(roll).length > 0,
+    tiles: (roll) => {
+      const starts = hopStarts(roll);
+      return tilesWhere(roll, (_, tile) => starts.includes(tile) || starts.includes(tile - 2));
+    },
+  },
+  {
+    name: 'Googly Eyes',
+    emoji: '👀',
+    rule: 'Two Os sit side by side, staring at you.',
+    poem: 'googly eyes staring blink glue',
+    ...findLetters(['OO']),
+  },
+  {
+    name: 'Snooze',
+    emoji: '😴',
+    rule: 'You have two or more Zs.',
+    poem: 'snooze pillow dream blanket mumble',
+    test: (roll) => countOf(roll, Z) >= 2,
+    tiles: (roll) => tilesWhere(roll, (letter) => letter === Z),
   },
 ]);

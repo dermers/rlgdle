@@ -4,13 +4,15 @@ export type Tier = 'scrap' | 'common' | 'uncommon' | 'rare' | 'epic' | 'legendar
 
 export type BadgeGroup =
   | 'words'
+  | 'finds'
   | 'matching'
   | 'order'
   | 'vowels'
   | 'keyboard'
   | 'themes'
   | 'values'
-  | 'letters';
+  | 'letters'
+  | 'jackpots';
 
 export interface EarnedBadge {
   id: string;

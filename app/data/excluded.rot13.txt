@@ -6,6 +6,7 @@ anmvf
 avc
 avcf
 cbapr
+cnafl
 crqb
 crqbf
 dhrre
@@ -26,6 +27,8 @@ fynir
 fynirf
 fynt
 fyntf
+gjvax
+gjvaxf
 nob
 nobf
 noob
@@ -36,6 +39,8 @@ tblf
 tblvz
 unbyr
 unqwv
+unwv
+unwvf
 unwwv
 urvy
 vaprfg

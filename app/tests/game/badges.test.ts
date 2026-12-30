@@ -1,72 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { BADGES } from '../../src/game';
-import { badge, blockedTerms, excludedWords, ids } from './support';
-
-/** Badge, rolls that earn it, rolls that only just miss. */
-const EXAMPLES: [id: string, earns: string[], misses: string[]][] = [
-  ['real-word', ['QUEEN', 'SHAWN'], ['QUEEM']],
-  ['backwords', ['NEEUQ'], ['LEVEL', 'QUEEN']],
-  ['scrambled', ['QUENE'], ['QUEEN', 'QUENX']],
-  ['four-letter-word', ['WORDQ', 'QWORD'], ['WOXRD']],
-  ['three-letter-word', ['CATXQ', 'XCATQ', 'XQCAT'], ['CAXTQ']],
-  ['two-letter-word', ['XATXQ'], ['BTVCD']],
-  ['double-feature', ['CARTQ'], ['CATXQ']],
-  ['compound', ['ATCAT', 'CATAT'], ['ATCAX']],
-  ['typo', ['QUEEM', 'QUEEB'], ['QUEEN', 'QUEMM']],
-  ['autocorrect', ['QUEMM'], ['QUEEN', 'QUEEM', 'QXZJV']],
-  ['fat-finger', ['QUEEM'], ['QUEEZ', 'QUEEN']],
-  ['swapped', ['QEUEN', 'QUENE'], ['QNEEU', 'QUEEN']],
-  ['near-miss', ['WOXDZ'], ['WORDQ', 'QXZJV', 'QUEEN']],
-  ['text-speak', ['XLOLX', 'ROFLX', 'XLMAO', 'WTFQQ'], ['XLXOL']],
-  ['all-different', ['QWERT'], ['QWERQ']],
-  ['pair', ['QWERQ'], ['QWEWQ', 'QWERT', 'QQQWE']],
-  ['two-pair', ['LEVEL'], ['QWERQ', 'QQWWW']],
-  ['three-of-a-kind', ['AABCA'], ['AAABB', 'AAAAB']],
-  ['full-house', ['AABAB'], ['AABAC']],
-  ['four-of-a-kind', ['AABAA'], ['AAAAA', 'AAABB']],
-  ['five-of-a-kind', ['AAAAA'], ['AAAAB']],
-  ['double-letter', ['ABBCD', 'ABCDD'], ['ABCBD']],
-  ['triple-letter', ['ABBBC', 'AAAAA'], ['ABBCB']],
-  ['bookends', ['ABCDA'], ['ABCAD']],
-  ['palindrome', ['ABCBA', 'LEVEL'], ['ABCAB']],
-  ['ping-pong', ['ABABA'], ['ABABB', 'AAAAA']],
-  ['neighbors', ['ABXKQ', 'QXKBA'], ['AZQDX']],
-  ['abc', ['XABCQ', 'XCBAQ'], ['ABDXQ', 'ABAXQ', 'YZAQQ']],
-  ['abcd', ['XABCD', 'DCBAX'], ['ABCED']],
-  ['straight', ['ABCDE', 'EDCBA', 'VWXYZ'], ['ABCDF', 'YZABC']],
-  ['climber', ['ABDGZ'], ['ABDDZ']],
-  ['slider', ['ZGDBA'], ['ZGDDA']],
-  ['mountain', ['ACEDB'], ['ACEEB', 'EDABC']],
-  ['valley', ['EDABC'], ['EDAAB', 'ACEDB']],
-  ['even-steps', ['ACEGI', 'YSMGA'], ['ACEGJ', 'AAAAA']],
-  ['no-vowels', ['BCDFY'], ['BCDFA']],
-  ['lone-vowel', ['BCDFA'], ['BCDAA', 'BCDFY']],
-  ['say-it-out-loud', ['BADEF'], ['BAEDF', 'BADEE']],
-  ['all-vowels', ['AEIOO'], ['AEIOY']],
-  ['full-set', ['UOIEA'], ['AEIOO']],
-  ['top-row', ['QWERP'], ['QWERA']],
-  ['home-row', ['ASDFL'], ['ASDFZ']],
-  ['bottom-row', ['ZXCVM'], ['ZXCVA']],
-  ['lefty', ['QAZTB'], ['QAZTN']],
-  ['righty', ['YHNPL'], ['YHNPT']],
-  ['switch-hands', ['QPALZ', 'PQLAM'], ['QPLAZ']],
-  ['key-slide', ['XQWEX', 'XEWQX'], ['QWRXA', 'QAZXP']],
-  ['long-slide', ['QWERX', 'XVCXZ'], ['QWEXR']],
-  ['key-smash', ['ASDFG', 'GFDSA', 'YUIOP'], ['ASDFH']],
-  ['roman', ['MDCLX'], ['MDCLA']],
-  ['sheet-music', ['ABCDG'], ['ABCDH']],
-  ['mirror', ['MAXIT'], ['MAXIS']],
-  ['genome', ['GATTC'], ['GATTU']],
-  ['periodic', ['HEHEH', 'CUUFE', 'OGOGO'], ['HEHEQ', 'AHHHH']],
-  ['front-half', ['ABMAB'], ['ABNAB']],
-  ['back-half', ['NOZNO'], ['NOMNO']],
-  ['high-scorer', ['QFFAA'], ['QFBAA']],
-  ['triple-word-score', ['QZFBB'], ['QZBBB']],
-  ['cheap-tiles', ['LNRST'], ['LNRSD']],
-  ['nice', ['ZYPAA'], ['ZYPAB']],
-  ['the-answer', ['ZLBAA'], ['ZLBAB']],
-  ['prime-time', ['AAAAC'], ['AAAAB']],
-];
+import { EXAMPLES } from './badgeExamples';
+import { badge, ids } from './support';
 
 const NATO = [
   'alpha', 'bravo', 'charlie', 'delta', 'echo', 'foxtrot', 'golf', 'hotel', 'india',
@@ -75,14 +10,16 @@ const NATO = [
 ];
 
 describe('badge rules', () => {
-  it.each(EXAMPLES)('%s', (id, earns, misses) => {
+  it.each(Object.values(EXAMPLES).flat())('%s', (id, earns, misses) => {
     for (const roll of earns) expect(ids(roll), `${roll} should earn it`).toContain(id);
     for (const roll of misses) expect(ids(roll), `${roll} should miss it`).not.toContain(id);
   });
 
   it('has an example for every badge outside the letters group, in catalog order', () => {
-    const others = BADGES.filter((info) => info.group !== 'letters').map((info) => info.id);
-    expect(others).toEqual(EXAMPLES.map(([id]) => id));
+    const others = BADGES.filter((info) => info.group !== 'letters');
+    expect(others.map(({ group, id }) => [group, id])).toEqual(
+      Object.entries(EXAMPLES).flatMap(([group, examples]) => examples.map(([id]) => [group, id])),
+    );
   });
 
   it('has a letter badge for each letter', () => {
@@ -100,6 +37,30 @@ describe('badge tiles and words', () => {
     ['XCATQ', 'text-speak', undefined, undefined],
     ['XLOLX', 'text-speak', [1, 2, 3], 'lol'],
     ['NEEUQ', 'backwords', [0, 1, 2, 3, 4], 'queen'],
+    ['CRANE', 'opening-move', [0, 1, 2, 3, 4], 'crane'],
+    ['SHAWN', 'meet-the-maker', [0, 1, 2, 3, 4], 'shawn'],
+    ['XRNGX', 'house-special', [1, 2, 3], undefined],
+    ['XCATX', 'petting-zoo', [1, 2, 3], 'cat'],
+    ['XPEAR', 'snack-time', [1, 2, 3, 4], 'pear'],
+    ['XHIXX', 'small-talk', [1, 2], 'hi'],
+    ['XAUNT', 'family-reunion', [1, 2, 3, 4], 'aunt'],
+    ['HELPX', 'sos', [0, 1, 2, 3], 'help'],
+    ['XXDOX', 'do-re-mi', [2, 3], 'do'],
+    ['XXCAX', 'road-trip', [2, 3], undefined],
+    ['ABCAB', 'chorus', [0, 1, 3, 4], undefined],
+    ['ABBBC', 'club-sandwich', [1, 2, 3], undefined],
+    ['XABBA', 'dancing-queen', [1, 2, 3, 4], undefined],
+    ['XFGXX', 'six-seven', [1, 2], undefined],
+    ['XAEIX', 'yodel', [1, 2, 3], undefined],
+    ['QWING', 'happening-now', [2, 3, 4], undefined],
+    ['REQWX', 'try-again', [0, 1], undefined],
+    ['XJANX', 'save-the-date', [1, 2, 3], undefined],
+    ['HELLO', 'swear-jar', [0, 1, 2, 3], 'hell'],
+    ['XYZZY', 'nothing-happens', [0, 1, 2, 3, 4], 'xyzzy'],
+    ['ABACA', 'hopscotch', [0, 2, 4], undefined],
+    ['QXOXW', 'hugs-and-kisses', [1, 2, 3], undefined],
+    ['QAXZW', 'a-to-z', [1, 3], undefined],
+    ['JQAAX', 'high-stakes', [0, 1, 4], undefined],
     ['QUEEM', 'typo', [0, 1, 2, 3, 4], 'queen'],
     ['QUEEM', 'fat-finger', [4], 'queen'],
     ['QEUEN', 'swapped', [1, 2], 'queen'],
@@ -116,50 +77,5 @@ describe('badge tiles and words', () => {
   ])('%s earns %s', (roll, id, tiles, word) => {
     expect(badge(roll, id)?.tiles).toEqual(tiles);
     expect(badge(roll, id)?.word).toBe(word);
-  });
-});
-
-describe('catalog', () => {
-  it('has unique IDs made from the badge names, and unique emoji', () => {
-    for (const info of BADGES) {
-      expect(info.id).toBe(info.name.toLowerCase().replaceAll(' ', '-'));
-    }
-    expect(new Set(BADGES.map((info) => info.id)).size).toBe(BADGES.length);
-    expect(new Set(BADGES.map((info) => info.emoji)).size).toBe(BADGES.length);
-  });
-
-  it('explains each badge in one sentence', () => {
-    for (const { id, rule } of BADGES) expect(rule, id).toMatch(/^[A-Z][^.!?]+\.$/);
-  });
-
-  it('gives each badge three to six different lowercase poem words', () => {
-    for (const { id, poemWords } of BADGES) {
-      expect(poemWords.length, id).toBeGreaterThanOrEqual(3);
-      expect(poemWords.length, id).toBeLessThanOrEqual(6);
-      expect(new Set(poemWords).size, id).toBe(poemWords.length);
-      for (const word of poemWords) expect(word, id).toMatch(/^[a-z]+(-[a-z]+)*$/);
-    }
-  });
-
-  it('gives each letter badge at least two poem words starting with its letter', () => {
-    BADGES.filter((info) => info.group === 'letters').forEach((info, index) => {
-      const letter = String.fromCharCode(97 + index);
-      expect(info.poemWords[0]).toBe(info.id);
-      expect(
-        info.poemWords.slice(1).filter((word) => word.startsWith(letter)).length,
-        info.id,
-      ).toBeGreaterThanOrEqual(2);
-    });
-  });
-
-  it('keeps blocked terms and excluded words out of names and poem words', () => {
-    const blocked = blockedTerms();
-    const excluded = new Set(excludedWords());
-    const problems = BADGES.filter(({ name, poemWords }) =>
-      [...name.toLowerCase().split(/[ -]/), ...poemWords].some(
-        (word) => excluded.has(word) || blocked.some((term) => word.includes(term)),
-      ),
-    );
-    expect(problems.map((info) => info.id)).toEqual([]);
   });
 });

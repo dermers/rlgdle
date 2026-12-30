@@ -83,7 +83,7 @@ Known limits, accepted by the owner until there is a server, and documented only
 - A badge's EP is `round(100 / probability)`. RNGdle's visible badges fit this formula.
 - A roll's EP is the sum of its badges.
 - A roll's percentile is its exact rank among all allowed rolls: the share of rolls with EP equal to or higher than it ("top X%"). Rolls in the lower half show "bottom X%", the share with EP equal to or lower.
-- Percentages show two significant figures.
+- Percentages are rounded up to two significant figures, without trailing zeros: "0.3%". "Bottom" never shows more than 50%.
 
 Allowed rolls are the 11,881,376 combinations minus the few that contain a slur. Probabilities are measured over allowed rolls.
 
@@ -121,8 +121,8 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 | Compound | Splits exactly into a two-letter and a three-letter word, either order | 1.5% |
 | Typo | Not a word, but one edit from an everyday word of four to six letters | 3.7% |
 | Autocorrect | Not a word or a Typo, but two edits from one | 50% |
-| Fat Finger | One letter replaced by a neighboring key from an everyday five-letter word | 0.54% |
-| Swapped | Two side-by-side letters swapped from an everyday five-letter word | 0.11% |
+| Fat Finger | Not a word, but one letter replaced by a neighboring key from an everyday five-letter word | 0.54% |
+| Swapped | Not a word, but two side-by-side letters swapped from an everyday five-letter word | 0.11% |
 | Near Miss | Has no four-letter word, but four letters in order are one edit from an everyday four-letter word. Not given to real words | 30% |
 | Text Speak | Contains LOL, OMG, WTF, BRB, IDK, TBH, SMH, IMO, BTW, AFK, FTW, FYI, IRL, LMK, NVM, ROFL or LMAO | 0.26% |
 
@@ -202,11 +202,170 @@ Every matching badge is awarded, including overlapping ones, unless a rule says 
 
 **Letters:** 26 badges, one per letter, for containing it at least once: Alpha, Bravo, Charlie and so on through Zulu. Each is 18%. They give every roll something to collect and good words for poems.
 
+**Extra badges**, added at the owner's request. The ideas come from a [list of RNGdle's badges](https://github.com/CubityFirst/rngdle-ep-calculator); the names and rules are ours. **(call)** Odds are rough estimates.
+
+| Badge | Group | Rule | Odds |
+|---|---|---|---|
+| Opening Move | words | Spells a popular word-game opener: ADIEU, ARISE, AUDIO, CRANE, CRATE, IRATE, RAISE, ROATE, SALET, SLATE, SOARE, STARE, TRACE | 0.0001% |
+| Meet the Maker | words | Spells SHAWN, who made RLGdle | 1 roll |
+| House Special | words | Contains RLG, RNG or DLE in order | 0.05% |
+| Petting Zoo | words | Contains a three- or four-letter animal in order (choose 25 to 40 familiar ones) | 0.5% |
+| Snack Time | words | Contains a three- or four-letter food or drink in order (choose 25 to 40 familiar ones) | 0.5% |
+| Small Talk | words | Contains a greeting in order: HI, HEY, YO, SUP, HOLA, AHOY, CIAO, HELLO, HOWDY | 1.2% |
+| Family Reunion | words | Contains MOM, DAD, SIS, BRO, SON, POP, NAN or AUNT in order | 0.12% |
+| SOS | words | Contains SOS or HELP in order | 0.02% |
+| Do Re Mi | words | Contains DO, RE, MI, FA, SOL, LA or TI in order | 3.5% |
+| Road Trip | words | Contains a US state postal code in order | 27% |
+| Chorus | matching | The same two letters in order appear twice without overlapping, like ABCAB | 0.4% |
+| Club Sandwich | matching | The middle three match, and neither end matches them | 0.14% |
+| Dancing Queen | matching | Contains a four-letter palindrome, like ABBA | 0.3% |
+| Zigzag | order | Every step switches between going later and going earlier in the alphabet | 25% |
+| Inchworm | order | No step is more than one letter of the alphabet. Not given to five of a kind | 0.02% |
+| Jumbled Straight | order | Five letters in a row in the alphabet, in mixed-up order. Not given to a Straight | 0.02% |
+| Six Seven | order | Contains F then G, the sixth and seventh letters | 0.6% |
+| Vowel Movement | vowels | Vowel, consonant, vowel, consonant, vowel | 0.46% |
+| Yodel | vowels | Three or more vowels in a row | 1.9% |
+| Flip Phone | keyboard | Every letter is on the same phone key (ABC, DEF, GHI, JKL, MNO, PQRS, TUV, WXYZ) | 0.03% |
+| Hexed | themes | Only A to F | 0.065% |
+| Cartwheel | themes | Looks the same upside down: H, I, N, O, S, X and Z are unchanged, and M and W swap | 0.005% |
+| Straight Edge | themes | Only letters with no curves: A E F H I K L M N T V W X Y Z | 6.4% |
+| Curves Ahead | themes | Only letters with curves: B C D G J O P Q R S U | 1.4% |
+| Blackjack | values | Letter values total exactly 21 | about 4% |
+
+**The rest of the catalog.** The owner asked for close to 200 badges, as RNGdle has 233. These bring the total to about 200. Two new groups, Finds and Jackpots, take the themed words and the exact rolls. The code and its generated odds are the final word on which badges exist. **(call)**
+
+**Finds**
+
+| Badge | Rule |
+|---|---|
+| Bird Watcher | Contains a bird (OWL, HEN, DUCK, SWAN) |
+| Gone Fishing | Contains a fish or sea creature (COD, EEL, TUNA, CRAB) |
+| Bug Report | Contains an insect or creepy-crawly (ANT, BEE, MOTH) |
+| Anatomy Class | Contains a body part (ARM, EAR, KNEE) |
+| Paint Box | Contains a color (RED, TAN, BLUE) |
+| Weather Report | Contains some weather (SUN, FOG, RAIN) |
+| Dress Code | Contains something to wear (HAT, TIE, SOCK) |
+| Toolbox | Contains a tool (AXE, SAW, NAIL) |
+| Band Practice | Contains an instrument (SAX, HARP, DRUM) |
+| Parking Lot | Contains a way to get around (CAR, BUS, BIKE) |
+| Garden Party | Contains a plant or tree (OAK, IVY, FERN) |
+| Board Games | Contains a game or a piece of one (UNO, DICE, CHESS) |
+| By the Numbers | Contains a number word (ONE, TWO, TEN) |
+| Name Tag | Contains a short first name (AMY, BEN, SAM) |
+| Stargazer | Contains something in space (STAR, MOON, MARS) |
+| Royal Court | Contains a title (KING, DUKE, LORD) |
+| Comic Book | Contains a sound effect (POW, ZAP, BOOM) |
+| Barnyard Chorus | Contains an animal noise (MOO, BAA, OINK) |
+| All the Feels | Contains a feeling (JOY, SAD, LOVE) |
+| Crossword Regular | Contains a crossword favorite (ERA, ALOE, ETUI) |
+| Shiver Me Timbers | Contains pirate talk (ARR, RUM, MATEY) |
+| Trick or Treat | Contains something spooky (BOO, BAT, HEX) |
+| Pocket Change | Contains some money (CENT, DIME, YEN) |
+| Tech Support | Contains a tech term (USB, WIFI, LAG) |
+| Red Tape | Contains a government agency (FBI, IRS, DMV) |
+| Frequent Flyer | Contains a well-known airport code (LAX, JFK, LHR) |
+| Greek Life | Contains a Greek letter's name (PI, MU, BETA) |
+| Star Sign | Contains LEO, ARIES, VIRGO or LIBRA |
+| Save the Date | Contains a short month or day (JAN, FRI) |
+| Passport Stamp | Contains a country (PERU, CUBA, ITALY) |
+| City Break | Contains a city (ROME, OSLO, PARIS) |
+| Channel Surfing | Contains a TV channel (BBC, HBO, MTV) |
+| Swear Jar | Contains a very mild swear (DAMN, HECK, DRAT) |
+| Straight Answer | Contains a yes or a no (YES, YEP, NO, NOPE) |
+
+**Words**
+
+| Badge | Rule |
+|---|---|
+| More Than One | Ends in S |
+| Been There | Ends in ED |
+| Happening Now | Ends in ING |
+| Even Better | Ends in ER |
+| Quite Frankly | Ends in LY |
+| Try Again | Starts with RE |
+| Undone | Starts with UN |
+| Silent Partner | Starts with KN, GN, PS, PT or WR |
+| Quiet Please | Contains SH |
+
+**Matching**
+
+| Badge | Rule |
+|---|---|
+| Hopscotch | The same letter appears two places apart |
+| Googly Eyes | Contains OO |
+| Snooze | Has two or more Zs |
+
+**Order**
+
+| Badge | Rule |
+|---|---|
+| Staircase | Never goes earlier in the alphabet, with at least one repeat and one climb |
+| Escalator | Never goes later in the alphabet, with at least one repeat and one drop |
+| Almost Home | The first and last letters are next to each other in the alphabet |
+| A to Z | Contains both A and Z |
+| Head of the Line | Starts with A |
+| Grand Finale | Ends with Z |
+
+**Vowels**
+
+| Badge | Rule |
+|---|---|
+| Lone Consonant | Exactly four vowels |
+| Vowel Collector | Has three or more different vowels |
+| Open Door | Starts and ends with a vowel |
+| Tongue Twister | Five different letters, none of them a vowel |
+| Y Not | Has a Y and none of A, E, I, O, U |
+
+**Themes**
+
+| Badge | Rule |
+|---|---|
+| Hugs and Kisses | Contains XO or OX |
+| Lonely Q | Has a Q but no U |
+| Quite Right | Has a Q followed by a U |
+| Hole in One | Only letters with a closed loop: A, B, D, O, P, Q, R |
+| Still Water | Only letters that mirror top to bottom: B, C, D, E, H, I, K, O, X |
+| Dot Dot Dot | Only letters that are all dots in Morse code: E, H, I, S |
+| Dash It All | Only letters that are all dashes in Morse code: M, O, T |
+| Report Card | Only grades: A, B, C, D, F |
+| Royal Flush | A, K, Q, J and T, in any order |
+| Face Cards | Only A, K, Q, J, T |
+| Tic-Tac-Toe | Only X and O |
+| Vitamins | Only A, B, C, D, E, K |
+| One Size Fits All | Only S, M, L, X |
+| Which Way | Only N, S, E, W |
+| Player One | Only W, A, S, D |
+
+**Values**
+
+| Badge | Rule |
+|---|---|
+| Easy Street | Only the letters people guess first: R, S, T, L, N, E |
+| Hard Mode | Only J, Q, X, Z, V, K, W, Y, B, P |
+| High Stakes | Has three or more of J, Q, X, Z, counting repeats |
+| Even Stevens | Every letter is even in the alphabet (B, D, F...) |
+| Odd Squad | Every letter is odd in the alphabet (A, C, E...) |
+| Balancing Act | The first two letters add up to the same as the last two |
+| Century Club | Alphabet sum is 100 |
+
+**Jackpots (one exact roll each)**
+
+| Badge | Roll |
+|---|---|
+| Hello There | HELLO |
+| Pure Luck | LUCKY |
+| Extra Cheese | PIZZA |
+| Beep Boop | ROBOT |
+| Bingo | BINGO |
+| Level Up | LEVEL |
+| So Meta | BADGE |
+| Nothing Happens | XYZZY |
+
 Each badge has a name, emoji, one-line rule, the tiles it highlights, and its poem words.
 
 ### Word list
 
-- **Valid words:** ENABLE, which is public domain, limited to words of two to five letters, plus SHAWN, the site's creator **(owner)**. When SHAWN is rolled, its Real Word badge also says "Shawn made RLGdle". It gets no extra badge. **(call)**
+- **Valid words:** ENABLE, which is public domain, limited to words of two to five letters, plus SHAWN, the site's creator **(owner)**. Rolling it also earns Meet the Maker, one of the one-roll jackpots. **(call)**
 - **Everyday words:** the targets for typo badges. These are words in SCOWL's lists up to size 35 (free to use with its notice) that are also in ENABLE, plus SHAWN. Correcting only to familiar words makes the badge feel like real autocorrect.
 
 **Edits.** One edit is a wrong letter, a missing letter, an extra letter, or two side-by-side letters swapped. Two edits is any two of those in turn. Real Word, Typo and Autocorrect never overlap; a roll gets only the closest. The closer the roll, the more EP, and Real Word is always worth more than Typo, Fat Finger and Swapped put together. A test enforces this.
@@ -237,15 +396,15 @@ Hash routes, so it works on any static host.
 
 ```
               [ Q U E E N ]
-            MYTHIC · TOP 0.30%
-                141,087 EP
-          Lifetime EP: 187,402
+            MYTHIC · TOP 0.14%
+                629,749 EP
+          Lifetime EP: 675,204
       [ Share ]     [ Write a poem ]
           Next roll in 5h 08m 58s
 
               BADGE BREAKDOWN
- 👑 REAL WORD      EPIC  NEW   +137,580 EP
-    All five letters spell a word.
+ 🤴 ROYAL COURT    EPIC  NEW   +465,228 EP
+    Your roll is hiding a title, like KING or DUKE.
     [Q][U][E][E][N]
 ```
 
@@ -261,16 +420,16 @@ Hash routes, so it works on any static host.
 ```
 RLGdle 🎲 QUEEN
 
-🟥 MYTHIC • Top 0.30%
+🟥 MYTHIC • Top 0.14%
 
+🟪 🤴 Royal Court
 🟪 👑 Real Word
-⬜ 👯 Double Letter
-⬜ 🔊 Echo
-+5 more
+🟦 ✅ Quite Right
++8 more
 
 "the queen is not in"
 
-141,087 EP
+629,749 EP
 https://dermers.github.io/rlgdle/
 ```
 

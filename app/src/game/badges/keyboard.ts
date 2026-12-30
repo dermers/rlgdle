@@ -1,5 +1,6 @@
 import type { RollContext } from '../context';
 import { isLeftHand, rowOf, slideStep } from '../keyboard';
+import { toNumbers } from '../letters';
 import { defineBadges, runStarts, tilesCovering } from './definition';
 
 const allFromRow = (row: number) => ({
@@ -15,6 +16,12 @@ function slideStarts({ letters }: RollContext, length: number): number[] {
 const keySlide = (length: number) => ({
   test: (roll: RollContext) => slideStarts(roll, length).length > 0,
   tiles: (roll: RollContext) => tilesCovering(slideStarts(roll, length), length),
+});
+
+/** Which phone key each letter is on. */
+const PHONE_KEY = new Array<number>(26);
+['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'].forEach((letters, key) => {
+  for (const letter of toNumbers(letters)) PHONE_KEY[letter] = key;
 });
 
 export const KEYBOARD_BADGES = defineBadges('keyboard', [
@@ -65,22 +72,29 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
   {
     name: 'Key Slide',
     emoji: '🎹',
-    rule: 'Three letters in a row are neighbors on the keyboard, like QWE or LKJ.',
+    rule: 'Three letters in a row sit side by side in one keyboard row, in order, like QWE or LKJ.',
     poem: 'key slide piano jazz slippery',
     ...keySlide(3),
   },
   {
     name: 'Long Slide',
     emoji: '🎢',
-    rule: 'Four letters in a row are neighbors on the keyboard, like ASDF.',
+    rule: 'Four letters in a row sit side by side in one keyboard row, in order, like ASDF.',
     poem: 'long slide rollercoaster scream wild',
     ...keySlide(4),
   },
   {
     name: 'Key Smash',
     emoji: '💥',
-    rule: 'All five letters are neighbors on the keyboard, like ASDFG.',
+    rule: 'All five letters sit side by side in one keyboard row, in order, like ASDFG.',
     poem: 'key smash keyboard chaos thunder',
     ...keySlide(5),
+  },
+  {
+    name: 'Flip Phone',
+    emoji: '📞',
+    rule: 'Every letter is on the same phone key, like ABC on the 2.',
+    poem: 'flip phone ring call pocket',
+    test: ({ letters }) => letters.every((letter) => PHONE_KEY[letter] === PHONE_KEY[letters[0]!]),
   },
 ]);

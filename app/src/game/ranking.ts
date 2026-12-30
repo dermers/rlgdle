@@ -48,7 +48,11 @@ export function buildRanking(totals: Int32Array): Ranking {
     const orLower = end;
 
     const side = isWithin(orHigher, whole, 50) ? 'top' : 'bottom';
-    const percent = percentLabel(side === 'top' ? orHigher : orLower, whole);
+    // Rolls tied across the midpoint have over half at or below them too, so stop at 50.
+    const percent =
+      side === 'bottom' && !isWithin(orLower, whole, 50)
+        ? '50'
+        : percentLabel(side === 'top' ? orHigher : orLower, whole);
     const label = ranking.labels.at(-1);
     if (label?.[1] !== side || label[2] !== percent) ranking.labels.push([ep, side, percent]);
 

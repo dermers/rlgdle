@@ -1,4 +1,5 @@
 import type { RollContext, WordLength } from '../context';
+import { toNumbers } from '../letters';
 import type { BadgeInfo } from '../types';
 
 export interface BadgeDefinition
@@ -39,6 +40,12 @@ export const tilesWhere = (roll: RollContext, matches: (letter: number, tile: nu
 /** Every tile covered by a stretch of `length` tiles beginning at one of `starts`. */
 export const tilesCovering = (starts: readonly number[], length: number) =>
   allTiles().filter((tile) => starts.some((start) => tile >= start && tile < start + length));
+
+/** A badge for rolls made up only of these letters. */
+export function onlyFrom(allowed: string) {
+  const letters = new Set(toNumbers(allowed));
+  return { test: (roll: RollContext) => roll.letters.every((letter) => letters.has(letter)) };
+}
 
 export const countOf = (roll: RollContext, letter: number) => {
   let count = 0;

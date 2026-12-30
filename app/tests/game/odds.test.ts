@@ -6,12 +6,28 @@ import { createContext } from '../../src/game/context';
 import type { Corrections } from '../../src/game/corrections';
 import { createDictionary } from '../../src/game/dictionary';
 import { createGuard } from '../../src/game/guard';
-import { decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
+import { ALPHABET, decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
 import odds from '../../src/generated/odds.json';
 import { seededRandom } from './support';
 
 const noWords = createDictionary({ words: '', everyday: '' });
 const never: Corrections = { has: () => false, find: () => undefined };
+
+/** Counts rolls where every pair of neighboring letters is allowed, building up letter by letter. */
+function countByPairs(allows: (from: number, to: number, tile: number) => boolean): number {
+  let endingIn = new Array<number>(26).fill(1);
+  for (let tile = 1; tile < 5; tile++) {
+    endingIn = endingIn.map((_, to) =>
+      endingIn.reduce((sum, rolls, from) => (allows(from, to, tile) ? sum + rolls : sum), 0),
+    );
+  }
+  return endingIn.reduce((sum, rolls) => sum + rolls, 0);
+}
+
+/** Counts rolls that have at least one of these pairs side by side. */
+const countContaining = (...pairs: string[]) =>
+  26 ** 5 -
+  countByPairs((from, to) => !pairs.includes(ALPHABET.charAt(from) + ALPHABET.charAt(to)));
 
 /** Exact counts over all 26^5 rolls, including blocked ones, worked out by hand. */
 const CLOSED_FORMS: Record<string, number> = {
@@ -49,29 +65,95 @@ const CLOSED_FORMS: Record<string, number> = {
   'front-half': 13 ** 5,
   'back-half': 13 ** 5,
   'cheap-tiles': 10 ** 5,
+  'opening-move': 13,
+  'meet-the-maker': 1,
+  // Three places for the pairs of pairs, less the rolls counted more than once.
+  chorus: 3 * 26 ** 3 - 26 ** 2 - 26,
+  'club-sandwich': 26 * 25 ** 2,
+  'dancing-queen': 2 * 26 ** 3 - 26,
+  zigzag: 2 * countByPairs((from, to, tile) => (tile % 2 === 1 ? from < to : from > to)),
+  inchworm: countByPairs((from, to) => Math.abs(from - to) <= 1) - 26,
+  'jumbled-straight': 22 * 120 - 44,
+  'six-seven': 4 * 26 ** 3 - 3 * 26,
+  'vowel-movement': 5 ** 3 * 21 ** 2,
+  yodel: 5 ** 3 * (26 ** 2 + 2 * 21 * 26),
+  'flip-phone': 6 * 3 ** 5 + 2 * 4 ** 5,
+  hexed: 6 ** 5,
+  cartwheel: 9 ** 2 * 7,
+  'straight-edge': 15 ** 5,
+  'curves-ahead': 11 ** 5,
+  'more-than-one': 26 ** 4,
+  'been-there': 26 ** 3,
+  'happening-now': 26 ** 2,
+  'even-better': 26 ** 3,
+  'quite-frankly': 26 ** 3,
+  'try-again': 26 ** 3,
+  undone: 26 ** 3,
+  'silent-partner': 5 * 26 ** 3,
+  'quiet-please': countContaining('SH'),
+  // The first, third and fifth letters all differ from their neighbor two along, as do the others.
+  hopscotch: 26 ** 5 - 26 * 25 ** 2 * (26 * 25),
+  'googly-eyes': countContaining('OO'),
+  snooze: 26 ** 5 - 25 ** 5 - 5 * 25 ** 4,
+  // Rolls that never go down, less those that always climb and those that never move.
+  staircase: countByPairs((from, to) => from <= to) - 65780 - 26,
+  escalator: countByPairs((from, to) => from >= to) - 65780 - 26,
+  'almost-home': 2 * 25 * 26 ** 3,
+  'a-to-z': 26 ** 5 - 2 * 25 ** 5 + 24 ** 5,
+  'head-of-the-line': 26 ** 4,
+  'grand-finale': 26 ** 4,
+  'lone-consonant': 5 * 21 * 5 ** 4,
+  // Three, four or five vowels, less the ways to fill those places with only one or two of them.
+  'vowel-collector':
+    10 * 21 ** 2 * (5 * 4 * 3) +
+    5 * 21 * (5 ** 4 - 5 - 10 * (2 ** 4 - 2)) +
+    (5 ** 5 - 5 - 10 * (2 ** 5 - 2)),
+  'open-door': 5 ** 2 * 26 ** 3,
+  'tongue-twister': 21 * 20 * 19 * 18 * 17,
+  'y-not': 21 ** 5 - 20 ** 5,
+  'hugs-and-kisses': countContaining('XO', 'OX'),
+  'lonely-q': 25 ** 5 - 24 ** 5,
+  'quite-right': countContaining('QU'),
+  'hole-in-one': 7 ** 5,
+  'still-water': 9 ** 5,
+  'dot-dot-dot': 4 ** 5,
+  'dash-it-all': 3 ** 5,
+  'report-card': 5 ** 5,
+  'royal-flush': 120,
+  'face-cards': 5 ** 5,
+  'tic-tac-toe': 2 ** 5,
+  vitamins: 6 ** 5,
+  'one-size-fits-all': 4 ** 5,
+  'which-way': 4 ** 5,
+  'player-one': 4 ** 5,
+  'easy-street': 6 ** 5,
+  'hard-mode': 10 ** 5,
+  'high-stakes': 10 * 4 ** 3 * 22 ** 2 + 5 * 4 ** 4 * 22 + 4 ** 5,
+  'even-stevens': 13 ** 5,
+  'odd-squad': 13 ** 5,
+  'hello-there': 1,
+  'nothing-happens': 1,
   alpha: 26 ** 5 - 25 ** 5,
   zulu: 26 ** 5 - 25 ** 5,
 };
 
 describe('odds', () => {
-  it('match hand-worked counts, and the number of allowed rolls', () => {
+  // The shipped counts leave out blocked rolls. Adding those back gives totals that can be worked out
+  // by hand, which checks both the badge rules and the build.
+  it('match hand-worked counts once blocked rolls are added back', () => {
     const isBlocked = createGuard(readDictionaryData().blocked);
-    let allowed = 0;
-    const definitions = Object.keys(CLOSED_FORMS).map(
-      (id) => CATALOG.find((definition) => definition.id === id)!,
-    );
-    const counts = definitions.map(() => 0);
+    const counts: Record<string, number> = { ...odds.counts };
+    let blocked = 0;
     for (let code = 0; code < ROLL_COUNT; code++) {
       const letters = lettersOf(code, 5);
-      if (!isBlocked(letters)) allowed++;
+      if (!isBlocked(letters)) continue;
+      blocked++;
       const context = createContext(letters, noWords, never);
-      for (let i = 0; i < definitions.length; i++) {
-        if (definitions[i]!.test(context)) counts[i]!++;
-      }
+      for (const { id, test } of CATALOG) if (test(context)) counts[id]!++;
     }
-    const measured = Object.fromEntries(definitions.map(({ id }, i) => [id, counts[i]]));
+    const measured = Object.fromEntries(Object.keys(CLOSED_FORMS).map((id) => [id, counts[id]]));
     expect(measured).toEqual(CLOSED_FORMS);
-    expect(odds.allowed).toBe(allowed);
+    expect(odds.allowed).toBe(ROLL_COUNT - blocked);
   }, 60_000);
 
   it('give each badge round(100 / probability) EP', () => {
