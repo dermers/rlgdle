@@ -254,6 +254,7 @@
 }
 
 @media (width < 19rem) {
+  .group header,
   .shelf-badge,
   .shelf-badge > div {
     grid-template-columns: minmax(0, 1fr);
@@ -406,7 +407,7 @@
     padding-inline-start: 0.5rem;
   }
 
-  @media (width < 16rem) {
+  @media (width < 19rem) {
     tbody th .tile {
       display: none;
     }

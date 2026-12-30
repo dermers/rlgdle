@@ -24,7 +24,6 @@ interface PoemEditorProps {
 }
 
 const PUNCTUATION_NAMES: Record<string, string> = { ',': 'comma', '—': 'dash', '.': 'period' };
-const PLACEHOLDER = 'Tap a word to begin';
 
 function problemWith(error: unknown): string {
   if (error instanceof DayOverError) return 'It’s a new day, so this poem stays as it is.';
@@ -122,11 +121,7 @@ function Draft({ poem, onRemove }: { poem: string[]; onRemove: (index: number) =
 
   return (
     <div ref={box} className="poem-draft" role="group" aria-label="Your poem" tabIndex={-1}>
-      {poem.length === 0 && (
-        <p className="poem-placeholder" aria-hidden="true">
-          {PLACEHOLDER}
-        </p>
-      )}
+      {poem.length === 0 && <p className="poem-placeholder">Tap a word to begin</p>}
       {poem.map((token, i) => (
         <button
           key={i}
@@ -142,7 +137,7 @@ function Draft({ poem, onRemove }: { poem: string[]; onRemove: (index: number) =
         </button>
       ))}
       <p className="visually-hidden" aria-live="polite" aria-atomic="true">
-        {poem.length > 0 ? poemText(poem) : PLACEHOLDER}
+        {poem.length > 0 ? poemText(poem) : 'No words yet'}
       </p>
     </div>
   );

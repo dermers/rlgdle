@@ -6,12 +6,12 @@ export const EXAMPLE_LETTERS: readonly string[] = [
   'GOBLP',
   'KAZOO',
   'DUKKO',
-  'YODEL',
+  'PIGZU',
   'WAFLE',
-  'CATJX',
+  'NACHO',
   'PLOMF',
-  'HOWDY',
-  'MOOFD',
+  'HOSUE',
+  'VLORP',
 ];
 
 const DAY_MS = 86_400_000;
