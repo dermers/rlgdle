@@ -11,7 +11,7 @@ const WORD_NOTES: Record<string, readonly [before: string, after: string]> = {
   'fat-finger': ['Did you mean', '?'],
   swapped: ['Did you mean', '?'],
   'near-miss': ['Did you mean', '?'],
-  backwords: ['Backwards, it’s', '.'],
+  backwords: ['You found', ', right to left.'],
   scrambled: ['Shuffled, it’s', '.'],
 };
 

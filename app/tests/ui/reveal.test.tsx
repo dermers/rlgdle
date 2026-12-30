@@ -7,10 +7,6 @@ import { scrapLine } from '../../src/ui/result';
 import { button, DAY, goTo, press, preferReducedMotion, setUpApp, start, wait } from './appHarness';
 import { fakeSource, fakeStore, record } from './fakes';
 
-vi.mock('../../src/game', async (load) => ({
-  ...(await load<typeof import('../../src/game')>()),
-  letterValues: (id: string) => (id === 'the-answer' ? [24, 4, 10, 25, 14] : undefined),
-}));
 vi.mock('../../src/play', async (load) => ({
   ...(await load<typeof import('../../src/play')>()),
   nearestWord: () => ({ screen: 'Two slips from PICKS.', share: undefined }),
@@ -149,10 +145,8 @@ describe('badge notes', () => {
   });
 
   it('shows the working on number badges', async () => {
-    const answer = record('XDJYN', DAY);
-    answer.badges = [{ id: 'the-answer', ep: 9000, tiles: [0, 1, 2, 3, 4] }, ...answer.badges];
-    await start(fakeSource(HOST), fakeStore([answer]));
-    expect(screen.getByRole('img', { name: 'X 24, D 4, J 10, Y 25, N 14. Total 77' }).textContent).toContain('= 77');
+    await show('QUEEM');
+    expect(screen.getByRole('img', { name: 'Q 17, U 21, E 5, E 5, M 13. Total 61' }).textContent).toContain('= 61');
   });
 
   it('takes a badge’s tier from the EP it earned at the time', async () => {
@@ -162,9 +156,23 @@ describe('badge notes', () => {
     expect(screen.getByText('Retired Badge').closest('article')!.dataset.tier).toBe('mythic');
   });
 
+  it('gives no word when the badge has none, as when Swapped already names it', async () => {
+    const roll = record('HOSUE', DAY);
+    expect(roll.badges.find(({ id }) => id === 'swapped')?.word).toBe('house');
+    roll.badges = roll.badges.map(({ word, ...badge }) => (badge.id === 'swapped' ? badge : { ...badge, ...(word && { word }) }));
+    await start(fakeSource(HOST), fakeStore([roll]));
+    const card = screen.getByRole('heading', { name: 'Swapped' }).closest('article')!;
+    expect(card.querySelector('.badge-note')).toBeNull();
+  });
+
+  it('names the word in only part of the roll read backwards', async () => {
+    await show('XKRAP');
+    expect(document.body.textContent).toContain('You found PARK, right to left.');
+  });
+
   it('says which word a reversed roll spells', async () => {
     await show('NEEUQ');
-    expect(document.body.textContent).toContain('Backwards, it’s QUEEN.');
+    expect(document.body.textContent).toContain('You found QUEEN, right to left.');
   });
 });
 
@@ -176,7 +184,8 @@ describe('the order of the reveal', () => {
     await wait(100);
     expect(document.querySelector('.floats')!.textContent).toMatch(/Lima\+\d+/);
     await wait(500);
-    expect(total()).toMatch(/^5\d\d EP$/);
+    const lima = record('LEVEL', DAY).badges.find(({ id }) => id === 'lima')!;
+    expect(total()).toBe(`${lima.ep} EP`);
     await wait(4800);
     expect([...document.querySelectorAll('.float')].map((float) => float.textContent!.match(/[A-Z][a-z]+/)![0])).toEqual([
       'Lima',
@@ -201,6 +210,11 @@ describe('the order of the reveal', () => {
     expect(document.querySelector('.breakdown-count')!.textContent).toMatch(
       new RegExp(`^${record('XBOAT', DAY).badges.length} badges`),
     );
+  });
+
+  it('starts at the top of the page', async () => {
+    await roll('QUEEN');
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
   });
 
   it('shows neither floats nor the word when skipped', async () => {

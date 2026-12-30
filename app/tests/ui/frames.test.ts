@@ -1,19 +1,9 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { randomLetters } from '../../src/game';
 import { FRAMES_PER_LETTER, lockedCount, revealFrames } from '../../src/ui/reveal/frames';
-import { seeded } from './seeded';
+import { blockedTerms, seededRandom } from '../game/shared';
 
-/** Decoded here at run time, independently of the shipped guard. Never print these. */
-const blocked = readFileSync(new URL('../../data/blocked.rot13.txt', import.meta.url), 'utf8')
-  .split(/\r?\n/)
-  .map((line) => line.trim())
-  .filter((line) => line !== '' && !line.startsWith('#'))
-  .map((line) =>
-    line
-      .toUpperCase()
-      .replace(/[A-Z]/g, (c) => String.fromCharCode(((c.charCodeAt(0) - 65 + 13) % 26) + 65)),
-  );
+const blocked = blockedTerms();
 
 describe('revealFrames', () => {
   it('never shows a blocked term, never changes a locked letter, and ends on the roll', () => {
@@ -21,7 +11,7 @@ describe('revealFrames', () => {
     let badFrames = 0;
     let changedLocks = 0;
     for (let seed = 0; seed < 500; seed += 1) {
-      const random = seeded(seed);
+      const random = seededRandom(seed);
       const letters = randomLetters(random);
       const frames = revealFrames(letters, random);
       expect(frames).toHaveLength(FRAMES_PER_LETTER * 5 + 1);
@@ -39,7 +29,7 @@ describe('revealFrames', () => {
   });
 
   it('is pure: the same inputs give the same frames', () => {
-    expect(revealFrames('QUEEN', seeded(7))).toEqual(revealFrames('QUEEN', seeded(7)));
+    expect(revealFrames('QUEEN', seededRandom(7))).toEqual(revealFrames('QUEEN', seededRandom(7)));
   });
 
   it('stays clean and finishes when the random source is stuck on the start of a blocked term', () => {

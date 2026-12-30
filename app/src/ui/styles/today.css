@@ -42,16 +42,6 @@
   }
 }
 
-/* Read out, and given focus after a roll, but never drawn: nothing should jump for keyboard players. */
-.roll-heading {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 /* In place from the first spin, so nothing below moves when the result appears. */
 .roll:has(.skip:not(.skip-leaving)) .reserved {
   visibility: hidden;

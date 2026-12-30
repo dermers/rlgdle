@@ -47,6 +47,11 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
   const verified = !expired && game.clock !== undefined;
   const heading = useRef<HTMLHeadingElement>(null);
 
+  // A second roll can start from further down the page.
+  useEffect(() => {
+    if (played) window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [played]);
+
   useEffect(() => {
     if (!expired) return;
     notify('A new roll is ready');
@@ -56,9 +61,12 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
 
   return (
     <div className="roll" data-tier={playing ? undefined : record.tier} data-played={played} data-joined={joined}>
-      <h1 ref={heading} tabIndex={-1} className="roll-heading" data-takes-focus>
-        {playing ? 'Rolling your letters' : verified ? 'Today’s roll' : 'Your last roll'}
-      </h1>
+      {/* The wrapper stays hidden even when the heading has focus, so nothing jumps for keyboard players. */}
+      <div className="visually-hidden">
+        <h1 ref={heading} tabIndex={-1} data-takes-focus>
+          {playing ? 'Rolling your letters' : verified ? 'Today’s roll' : 'Your last roll'}
+        </h1>
+      </div>
 
       <div className="roll-hero" aria-hidden={playing || undefined}>
         {played && !playing && <Celebration tier={record.tier} />}
