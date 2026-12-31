@@ -1,6 +1,6 @@
 import type { RollContext } from '../context';
-import { isLeftHand, rowOf, slideStep } from '../keyboard';
-import { toNumbers } from '../letters';
+import { isLeftHand, neighborKeys, rowOf, slideStep } from '../keyboard';
+import { encode, toNumbers } from '../letters';
 import { defineBadges, runStarts, tilesCovering } from './definition';
 
 const allFromRow = (row: number) => ({
@@ -23,6 +23,17 @@ const PHONE_KEY = new Array<number>(26);
 ['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'].forEach((letters, key) => {
   for (const letter of toNumbers(letters)) PHONE_KEY[letter] = key;
 });
+
+/** The first five letters of a keyboard layout, typed in any order but that one. */
+function spilled(first: string) {
+  const wanted = toNumbers(first);
+  const exact = encode(wanted);
+  return {
+    // The five letters differ, so a roll with each of them has nothing else.
+    test: ({ letters, code }: RollContext) =>
+      code !== exact && wanted.every((letter) => letters.includes(letter)),
+  };
+}
 
 export const KEYBOARD_BADGES = defineBadges('keyboard', [
   {
@@ -96,5 +107,41 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
     rule: 'Every letter shares one key on an old phone, like ABC on 2.',
     poem: 'flip phone ring call pocket',
     test: ({ letters }) => letters.every((letter) => PHONE_KEY[letter] === PHONE_KEY[letters[0]!]),
+  },
+  {
+    name: 'Snake',
+    emoji: '🐍',
+    rule: 'Each letter touches the next one on a keyboard.',
+    poem: 'snake slither hiss wiggle tail',
+    test: ({ letters }) =>
+      letters.every((letter, tile) => tile === 0 || neighborKeys(letters[tile - 1]!).includes(letter)),
+  },
+  {
+    name: 'Spilled QWERTY',
+    emoji: '🥛',
+    rule: 'You have Q, W, E, R and T, but out of order.',
+    poem: 'spilled qwerty milk crumbs mop',
+    ...spilled('QWERT'),
+  },
+  {
+    name: 'Spilled AZERTY',
+    emoji: '🍷',
+    rule: 'You have A, Z, E, R and T, but out of order.',
+    poem: 'spilled azerty wine napkin stain',
+    ...spilled('AZERT'),
+  },
+  {
+    name: 'Spilled Colemak',
+    emoji: '🧃',
+    rule: 'You have Q, W, F, P and G, but out of order.',
+    poem: 'spilled colemak juice sticky puddle',
+    ...spilled('QWFPG'),
+  },
+  {
+    name: 'Spilled Dvorak',
+    emoji: '🫗',
+    rule: 'You have P, Y, F, G and C, but out of order.',
+    poem: 'spilled dvorak pour splash drip',
+    ...spilled('PYFGC'),
   },
 ]);

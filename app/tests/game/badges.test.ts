@@ -77,6 +77,15 @@ describe('badge tiles and words', () => {
     ['LEVEL', 'two-pair', [0, 1, 3, 4], undefined],
     ['AABCA', 'three-of-a-kind', [0, 1, 4], undefined],
     ['BCDFA', 'lone-vowel', [4], undefined],
+    ['CXAXT', 'leapfrog', [0, 2, 4], 'cat'],
+    ['TXLBX', 'lunch-order', [0, 2, 3], undefined],
+    ['JXBPX', 'lunch-order', [0, 2, 3], undefined],
+    ['BLTBX', 'lunch-order', [0, 1, 2, 3], undefined],
+    ['BLTPJ', 'lunch-order', [0, 1, 2, 3, 4], undefined],
+    ['HELLO', 'bored-in-math', [0, 1, 2, 3, 4], undefined],
+    ['TREDS', 'snake', [0, 1, 2, 3, 4], undefined],
+    ['QWETR', 'spilled-qwerty', [0, 1, 2, 3, 4], undefined],
+    ['QWERT', 'qwerty', [0, 1, 2, 3, 4], 'qwert'],
   ])('%s earns %s', (roll, id, tiles, word) => {
     expect(badge(roll, id)?.tiles).toEqual(tiles);
     expect(badge(roll, id)?.word).toBe(word);

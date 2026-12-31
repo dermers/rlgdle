@@ -6,6 +6,7 @@ import { createContext } from '../../src/game/context';
 import type { Corrections } from '../../src/game/corrections';
 import { createDictionary } from '../../src/game/dictionary';
 import { createRollGuard } from '../../src/game/guard';
+import { neighborKeys } from '../../src/game/keyboard';
 import { ALPHABET, decode, lettersOf, ROLL_COUNT } from '../../src/game/letters';
 import odds from '../../src/generated/odds.json';
 import { ep, seededRandom } from './support';
@@ -140,6 +141,20 @@ const CLOSED_FORMS: Record<string, number> = {
   'nothing-happens': 1,
   alpha: 26 ** 5 - 25 ** 5,
   zulu: 26 ** 5 - 25 ** 5,
+  'bored-in-math': 9 ** 5,
+  // All of B, L and T, or all of P, B and J, less the orders of B, L, T, P and J counted twice.
+  'lunch-order': 2 * (26 ** 5 - 3 * 25 ** 5 + 3 * 24 ** 5 - 23 ** 5) - 120,
+  'old-macdonald': 3 ** 5,
+  snake: countByPairs((from, to) => neighborKeys(from).includes(to)),
+  qwerty: 1,
+  azerty: 1,
+  colemak: 1,
+  dvorak: 1,
+  // Every order of the five letters but the right one.
+  'spilled-qwerty': 119,
+  'spilled-azerty': 119,
+  'spilled-colemak': 119,
+  'spilled-dvorak': 119,
 };
 
 describe('odds', () => {
