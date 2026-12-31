@@ -18,7 +18,8 @@ export function useReveal(roll: ScoredRoll, playing: boolean, onFinish: () => vo
       timeline: buildTimeline({
         patterns: patterns.length,
         wordLength: wordMoment(roll).length,
-        bigFinish: isBigTier(badgeTier(patterns[0])),
+        // Crickets isn't a big badge, but the joke needs the silence.
+        bigFinish: isBigTier(badgeTier(patterns[0])) || patterns[0]?.id === 'crickets',
         // Judged from the letters already on show, so it gives nothing away.
         longLastSpin: canStillSpell(roll.letters.slice(0, 4)),
       }),

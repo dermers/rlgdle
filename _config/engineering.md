@@ -43,6 +43,16 @@ Do not raise it for looks, copy or poem words that leave scores alone.
 
 Then run `npm run data` and commit the generated files. Old saved rolls keep their own values. A change to the shape of the save needs a new schema number and a way to read the old one.
 
+## Site version
+
+The site version is `version` in `app/package.json`. Each release has an entry in `CHANGELOG.md`. Raise it by:
+
+- minor for new features or badges
+- patch for fixes
+- major for a break with old saves
+
+The site version and `RULESET_VERSION` are separate. The site version says what changed. The ruleset says which rolls are allowed and how they score.
+
 ## Replacing with a server
 
 The interfaces are in `app/src/play/types.ts`.

@@ -18,12 +18,19 @@ export const FAKE_BADGES: BadgeInfo[] = [
   badge('double-letter', 'Double Letter', '👯', 'common', ['double', 'letter', 'twin']),
   badge('echo', 'Echo', '🔊', 'common', ['echo', 'sound']),
   badge('typo', 'Typo', '🤏', 'uncommon', ['typo', 'almost']),
+  badge('fiesta', 'Fiesta', '🪅', 'rare', ['fiesta', 'dance'], 'languages'),
+  badge('sehr-gut', 'Sehr Gut', '🏰', 'rare', ['sehr', 'gut'], 'languages'),
+  badge('por-favor', 'Por Favor', '🌮', 'common', ['por', 'favor'], 'languages'),
   badge('quebec', 'Quebec', '⚜️', 'common', ['quebec', 'quiet'], 'letters'),
   badge('uniform', 'Uniform', '👔', 'common', ['uniform', 'under'], 'letters'),
 ];
 
+/** Stands in for a word that was blocked after a roll was saved. */
+export const BLOCKED_SINCE = 'zzzzz';
+
 export function fakeGame() {
   return {
+    canName: (word: string) => word !== BLOCKED_SINCE,
     badgeById: (id: string) => FAKE_BADGES.find((info) => info.id === id),
     // Real thresholds, near enough: rarer badges are worth more.
     earnedTier: (ep: number) => (ep > 100_000 ? 'epic' : ep > 1000 ? 'uncommon' : 'common'),

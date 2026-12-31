@@ -107,7 +107,8 @@ describe('word lists', () => {
     const folder = join(import.meta.dirname, '..', '..', 'src', 'generated');
     const ordinary = new Set(readOrdinaryWords());
     for (const file of readdirSync(folder)) {
-      const text = readFileSync(join(folder, file), 'utf8').toLowerCase().split(/[^a-z]+/);
+      // Speed Dial's ID from before it was renamed. Saves hold it, and it is never shown.
+      const text = readFileSync(join(folder, file), 'utf8').toLowerCase().replace('"flip-phone"', '').split(/[^a-z]+/);
       const found = terms.filter(({ term }) => text.some((word) => !ordinary.has(word) && word.includes(term)));
       expect(found.map(({ index }) => index), file).toEqual([]);
     }

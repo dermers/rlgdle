@@ -1,0 +1,205 @@
+# Words for a native speaker to check. ROT13, accents removed.
+# The two screening passes were unsure about these. Each line: term, and how it is treated now.
+
+# Spanish
+anob	blocked
+arzn	allowed
+cvpb	never named
+cvpub	never named
+cvyba	allowed
+ehy	never named
+ehyr	never named
+eratb	allowed
+fncn	allowed
+fvzvb	blocked
+fvzvn	blocked
+gheeb	allowed
+gnab	allowed
+gnan	allowed
+jnpun	allowed
+oblre	never named
+obyyb	never named
+pbwb	never named
+pbwn	never named
+phreb	allowed
+phren	never named
+phrpb	blocked
+pnav	allowed
+pnoeb	blocked
+pnser	blocked
+pubeb	never named
+puben	never named
+puhgb	allowed
+pvrfb	never named
+ranab	blocked
+thvyn	blocked
+uqc	blocked
+wbgn	allowed
+whynl	blocked
+wvpub	allowed
+xvaxv	blocked
+zbaqn	never named
+zben	blocked
+zbenf	blocked
+zbtby	blocked
+zrpb	never named
+zvpun	never named
+zzw	never named
+
+# French
+abve	allowed
+abvef	allowed
+abver	allowed
+anva	allowed
+anvar	allowed
+chggb	blocked
+chgva	blocked
+crgnf	allowed
+fnybg	allowed
+gner	allowed
+gnere	allowed
+gnerf	allowed
+gnerr	allowed
+gngn	allowed
+obffh	allowed
+oynpx	allowed
+pba	never named
+pbaar	never named
+pbaf	never named
+perch	allowed
+sbyyr	never named
+srhw	blocked
+srhwf	blocked
+tbffr	allowed
+thrfu	blocked
+tnhyr	never named
+tveyf	allowed
+tvgna	allowed
+tynaq	never named
+whgr	never named
+zbehr	allowed
+zbhyr	never named
+znycg	allowed
+zvabh	never named
+
+# Portuguese
+artnb	blocked
+cdc	blocked
+cergb	blocked
+cergn	blocked
+chgv	blocked
+inpn	allowed
+inpnf	allowed
+khkb	never named
+khkn	never named
+khkne	never named
+khknf	never named
+kvpn	allowed
+nanb	blocked
+ovfpn	blocked
+ovzob	blocked
+pbkb	allowed
+qrovy	allowed
+sqc	blocked
+thrv	allowed
+zban	blocked
+znapb	allowed
+zvpur	blocked
+
+# German
+fnpx	allowed
+ghffv	blocked
+mjret	allowed
+mvpx	allowed
+mvpxg	allowed
+mvpxr	blocked
+oehfg	never named
+qvpx	never named
+shgr	blocked
+svpu	never named
+tyvrq	never named
+vfpur	blocked
+whqr	allowed
+whqra	allowed
+whqva	allowed
+ynggr	never named
+
+# English. One of two reviewers had doubts about each of these, and called it mostly an ordinary word or a mild insult.
+abex	allowed
+anccl	allowed
+cbapl	allowed
+cebq	allowed
+cebqf	allowed
+cnary	allowed
+crqny	allowed
+cvxre	allowed
+dhrra	allowed
+fbq	allowed
+fjvfu	allowed
+fnine	allowed
+frccb	allowed
+furra	allowed
+fuvar	allowed
+fxnt	allowed
+fzbxr	allowed
+gbf	allowed
+genzc	allowed
+gneg	allowed
+gnegf	allowed
+gres	allowed
+guht	allowed
+jrapu	allowed
+jryfu	allowed
+jrypu	allowed
+lbxry	allowed
+lnax	allowed
+lnaxf	allowed
+mvc	allowed
+ncr	allowed
+ncrf	allowed
+obtna	allowed
+oebnq	allowed
+oenir	allowed
+oevg	allowed
+oevgf	allowed
+ohpx	allowed
+onoh	allowed
+onohf	allowed
+orna	allowed
+ornaf	allowed
+ovqql	allowed
+pbj	allowed
+pebar	allowed
+pebj	allowed
+penml	allowed
+pheel	allowed
+pnsmh	allowed
+pubp	allowed
+punat	allowed
+puvpx	allowed
+puvrs	allowed
+qbjal	allowed
+qhzo	allowed
+qhzzl	allowed
+sernx	allowed
+sngfb	allowed
+tben	allowed
+tbt	allowed
+tnl	allowed
+tnlf	allowed
+tnqwb	allowed
+ubob	allowed
+uhffl	allowed
+unt	allowed
+uvpx	allowed
+vqvbg	allowed
+wbrl	allowed
+wbrlf	allowed
+wnpxl	allowed
+ybbal	allowed
+ybpb	allowed
+zbby	allowed
+zbxr	allowed
+zbyy	allowed
+zryba	allowed
+zvqtr	allowed

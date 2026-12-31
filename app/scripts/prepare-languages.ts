@@ -1,0 +1,75 @@
+/**
+ * Rebuilds data/languages/*.txt. Run by hand, only when a word list changes.
+ * See data/README.md.
+ *
+ *   npx tsx scripts/prepare-languages.ts
+ *     Takes newly blocked or excluded words out of the committed lists.
+ *
+ *   npx tsx scripts/prepare-languages.ts <es.txt> <fr.txt> <lexico> <conjugations> <german words>
+ *     Starts again from the original lists. Needed to bring a word back.
+ */
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { LANGUAGES, type Language } from '../src/game/languages';
+import { readOrdinaryWords } from './dictionary-data';
+import { fold } from './fold';
+import { readRot13List } from './rot13';
+import { createWordFilter } from './word-filter';
+
+type Lists = Record<Language, string[]>;
+
+const dataFolder = join(import.meta.dirname, '..', 'data');
+const listPath = (code: string) => join(dataFolder, 'languages', `${code}.txt`);
+const isAllowed = createWordFilter(
+  readRot13List(join(dataFolder, 'blocked.rot13.txt')),
+  [
+    ...readRot13List(join(dataFolder, 'excluded.rot13.txt')),
+    ...readRot13List(join(dataFolder, 'excluded-languages.rot13.txt')),
+  ],
+  readOrdinaryWords(),
+);
+
+const readWords = (path: string) => readFileSync(path, 'utf8').split(/\s+/).filter(Boolean);
+/** Capitalized entries are names, except in German, where they are nouns. */
+const isLowercase = (word: string) => word === word.toLowerCase();
+
+function readOriginalLists([es, fr, lexicon, conjugations, german]: [
+  string,
+  string,
+  string,
+  string,
+  string,
+]): Lists {
+  return {
+    es: readWords(es).filter(isLowercase),
+    fr: readWords(fr).filter(isLowercase),
+    pt: [...readWords(lexicon), ...readWords(conjugations)].filter(isLowercase),
+    de: readWords(german),
+  };
+}
+
+const readCommittedLists = (): Lists => ({
+  es: readWords(listPath('es')),
+  fr: readWords(listPath('fr')),
+  pt: readWords(listPath('pt')),
+  de: readWords(listPath('de')),
+});
+
+const sources = process.argv.slice(2);
+if (sources.length !== 0 && sources.length !== 5) {
+  throw new Error(
+    'Usage: tsx scripts/prepare-languages.ts [<es.txt> <fr.txt> <lexico> <conjugations> <german words>]',
+  );
+}
+const lists = sources.length
+  ? readOriginalLists(sources as [string, string, string, string, string])
+  : readCommittedLists();
+
+mkdirSync(join(dataFolder, 'languages'), { recursive: true });
+for (const code of LANGUAGES) {
+  const words = [...new Set(lists[code].map(fold))]
+    .filter((word) => /^[a-z]{4,5}$/.test(word) && isAllowed(word))
+    .sort();
+  writeFileSync(listPath(code), `${words.join('\n')}\n`);
+  console.log(`${code}: ${words.length} words`);
+}

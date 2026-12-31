@@ -1,9 +1,12 @@
 /** Shared shapes for the game rules. Nothing here may depend on the browser. */
 
+import type { Language } from './languages';
+
 export type Tier = 'scrap' | 'common' | 'uncommon' | 'rare' | 'epic' | 'legendary' | 'mythic';
 
 export type BadgeGroup =
   | 'words'
+  | 'languages'
   | 'finds'
   | 'matching'
   | 'order'
@@ -47,6 +50,8 @@ export interface BadgeInfo {
   name: string;
   emoji: string;
   group: BadgeGroup;
+  /** For a badge that names a word in another language. */
+  language?: Language;
   /** One plain sentence describing how to earn it. */
   rule: string;
   poemWords: readonly string[];

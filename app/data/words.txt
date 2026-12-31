@@ -38,10 +38,6 @@ ables
 ably
 abmho
 abode
-abohm
-aboil
-aboma
-aboon
 abort
 about
 above
@@ -178,7 +174,6 @@ aggro
 agha
 aghas
 agile
-agin
 aging
 agio
 agios
@@ -291,7 +286,6 @@ algae
 algal
 algas
 algid
-algin
 algor
 algum
 alias
@@ -782,7 +776,6 @@ babe
 babel
 babes
 babka
-baboo
 babu
 babul
 babus
@@ -904,7 +897,6 @@ basis
 bask
 basks
 bass
-bassi
 basso
 bassy
 bast
@@ -924,7 +916,6 @@ bats
 batt
 batts
 battu
-batty
 baud
 bauds
 baulk
@@ -1116,7 +1107,6 @@ billy
 bima
 bimah
 bimas
-bimbo
 bin
 binal
 bind
@@ -1365,7 +1355,6 @@ bosh
 bosk
 bosks
 bosky
-bosom
 boson
 boss
 bossy
@@ -1630,7 +1619,6 @@ busts
 busty
 busy
 but
-butch
 bute
 buteo
 butle
@@ -1666,7 +1654,6 @@ cabby
 caber
 cabin
 cable
-cabob
 cabs
 caca
 cacao
@@ -1962,11 +1949,9 @@ chili
 chill
 chimb
 chime
-chimp
 chin
 china
 chine
-chino
 chins
 chip
 chips
@@ -2000,8 +1985,6 @@ chubs
 chuck
 chufa
 chuff
-chug
-chugs
 chum
 chump
 chums
@@ -2153,8 +2136,6 @@ cobs
 coca
 cocas
 cocci
-cock
-cocks
 cocky
 coco
 cocoa
@@ -2845,8 +2826,6 @@ diced
 dicer
 dices
 dicey
-dick
-dicks
 dicky
 dicot
 dicta
@@ -2884,13 +2863,9 @@ dined
 diner
 dines
 ding
-dinge
 dingo
 dings
 dingy
-dink
-dinks
-dinky
 dins
 dint
 dints
@@ -3017,9 +2992,7 @@ dona
 donas
 done
 donee
-dong
 donga
-dongs
 donna
 donne
 donor
@@ -3100,7 +3073,6 @@ dowry
 dows
 dowse
 doxie
-doxy
 doyen
 doyly
 doze
@@ -3678,7 +3650,6 @@ fain
 faint
 fair
 fairs
-fairy
 faith
 fake
 faked
@@ -3881,10 +3852,6 @@ fiefs
 field
 fiend
 fiery
-fife
-fifed
-fifer
-fifes
 fifth
 fifty
 fig
@@ -4021,8 +3988,6 @@ flier
 flies
 fling
 flint
-flip
-flips
 flirt
 flit
 flite
@@ -4211,15 +4176,12 @@ frit
 frith
 frits
 fritt
-fritz
 friz
 frizz
 fro
 frock
 froe
 froes
-frog
-frogs
 from
 frond
 frons
@@ -4234,7 +4196,6 @@ frows
 froze
 frug
 frugs
-fruit
 frump
 fry
 fryer
@@ -4300,8 +4261,6 @@ fusil
 fuss
 fussy
 fusty
-futon
-futz
 fuze
 fuzed
 fuzee
@@ -4558,11 +4517,6 @@ gilt
 gilts
 gimel
 gimme
-gin
-gink
-ginks
-ginny
-gins
 gird
 girds
 girl
@@ -4704,7 +4658,6 @@ golds
 golem
 golf
 golfs
-golly
 gombo
 gone
 gonef
@@ -4833,7 +4786,6 @@ grog
 grogs
 groin
 groom
-grope
 gross
 grosz
 grot
@@ -5294,11 +5246,6 @@ hocus
 hod
 hodad
 hods
-hoe
-hoed
-hoer
-hoers
-hoes
 hog
 hogan
 hogg
@@ -5459,15 +5406,7 @@ humps
 humpy
 hums
 humus
-hun
 hunch
-hung
-hunh
-hunk
-hunks
-hunky
-huns
-hunt
 hunts
 hup
 hurds
@@ -5710,7 +5649,6 @@ ixtle
 izar
 izars
 jab
-jabot
 jabs
 jacal
 jack
@@ -5789,7 +5727,6 @@ jerid
 jerk
 jerks
 jerky
-jerry
 jess
 jesse
 jest
@@ -5815,8 +5752,6 @@ jibs
 jiff
 jiffs
 jiffy
-jig
-jigs
 jihad
 jill
 jills
@@ -5949,7 +5884,6 @@ kaas
 kab
 kabab
 kabar
-kabob
 kabs
 kadi
 kadis
@@ -6353,10 +6287,6 @@ lamas
 lamb
 lambs
 lamby
-lame
-lamed
-lamer
-lames
 lamia
 lamp
 lamps
@@ -6528,7 +6458,6 @@ lense
 lent
 lento
 leone
-leper
 lept
 lepta
 less
@@ -6780,10 +6709,7 @@ loose
 loot
 loots
 lop
-lope
 loped
-loper
-lopes
 loppy
 lops
 loral
@@ -6985,7 +6911,6 @@ magma
 magot
 mags
 magus
-mahoe
 maid
 maids
 mail
@@ -7247,7 +7172,6 @@ mibs
 mica
 micas
 mice
-miche
 micra
 micro
 mid
@@ -7429,8 +7353,6 @@ mommy
 moms
 momus
 mon
-monad
-monas
 monde
 mondo
 money
@@ -7471,17 +7393,13 @@ mopey
 mops
 mopy
 mor
-mora
-morae
 moral
-moras
 moray
 more
 morel
 mores
 morn
 morns
-moron
 morph
 morro
 mors
@@ -7634,7 +7552,6 @@ muton
 muts
 mutt
 mutts
-muzzy
 my
 myna
 mynah
@@ -7655,7 +7572,6 @@ nab
 nabe
 nabes
 nabis
-nabob
 nabs
 nacho
 nacre
@@ -7799,7 +7715,6 @@ nibs
 nicad
 nice
 nicer
-niche
 nick
 nicks
 nicol
@@ -8030,7 +7945,6 @@ octal
 octan
 octet
 octyl
-oculi
 od
 odd
 odder
@@ -8332,7 +8246,6 @@ pacs
 pact
 pacts
 pad
-paddy
 padi
 padis
 padle
@@ -8529,7 +8442,6 @@ pecky
 pecs
 ped
 pedal
-pedes
 pedro
 peds
 pee
@@ -8625,7 +8537,6 @@ pewit
 pews
 pfft
 pfui
-phage
 phase
 phat
 phew
@@ -8884,13 +8795,6 @@ pols
 poly
 polyp
 polys
-pom
-pome
-pomes
-pommy
-pomp
-pomps
-poms
 pond
 ponds
 pone
@@ -8992,7 +8896,6 @@ prey
 preys
 prez
 price
-prick
 pricy
 pride
 pried
@@ -9159,15 +9062,12 @@ put
 puts
 putt
 putti
-putto
 putts
 putty
-putz
 pya
 pyas
 pye
 pyes
-pygmy
 pyic
 pyin
 pyins
@@ -9901,7 +9801,6 @@ sabes
 sabin
 sabir
 sable
-sabot
 sabra
 sabre
 sabs
@@ -10087,7 +9986,6 @@ scena
 scend
 scene
 scent
-schav
 schmo
 schul
 schwa
@@ -10271,8 +10169,6 @@ shade
 shads
 shady
 shaft
-shag
-shags
 shah
 shahs
 shake
@@ -10333,8 +10229,6 @@ shies
 shift
 shill
 shily
-shim
-shims
 shin
 shine
 shins
@@ -10358,9 +10252,6 @@ shoal
 shoat
 shock
 shod
-shoe
-shoed
-shoer
 shoes
 shog
 shogs
@@ -10400,7 +10291,6 @@ shuck
 shul
 shuln
 shuls
-shun
 shuns
 shunt
 shush
@@ -10589,7 +10479,6 @@ slam
 slams
 slang
 slank
-slant
 slap
 slaps
 slash
@@ -10637,7 +10526,6 @@ sloid
 slojd
 sloop
 slop
-slope
 slops
 slosh
 slot
@@ -10892,7 +10780,6 @@ sozin
 spa
 space
 spacy
-spade
 spado
 spae
 spaed
@@ -10925,7 +10812,6 @@ spear
 spec
 speck
 specs
-sped
 speed
 speel
 speer
@@ -11340,7 +11226,6 @@ tabid
 tabla
 table
 taboo
-tabor
 tabs
 tabu
 tabun
@@ -11364,7 +11249,6 @@ tads
 tae
 tael
 taels
-taffy
 tafia
 tag
 tags
@@ -11510,8 +11394,6 @@ tears
 teary
 teas
 tease
-teat
-teats
 techy
 tecta
 ted
@@ -11672,7 +11554,6 @@ thugs
 thuja
 thumb
 thump
-thunk
 thurl
 thus
 thuya
@@ -11946,12 +11827,8 @@ trams
 trank
 tranq
 trans
-trap
-traps
-trapt
 trash
 trass
-trave
 trawl
 tray
 trays
@@ -12873,7 +12750,6 @@ whist
 whit
 white
 whits
-whity
 whiz
 whizz
 who
@@ -13253,7 +13129,6 @@ yogh
 yoghs
 yogi
 yogic
-yogin
 yogis
 yok
 yoke

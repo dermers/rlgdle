@@ -51,6 +51,17 @@ describe('rolling', () => {
     expect(heard[0]).toMatch(/^You rolled Q U E E N\. Mythic, top [\d.]+%\. [\d,]+ EP from \d+ badges\.$/);
   });
 
+  it('keeps a moment of silence before Crickets', async () => {
+    await roll('OAVNB');
+    const landed: Record<string, number> = {};
+    for (let ms = 0; ms < 15_000; ms += 50) {
+      for (const name of cards()) landed[name!] ??= ms;
+      await wait(50);
+    }
+    // The last badge usually takes 1 second.
+    expect(landed['Crickets']! - landed['All Different']!).toBeGreaterThan(1500);
+  });
+
   it('hides the spinning letters from assistive technology', async () => {
     await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
     await press('Roll');

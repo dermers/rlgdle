@@ -11,7 +11,7 @@ export const badgeEp = (count: number, allowed: number) => Math.round((100 * all
 
 /** Adds a badge's odds, and the EP and tier that follow from them. */
 export function describeBadge(
-  { id, name, emoji, group, rule, poemWords }: BadgeDefinition,
+  { id, name, emoji, group, language, rule, poemWords }: BadgeDefinition,
   odds: { allowed: number; counts: Record<string, number> },
 ): BadgeInfo {
   const count = odds.counts[id];
@@ -22,6 +22,7 @@ export function describeBadge(
     name,
     emoji,
     group,
+    ...(language && { language }),
     rule,
     poemWords,
     tier: badgeTier(probability),

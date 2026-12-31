@@ -6,6 +6,7 @@ import {
   canStillSpell,
   containsBlocked,
   letterValues,
+  randomLetters,
   RULESET_VERSION,
   scoreRoll,
 } from '../../src/game';
@@ -64,10 +65,13 @@ describe('scoreRoll', () => {
   });
 
   it('is quick enough to run on a tap', () => {
-    scoreRoll('QXZJV');
+    const random = seededRandom(50);
+    // Different rolls each time, because a repeated one only measures a remembered answer.
+    const rolls = Array.from({ length: 100 }, () => randomLetters(random));
+    scoreRoll('QXZJV'); // indexes the word lists
     const start = performance.now();
-    for (let i = 0; i < 20; i++) scoreRoll('QXZJV');
-    expect((performance.now() - start) / 20).toBeLessThan(50);
+    for (const roll of rolls) scoreRoll(roll);
+    expect((performance.now() - start) / rolls.length).toBeLessThan(50);
   });
 
   it('returns undefined for a badge that no longer exists', () => {

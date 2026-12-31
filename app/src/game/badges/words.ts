@@ -1,11 +1,17 @@
 import type { RollContext, WordLength } from '../context';
 import type { CorrectionKind } from '../corrections';
 import { decode, encode, stringKey, toNumbers } from '../letters';
-import { defineBadges, firstWordStart, tilesCovering, tilesFrom, tilesWhere } from './definition';
+import { nameApart } from '../lookalikes';
+import {
+  defineBadges,
+  firstWordStart,
+  textAt,
+  tilesCovering,
+  tilesFrom,
+  tilesWhere,
+  typoWord,
+} from './definition';
 import { findLetters } from './finder';
-
-const textAt = (roll: RollContext, start: number, length: number) =>
-  decode(encode(roll.letters, start, length), length).toLowerCase();
 
 const reversed = (roll: RollContext) => [...roll.letters].reverse();
 
@@ -75,6 +81,10 @@ const endsWith = (text: string) => {
   };
 };
 
+/** The first, middle and last letters as one code. */
+const stoneCode = ({ letters }: RollContext) =>
+  (letters[0]! * 26 + letters[2]!) * 26 + letters[4]!;
+
 /** First pairs of letters where the first one isn't pronounced, as in KNEE. */
 const SILENT_STARTS = new Set(['KN', 'GN', 'PS', 'PT', 'WR'].map((pair) => encode(toNumbers(pair))));
 
@@ -105,7 +115,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Scrambled',
     emoji: '🍳',
-    rule: 'Not a word, but you can shuffle the letters into one.',
+    rule: 'Not an English word, but you can shuffle the letters into one.',
     poem: 'scrambled eggs breakfast tumble whisk',
     test: (roll) => !roll.isWord && roll.dictionary.hasAnagram(roll.letters),
     word: (roll) => roll.dictionary.anagram(roll.letters),
@@ -156,19 +166,15 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Typo',
     emoji: '✏️',
-    rule: 'Not a word, but one change away from a common word.',
+    rule: 'Not an English word, but one change away from a common word.',
     poem: 'typo oops almost pencil wobble',
     ...correction('typo'),
-    // The same word as the badge for that kind of mistake, so a roll never suggests two.
-    word: ({ corrections, code }) =>
-      corrections.find('swapped', code) ??
-      corrections.find('fat-finger', code) ??
-      corrections.find('typo', code),
+    word: typoWord,
   },
   {
     name: 'Autocorrect',
     emoji: '🤖',
-    rule: 'Not a word, but two changes away from a common word.',
+    rule: 'Not an English word, but two changes away from a common word.',
     poem: 'autocorrect robot meant politely ducking',
     ...correction('autocorrect'),
     test: (roll) =>
@@ -179,7 +185,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Fat Finger',
     emoji: '🌭',
-    rule: 'Not a word, but change one letter to the key next door and you get a common one.',
+    rule: 'Not an English word, but change one letter to the key next door and you get a common one.',
     poem: 'fat finger sausage clumsy poke',
     ...correction('fat-finger'),
     // Swapped names the word when a roll earns both.
@@ -190,7 +196,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Swapped',
     emoji: '🔀',
-    rule: 'Not a word, but swap two side-by-side letters and you get a common one.',
+    rule: 'Not an English word, but swap two side-by-side letters and you get a common one.',
     poem: 'swapped hats twins trade sneaky',
     ...correction('swapped'),
     tiles: wrongTiles('swapped'),
@@ -198,7 +204,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Near Miss',
     emoji: '🎯',
-    rule: 'So close: four letters in a row are one change from a common four-letter word.',
+    rule: 'No English word of four letters or more, but four in a row are one change from a common one.',
     poem: 'near miss arrow barely whoosh',
     test: (roll) =>
       !roll.isWord && roll.wordStarts[4].length === 0 && nearMissStart(roll) !== undefined,
@@ -269,5 +275,23 @@ export const WORD_BADGES = defineBadges('words', [
     rule: 'Your roll contains SH.',
     poem: 'quiet please library hush whispering',
     ...findLetters(['SH']),
+  },
+  {
+    name: 'Stepping Stones',
+    emoji: '🪨',
+    rule: 'Your first, middle and last letters spell a word.',
+    poem: 'stepping stones wade splash river',
+    test: (roll) => roll.dictionary.isWord(stoneCode(roll), 3),
+    tiles: () => [0, 2, 4],
+    word: (roll) => decode(stoneCode(roll), 3).toLowerCase(),
+  },
+  {
+    name: 'Secret Decoder',
+    emoji: '🔑',
+    rule: 'Not an English word, but move every letter the same number of steps along the alphabet and you get a common one.',
+    poem: 'secret decoder cipher spy whisper',
+    test: (roll) => !roll.isWord && roll.dictionary.lookalikes.shifted(roll.letters).length > 0,
+    word: (roll) =>
+      nameApart(roll.dictionary.lookalikes.shifted(roll.letters), roll.code, typoWord(roll)),
   },
 ]);

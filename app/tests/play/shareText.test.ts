@@ -54,6 +54,16 @@ it('says how close the letters came to a word, right under the tier', () => {
   expect(shareText(nearMiss)).toContain('⬜ COMMON • Bottom 28%\nTwo changes from PICKS\n\n');
 });
 
+it('says which language the letters spell a word in', () => {
+  const roll = record(undefined, { letters: 'FUEGO', badges: [earned('fiesta', 111_463, 'fuego')] });
+  expect(shareText(roll)).toContain('Top 0.30%\nSpells a word in Spanish\n\n');
+});
+
+it('gives a word in several languages one line, and counts the other badges', () => {
+  const badges = [earned('fiesta', 900, 'morde'), earned('sehr-gut', 800, 'morde'), earned('por-favor', 700, 'mord'), ...top.slice(1)];
+  expect(shareText(record(undefined, { badges }))).toContain('🪅 Fiesta\n⬜ 🌮 Por Favor\n⬜ 👯 Double Letter\n+2 more');
+});
+
 it('leads with other badges, however much the letter badges are worth', () => {
   const badges = [earned('quebec', 5000), earned('uniform', 4000), ...top];
   expect(shareText(record(undefined, { badges }))).toContain(

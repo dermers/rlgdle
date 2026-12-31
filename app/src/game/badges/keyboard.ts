@@ -1,7 +1,8 @@
 import type { RollContext } from '../context';
-import { isLeftHand, rowOf, slideStep } from '../keyboard';
-import { toNumbers } from '../letters';
-import { defineBadges, runStarts, tilesCovering } from './definition';
+import { isLeftHand, neighborKeys, PHONE_KEY, rowOf, slideStep } from '../keyboard';
+import { encode, toNumbers } from '../letters';
+import { nameApart } from '../lookalikes';
+import { defineBadges, runStarts, tilesCovering, typoWord } from './definition';
 
 const allFromRow = (row: number) => ({
   test: ({ letters }: RollContext) => letters.every((letter) => rowOf(letter) === row),
@@ -18,11 +19,16 @@ const keySlide = (length: number) => ({
   tiles: (roll: RollContext) => tilesCovering(slideStarts(roll, length), length),
 });
 
-/** Which phone key each letter is on. */
-const PHONE_KEY = new Array<number>(26);
-['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'].forEach((letters, key) => {
-  for (const letter of toNumbers(letters)) PHONE_KEY[letter] = key;
-});
+/** The first five letters of a keyboard layout, typed in any order but that one. */
+function spilled(first: string) {
+  const wanted = toNumbers(first);
+  const exact = encode(wanted);
+  return {
+    // The five letters differ, so a roll with each of them has nothing else.
+    test: ({ letters, code }: RollContext) =>
+      code !== exact && wanted.every((letter) => letters.includes(letter)),
+  };
+}
 
 export const KEYBOARD_BADGES = defineBadges('keyboard', [
   {
@@ -87,14 +93,60 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
     name: 'Key Smash',
     emoji: '💥',
     rule: 'All five letters sit side by side in one keyboard row, in order, like ASDFG.',
-    poem: 'key smash keyboard chaos thunder',
+    poem: 'key smash keyboard chaos storm',
     ...keySlide(5),
   },
   {
-    name: 'Flip Phone',
+    id: 'flip-phone', // Its name until 1.1.0. Saves hold it.
+    name: 'Speed Dial',
     emoji: '📞',
     rule: 'Every letter shares one key on an old phone, like ABC on 2.',
-    poem: 'flip phone ring call pocket',
+    poem: 'speed dial ring call pocket',
     test: ({ letters }) => letters.every((letter) => PHONE_KEY[letter] === PHONE_KEY[letters[0]!]),
+  },
+  {
+    name: 'Snake',
+    emoji: '🐍',
+    rule: 'Each letter touches the next one on a keyboard.',
+    poem: 'snake slither hiss wiggle tail',
+    test: ({ letters }) =>
+      letters.every((letter, tile) => tile === 0 || neighborKeys(letters[tile - 1]!).includes(letter)),
+  },
+  {
+    name: 'Spilled QWERTY',
+    emoji: '🥛',
+    rule: 'You have Q, W, E, R and T, the first letters on a QWERTY keyboard, but out of order.',
+    poem: 'spilled qwerty milk crumbs mop',
+    ...spilled('QWERT'),
+  },
+  {
+    name: 'Spilled AZERTY',
+    emoji: '🍷',
+    rule: 'You have A, Z, E, R and T, the first letters on an AZERTY keyboard, but out of order.',
+    poem: 'spilled azerty wine napkin stain',
+    ...spilled('AZERT'),
+  },
+  {
+    name: 'Spilled Colemak',
+    emoji: '🧃',
+    rule: 'You have Q, W, F, P and G, the first letters on a Colemak keyboard, but out of order.',
+    poem: 'spilled colemak juice sticky puddle',
+    ...spilled('QWFPG'),
+  },
+  {
+    name: 'Spilled Dvorak',
+    emoji: '🫗',
+    rule: 'You have P, Y, F, G and C, the first letters on a Dvorak keyboard, but out of order.',
+    poem: 'spilled dvorak pour splash drip',
+    ...spilled('PYFGC'),
+  },
+  {
+    name: 'Wrong Number',
+    emoji: '☎️',
+    rule: 'Not an English word, but on an old phone it dials the same number as a common one.',
+    poem: 'wrong number dial oops stranger',
+    test: (roll) => !roll.isWord && roll.dictionary.lookalikes.sameNumber(roll.letters).length > 0,
+    word: (roll) =>
+      nameApart(roll.dictionary.lookalikes.sameNumber(roll.letters), roll.code, typoWord(roll)),
   },
 ]);

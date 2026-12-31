@@ -3,6 +3,7 @@ import type { BadgeGroup } from '../game';
 /** In shelf order. TypeScript complains here if the game gains a group. */
 const NAMES: Record<BadgeGroup, string> = {
   words: 'Words',
+  languages: 'Languages',
   finds: 'Hidden finds',
   matching: 'Matching letters',
   order: 'Order',

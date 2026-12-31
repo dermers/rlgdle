@@ -1,20 +1,7 @@
+import { tilesFor } from '../bestPlay';
 import type { RollContext } from '../context';
-import { toNumbers } from '../letters';
+import { tileValue } from '../scrabble';
 import { defineBadges, onlyFrom } from './definition';
-
-const TILE_VALUES = new Array<number>(26);
-const LETTERS_BY_VALUE = {
-  1: 'AEILNORSTU',
-  2: 'DG',
-  3: 'BCMP',
-  4: 'FHVWY',
-  5: 'K',
-  8: 'JX',
-  10: 'QZ',
-};
-for (const [value, letters] of Object.entries(LETTERS_BY_VALUE)) {
-  for (const letter of toNumbers(letters)) TILE_VALUES[letter] = Number(value);
-}
 
 /** Rules for a badge about what the letters add up to, when each letter counts as `valueOf` says. */
 const totalOf = (valueOf: (letter: number) => number) => (wins: (total: number) => boolean) => ({
@@ -26,9 +13,11 @@ const totalOf = (valueOf: (letter: number) => number) => (wins: (total: number) 
   letterValue: valueOf,
 });
 
-const tileTotal = totalOf((letter) => TILE_VALUES[letter]!);
+const tileTotal = totalOf(tileValue);
 /** A counts as 1 and Z as 26. */
 const alphabetTotal = totalOf((letter) => letter + 1);
+
+const bestPlay = ({ dictionary, letters }: RollContext) => dictionary.bestPlay(letters);
 
 function isPrime(value: number) {
   if (value < 2) return false;
@@ -56,7 +45,7 @@ export const VALUE_BADGES = defineBadges('values', [
     emoji: '🏷️',
     rule: 'Every letter is worth just one point in Scrabble.',
     poem: 'cheap tiles bargain pennies humble',
-    test: ({ letters }) => letters.every((letter) => TILE_VALUES[letter] === 1),
+    test: ({ letters }) => letters.every((letter) => tileValue(letter) === 1),
   },
   {
     name: 'Nice',
@@ -111,14 +100,23 @@ export const VALUE_BADGES = defineBadges('values', [
     name: 'Odd Squad',
     emoji: '👽',
     rule: 'With A = 1 up to Z = 26, every letter is an odd number.',
-    poem: 'odd squad peculiar misfits lopsided',
+    poem: 'odd squad quirky misfits lopsided',
     ...onlyFrom('ACEGIKMOQSUWY'),
   },
   {
     name: 'Century Club',
     emoji: '💯',
     rule: 'With A = 1 up to Z = 26, your letters add up to 100.',
-    poem: 'century club hundred candles ancient',
+    poem: 'century club fanfare candles ancient',
     ...alphabetTotal((total) => total === 100),
+  },
+  {
+    name: 'Best Play',
+    emoji: '🅰️',
+    rule: 'Your letters can make a word worth 15 points or more in Scrabble.',
+    poem: 'best play rack shuffle clever',
+    test: (roll) => (bestPlay(roll)?.points ?? 0) >= 15,
+    tiles: (roll) => tilesFor(bestPlay(roll)!.word, roll.letters),
+    word: (roll) => bestPlay(roll)!.word,
   },
 ]);

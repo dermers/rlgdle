@@ -75,6 +75,46 @@ test('nothing is cut off or scrolls sideways at 320 px', async ({ page, host }) 
   });
 });
 
+test('the longest headline about other languages fits at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./');
+  // No roll spells a word in more languages than this one does.
+  await roll(page, 'MORDE');
+  await expect(page.getByText('You spelled MORDE, in Spanish, French, Portuguese and German.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(findCutOffText)).toEqual([]);
+});
+
+/** Media queries see a phone with large text as a narrower screen. */
+for (const width of [240, 280, 320]) {
+  test(`big badge cards keep their text readable at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('./');
+    await roll(page, 'PYFCG');
+    const card = page.locator('.badge[data-tier="mythic"]').first();
+    const { width: ruleWidth } = (await card.locator('.badge-rule').boundingBox())!;
+    expect(ruleWidth).toBeGreaterThan(width / 2);
+  });
+}
+
+test('a long badge name keeps its distance from its EP at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./');
+  await roll(page, 'FLEUR');
+  const card = page.locator('.badge', { has: page.getByRole('heading', { name: 'Magnifique' }) });
+  const name = (await card.getByRole('heading').boundingBox())!;
+  const ep = (await card.locator('.badge-ep').boundingBox())!;
+  const apart = ep.x - (name.x + name.width) >= 8 || ep.y >= name.y + name.height;
+  expect(apart).toBe(true);
+});
+
+test('the about page says which other languages count', async ({ page }) => {
+  await page.goto('./#/about');
+  await expect(page.getByRole('main')).toContainText(
+    'Spanish, French, Portuguese and German words earn badges too. They’re spelled without accents.',
+  );
+});
+
 /** The page clips its sides, so its own width can't show that something is cut off. Runs in the page. */
 function findCutOffText(): string[] {
   const scrollsSideways = (element: Element | null): boolean =>

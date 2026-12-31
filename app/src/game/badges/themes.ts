@@ -1,6 +1,6 @@
 import type { RollContext } from '../context';
 import { encode, toNumbers } from '../letters';
-import { defineBadges, onlyFrom } from './definition';
+import { defineBadges, onlyFrom, tilesWhere } from './definition';
 import { findLetters } from './finder';
 
 const ELEMENTS =
@@ -40,6 +40,12 @@ const UPSIDE_DOWN = new Map(
 );
 
 const { test: isFaceCards } = onlyFrom('AKQJT');
+
+const SANDWICHES = ['BLT', 'PBJ'].map(toNumbers);
+
+/** Whether the roll has every letter of the sandwich, in any order. */
+const canMake = ({ letters }: RollContext, sandwich: readonly number[]) =>
+  sandwich.every((letter) => letters.includes(letter));
 
 export const THEME_BADGES = defineBadges('themes', [
   {
@@ -203,5 +209,31 @@ export const THEME_BADGES = defineBadges('themes', [
     rule: 'Every letter is a WASD key, the ones that move you in computer games.',
     poem: 'player one ready button dodge',
     ...onlyFrom('WASD'),
+  },
+  {
+    name: 'Bored in Math',
+    emoji: '🥱',
+    rule: 'Every letter shows up on a calculator turned upside down.',
+    poem: 'bored math calculator giggle desk',
+    // The digits 0 to 9, read the other way up.
+    ...onlyFrom('BEGHILOSZ'),
+  },
+  {
+    name: 'Lunch Order',
+    emoji: '🥓',
+    rule: 'You have the letters for a BLT or a PBJ, in any order.',
+    poem: 'lunch order crispy jelly napkin',
+    test: (roll) => SANDWICHES.some((sandwich) => canMake(roll, sandwich)),
+    tiles: (roll) => {
+      const wanted = SANDWICHES.filter((sandwich) => canMake(roll, sandwich)).flat();
+      return tilesWhere(roll, (letter) => wanted.includes(letter));
+    },
+  },
+  {
+    name: 'Old MacDonald',
+    emoji: '🚜',
+    rule: 'Every letter is an E, an I or an O.',
+    poem: 'old farm tractor barn sing',
+    ...onlyFrom('EIO'),
   },
 ]);

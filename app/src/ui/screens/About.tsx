@@ -22,7 +22,7 @@ export function About() {
         <li>Press Roll. You get five random letters, once a day.</li>
         <li>
           Patterns earn badges: words, pairs, runs, keyboard slides and more. Hidden words have to be side by side, left to
-          right.
+          right. Spanish, French, Portuguese and German words earn badges too. They’re spelled without accents.
         </li>
         <li>Each badge is worth EP, the game’s points. Rarer badges are worth more.</li>
         <li>Write a short poem with words from your badges, then share your roll.</li>
