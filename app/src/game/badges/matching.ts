@@ -65,7 +65,7 @@ export const MATCHING_BADGES = defineBadges('matching', [
     name: 'Two Pair',
     emoji: '👟',
     rule: 'You have two different pairs of matching letters.',
-    poem: 'two pair shoes dancing squeak',
+    poem: 'two pair socks dancing squeak',
     test: groupsAre(2, 2, 1),
     tiles: repeatedTiles,
   },

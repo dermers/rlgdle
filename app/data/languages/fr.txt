@@ -6,16 +6,7 @@ abces
 abeti
 abima
 abime
-aboi
-aboie
-abois
-aboli
-abord
-abot
-abots
 about
-aboya
-aboye
 abri
 abris
 abus
@@ -80,7 +71,6 @@ aerer
 aeres
 aerez
 affin
-affut
 afin
 afro
 agaca
@@ -260,8 +250,6 @@ amure
 amusa
 amuse
 amyle
-anale
-anaux
 anche
 ancra
 ancre
@@ -280,7 +268,6 @@ anion
 anis
 anisa
 anise
-annal
 annee
 anode
 anon
@@ -501,8 +488,6 @@ bail
 bain
 bains
 bais
-baisa
-baise
 balai
 bales
 balla
@@ -514,8 +499,6 @@ banal
 banc
 banco
 bancs
-banda
-bande
 bang
 bangs
 banjo
@@ -678,7 +661,6 @@ biais
 bibi
 bibis
 bible
-bicot
 bics
 bide
 bides
@@ -735,19 +717,8 @@ bison
 bisou
 bissa
 bisse
-bita
-bitai
-bitas
-bitat
-bite
-bitee
-biter
-bites
-bitez
 bitos
 bits
-bitta
-bitte
 bizut
 black
 blair
@@ -994,7 +965,6 @@ caban
 cabas
 cabla
 cable
-cabot
 cabra
 cabre
 cabri
@@ -1016,7 +986,6 @@ cadre
 caduc
 cafe
 cafes
-cafre
 cafta
 cafte
 cage
@@ -1129,7 +1098,6 @@ casse
 caste
 catch
 cati
-catin
 catis
 cauri
 causa
@@ -1334,7 +1302,6 @@ cliva
 clive
 clodo
 clone
-clope
 clora
 clore
 clos
@@ -1381,10 +1348,6 @@ coin
 coing
 coins
 cois
-coit
-coita
-coite
-coits
 coke
 cola
 colin
@@ -1414,7 +1377,6 @@ conir
 conis
 conit
 connu
-cons
 conta
 conte
 cool
@@ -1570,17 +1532,8 @@ cuit
 cuita
 cuite
 cuits
-cula
-culai
-culas
-culat
-cule
-culee
-culer
-cules
 culex
 culot
-culs
 culte
 cumin
 cumul
@@ -2411,9 +2364,6 @@ fers
 feru
 ferue
 ferus
-fessa
-fesse
-fessu
 feta
 fetai
 fetas
@@ -2461,7 +2411,6 @@ fies
 fieu
 fieux
 fiez
-fifre
 fige
 figea
 figee
@@ -2499,8 +2448,6 @@ finis
 finit
 fins
 fiole
-fion
-fions
 firme
 fisc
 fiscs
@@ -2574,7 +2521,6 @@ folie
 folio
 folk
 folks
-folle
 fols
 fonca
 fonce
@@ -2664,7 +2610,6 @@ frisa
 frise
 frit
 frite
-fritz
 froc
 frocs
 froid
@@ -2716,11 +2661,6 @@ fuses
 fusez
 fusil
 fusse
-fute
-futee
-futes
-futs
-futur
 fuyez
 gable
 gacha
@@ -2778,7 +2718,6 @@ gara
 garai
 garas
 garat
-garce
 garda
 garde
 gare
@@ -2801,7 +2740,6 @@ gatez
 gatte
 gaude
 gaula
-gaule
 gaupe
 gaur
 gaurs
@@ -2917,7 +2855,6 @@ givre
 glaca
 glace
 glana
-gland
 glane
 glapi
 glas
@@ -2953,15 +2890,7 @@ gober
 gobes
 gobez
 gobie
-goda
-godai
-godas
-godat
-gode
-goder
-godes
 godet
-godez
 goglu
 gogo
 gogos
@@ -3292,8 +3221,6 @@ hune
 hunes
 huons
 huppe
-hure
-hures
 hurla
 hurle
 huron
@@ -3421,7 +3348,6 @@ ixias
 ixode
 jabla
 jable
-jabot
 jacee
 jack
 jacks
@@ -3522,10 +3448,6 @@ jouet
 jouez
 joug
 jougs
-joui
-jouir
-jouis
-jouit
 joule
 jour
 jours
@@ -3574,15 +3496,6 @@ jurys
 jusee
 jusqu
 juste
-juta
-jutai
-jutas
-jutat
-jute
-jutee
-juter
-jutes
-jutez
 kacha
 kache
 kaki
@@ -3620,7 +3533,6 @@ kicks
 kief
 kiefs
 kifs
-kiki
 kikis
 kilo
 kilos
@@ -3734,7 +3646,6 @@ lasso
 latex
 latin
 latta
-latte
 laure
 lava
 lavai
@@ -3952,8 +3863,6 @@ loin
 loir
 loirs
 lois
-lolo
-lolos
 long
 longe
 longs
@@ -4128,7 +4037,6 @@ malta
 malte
 malts
 malus
-maman
 mambo
 mamie
 mana
@@ -4292,7 +4200,6 @@ mezzo
 miaou
 mica
 micas
-miche
 micro
 midi
 midis
@@ -4330,12 +4237,10 @@ mine
 minee
 miner
 mines
-minet
 minez
 mini
 minis
 minot
-minou
 minus
 mira
 mirai
@@ -4415,7 +4320,6 @@ molys
 mome
 momes
 momie
-monda
 monde
 monel
 mono
@@ -4456,7 +4360,6 @@ mouds
 moue
 moues
 moula
-moule
 moult
 moulu
 mous
@@ -4561,7 +4464,6 @@ myope
 myrte
 mythe
 nabab
-nabot
 nacra
 nacre
 nadir
@@ -4618,8 +4520,6 @@ nefle
 nefs
 negus
 neige
-nene
-nenes
 nenni
 neon
 neons
@@ -4642,7 +4542,6 @@ niant
 nias
 niat
 nicha
-niche
 nicol
 nids
 niece
@@ -4664,7 +4563,6 @@ nimbe
 ninas
 niole
 nions
-nique
 nitra
 nitre
 nival
@@ -4674,7 +4572,6 @@ noble
 noce
 noces
 nocif
-noeud
 noie
 noies
 noir
@@ -4873,7 +4770,6 @@ optes
 optez
 opus
 orage
-oral
 orale
 orant
 oraux
@@ -4886,7 +4782,6 @@ orees
 ores
 orge
 orges
-orgie
 orgue
 oriel
 orin
@@ -5130,7 +5025,6 @@ patio
 patir
 patis
 patit
-paton
 patre
 patta
 patte
@@ -5192,8 +5086,6 @@ pend
 pende
 pends
 pendu
-pene
-penil
 penne
 penny
 penon
@@ -5248,10 +5140,8 @@ peta
 petai
 petas
 petat
-pete
 petee
 peter
-petes
 petez
 petit
 peton
@@ -5281,8 +5171,6 @@ piafs
 pian
 piano
 pians
-pica
-picas
 picot
 pics
 piece
@@ -5314,10 +5202,8 @@ piger
 piges
 pigez
 pigne
-pila
 pilaf
 pilai
-pilas
 pilat
 pile
 pilee
@@ -5342,13 +5228,8 @@ pipa
 pipai
 pipas
 pipat
-pipe
 pipee
-piper
-pipes
 pipez
-pipi
-pipis
 pipit
 piqua
 pique
@@ -5603,10 +5484,7 @@ purin
 purot
 purs
 pusse
-pute
-putes
 putti
-putto
 puys
 pyrex
 quai
@@ -5620,7 +5498,6 @@ quel
 quels
 queta
 quete
-queue
 queux
 quiet
 quine
@@ -5634,7 +5511,6 @@ rabat
 rabbi
 rabla
 rable
-rabot
 race
 racee
 racer
@@ -5679,7 +5555,6 @@ rails
 raina
 raine
 rais
-raja
 rajah
 rajas
 raki
@@ -5697,7 +5572,6 @@ ramas
 ramat
 rame
 ramee
-ramer
 rames
 ramez
 rami
@@ -5740,7 +5614,6 @@ rasez
 rash
 rashs
 rasta
-rata
 ratai
 ratas
 ratat
@@ -5751,7 +5624,6 @@ rater
 rates
 ratez
 ratio
-raton
 rats
 rave
 raves
@@ -5970,7 +5842,6 @@ rires
 rirez
 risee
 risse
-rital
 rite
 rites
 riva
@@ -6148,7 +6019,6 @@ ruts
 sabir
 sabla
 sable
-sabot
 sabra
 sabre
 sache
@@ -6195,7 +6065,6 @@ salit
 salle
 salol
 salon
-salop
 salsa
 salse
 salua
@@ -6218,7 +6087,6 @@ saoul
 sapa
 sapai
 sapas
-sapat
 sape
 sapee
 saper
@@ -6296,10 +6164,8 @@ secs
 secte
 seide
 seime
-sein
 seine
 seing
-seins
 seize
 self
 selfs
@@ -6369,10 +6235,7 @@ sevis
 sevit
 sevra
 sevre
-sexe
 sexte
-sexto
-sexue
 shah
 shahs
 shako
@@ -6595,16 +6458,6 @@ subie
 subir
 subis
 subit
-suca
-sucai
-sucas
-sucat
-suce
-sucee
-sucer
-suces
-sucez
-sucon
 sucra
 sucre
 sucs
@@ -6669,8 +6522,6 @@ tabar
 tabes
 tabla
 table
-tabor
-tabou
 tacca
 tacet
 tacha
@@ -6733,7 +6584,6 @@ tapes
 tapez
 tapi
 tapie
-tapin
 tapir
 tapis
 tapit
@@ -6834,21 +6684,13 @@ tersa
 terse
 test
 testa
-teste
 tests
-teta
 tetai
-tetas
 tetat
-tete
 tetee
 teter
-tetes
 tetez
-tetin
-teton
 tetra
-tette
 tetu
 tetue
 tetus
@@ -7000,7 +6842,6 @@ torve
 tory
 total
 totem
-toto
 toton
 totos
 toua
@@ -7074,10 +6915,8 @@ trop
 trope
 trot
 trots
-trou
 troua
 troue
-trous
 truc
 trucs
 truie
@@ -7220,7 +7059,6 @@ uvula
 uvule
 vache
 vagi
-vagin
 vagir
 vagis
 vagit
@@ -7316,7 +7154,6 @@ venue
 venus
 verbe
 verdi
-verge
 verin
 verni
 verra
@@ -7405,10 +7242,6 @@ vins
 vint
 vioc
 viocs
-viol
-viola
-viole
-viols
 vira
 virai
 viral
@@ -7520,7 +7353,6 @@ vraie
 vrais
 vues
 vulgo
-vulve
 wagon
 watt
 watts
@@ -7592,8 +7424,6 @@ zinc
 zincs
 zippa
 zippe
-zizi
-zizis
 zloty
 zoile
 zombi

@@ -202,7 +202,6 @@ affix
 affst
 afft
 affte
-after
 agape
 agar
 agars
@@ -417,7 +416,6 @@ amter
 amtes
 amtet
 amts
-anale
 anass
 anbau
 anbei
@@ -585,7 +583,6 @@ arrak
 array
 arrha
 arsan
-arsch
 arsen
 arsin
 arsis
@@ -845,8 +842,6 @@ bambi
 banal
 banat
 band
-banda
-bande
 bandl
 bands
 bane
@@ -1124,7 +1119,6 @@ beys
 bezog
 bezug
 bias
-bibax
 bibel
 biber
 bibi
@@ -1165,7 +1159,6 @@ bilge
 bill
 bille
 bills
-bimbo
 bims
 bimse
 bimst
@@ -1181,7 +1174,6 @@ binse
 biom
 biome
 bioms
-biool
 bios
 biped
 birg
@@ -1206,7 +1198,6 @@ bitki
 bitok
 bits
 bitt
-bitte
 bitze
 biwa
 biwak
@@ -1338,7 +1329,6 @@ boje
 bojen
 bojet
 bola
-bolas
 boldo
 boli
 bolid
@@ -1492,14 +1482,11 @@ brull
 brumm
 brunz
 brusk
-brust
 brut
 brute
 bube
 buben
-bubi
 bubin
-bubis
 bubo
 bubos
 buch
@@ -1552,11 +1539,7 @@ bulle
 bully
 bult
 bulte
-bums
-bumse
-bumst
 bund
-bunda
 bunde
 bunds
 bunge
@@ -1582,7 +1565,6 @@ buros
 burse
 burst
 busch
-busen
 buses
 busi
 busig
@@ -1665,7 +1647,6 @@ cents
 cerci
 cers
 chaas
-chabo
 champ
 chan
 chane
@@ -1677,7 +1658,6 @@ chart
 chasu
 chat
 chats
-chatt
 cheat
 check
 chef
@@ -1693,7 +1673,6 @@ chics
 chief
 chili
 chill
-chino
 chip
 chipp
 chips
@@ -1776,7 +1755,6 @@ core
 cores
 corgi
 corni
-corno
 corps
 corso
 costa
@@ -2014,7 +1992,6 @@ diate
 dice
 dich
 dicht
-dick
 dicke
 dickt
 dieb
@@ -2063,7 +2040,6 @@ dippt
 dips
 direx
 dirn
-dirne
 disc
 disco
 discs
@@ -2095,7 +2071,6 @@ dock
 docke
 docks
 dockt
-dodel
 dodle
 dodo
 dodos
@@ -2350,7 +2325,6 @@ ebon
 ecart
 ecce
 echo
-echoe
 echon
 echos
 echot
@@ -2989,10 +2963,6 @@ fiche
 ficht
 fichu
 fici
-fick
-ficke
-ficks
-fickt
 ficus
 fidel
 fiduz
@@ -3052,7 +3022,6 @@ first
 firth
 fisch
 fist
-fiste
 fitis
 fitt
 fitte
@@ -3250,9 +3219,6 @@ foto
 foton
 fotos
 fotus
-fotz
-fotze
-fotzt
 foul
 foule
 fouls
@@ -3317,7 +3283,6 @@ fruhe
 frust
 fuchs
 fudel
-fuder
 fudit
 fudle
 fuffi
@@ -3382,9 +3347,6 @@ fuss
 fusse
 fusst
 fusti
-futen
-futon
-futur
 fuxe
 fuxen
 fuxes
@@ -3495,7 +3457,6 @@ gaue
 gauen
 gaues
 gaul
-gaule
 gauls
 gault
 gaum
@@ -3552,9 +3513,6 @@ geiet
 geig
 geige
 geigt
-geil
-geile
-geilt
 gein
 geins
 geire
@@ -3686,7 +3644,6 @@ gisse
 gisst
 gitzi
 glace
-glans
 glanz
 glas
 glase
@@ -3704,7 +3661,6 @@ gley
 gleye
 gleys
 glich
-glied
 glima
 glimm
 gliom
@@ -3735,10 +3691,8 @@ gnoms
 gnus
 goal
 goals
-gode
 godel
 goden
-goder
 godin
 godl
 godln
@@ -4367,8 +4321,6 @@ hock
 hocke
 hocks
 hockt
-hode
-hoden
 hofe
 hofen
 hofer
@@ -4565,9 +4517,6 @@ hupst
 hupt
 hupte
 hurde
-hure
-huren
-huret
 huri
 huris
 hurra
@@ -4774,14 +4723,12 @@ irrte
 isba
 isbi
 isch
-ische
 islam
 ismen
 ismus
 isst
 item
 items
-itzig
 itzo
 itzt
 ivrit
@@ -4792,8 +4739,6 @@ ixet
 ixte
 ixten
 ixtet
-jabo
-jabot
 jabs
 jacht
 jacke
@@ -4904,13 +4849,10 @@ joche
 jochs
 jocht
 jodat
-jode
 jodel
-jodes
 jodid
 jodit
 jodle
-jodo
 jods
 jogg
 jogge
@@ -4986,7 +4928,6 @@ jurys
 juso
 jusos
 just
-jute
 juten
 juwel
 juxe
@@ -4999,7 +4940,6 @@ juxte
 kabel
 kabis
 kable
-kabod
 kack
 kacka
 kacke
@@ -5290,7 +5230,6 @@ kiffe
 kifft
 kiga
 kigas
-kiki
 kikis
 kilbi
 kill
@@ -5304,7 +5243,6 @@ kilos
 kilt
 kilts
 kimm
-kimme
 kind
 kinde
 kinds
@@ -5471,7 +5409,6 @@ knupf
 knurr
 knust
 knute
-knutt
 koala
 koan
 koans
@@ -5714,7 +5651,6 @@ kruke
 krull
 krume
 krumm
-krupp
 krux
 ksabi
 kubel
@@ -5934,7 +5870,6 @@ laten
 lates
 latex
 lats
-latte
 latz
 latze
 latzt
@@ -6337,7 +6272,6 @@ lucht
 lucke
 lude
 luden
-luder
 ludet
 ludre
 ludst
@@ -6497,7 +6431,6 @@ maja
 majo
 major
 majos
-makak
 makao
 makel
 maki
@@ -6531,8 +6464,6 @@ malve
 malz
 malze
 malzt
-mama
-mamas
 mamba
 mambo
 mami
@@ -6720,7 +6651,6 @@ mets
 mett
 mette
 metts
-metze
 metzg
 meute
 mezie
@@ -6754,8 +6684,6 @@ milbe
 milch
 mild
 milde
-milf
-milfs
 miliz
 milje
 milk
@@ -6863,9 +6791,6 @@ mohel
 mohn
 mohne
 mohns
-mohr
-mohre
-mohrs
 moin
 moira
 moire
@@ -6892,7 +6817,6 @@ molto
 moly
 molys
 momme
-monat
 monch
 mond
 monde
@@ -6914,9 +6838,7 @@ moppe
 mopps
 moppt
 mops
-mopse
 mopst
-mora
 moral
 morbi
 mord
@@ -6926,15 +6848,12 @@ more
 moren
 mores
 moria
-moros
 morph
 mors
 morse
 morst
 mosch
-mose
 mosel
-mosen
 moser
 moses
 mosre
@@ -7016,7 +6935,6 @@ mumms
 mummt
 mumps
 mums
-mumu
 mumus
 mund
 munde
@@ -7090,11 +7008,9 @@ nabe
 nabel
 naben
 nable
-nabob
 nach
 nacho
 nacht
-nackt
 nadel
 nadir
 nadle
@@ -7182,7 +7098,6 @@ necke
 neckt
 neer
 neffe
-neger
 negus
 nehm
 nehme
@@ -7359,7 +7274,6 @@ nusse
 nute
 nuten
 nutet
-nutte
 nutz
 nutze
 nutzt
@@ -7548,7 +7462,6 @@ opis
 opium
 optik
 opus
-oral
 orale
 orbit
 orca
@@ -7565,7 +7478,6 @@ orfe
 orfen
 organ
 orgel
-orgie
 orgle
 orija
 oriya
@@ -7761,7 +7673,6 @@ patzt
 pauk
 pauke
 paukt
-paus
 pause
 paust
 paxe
@@ -7797,7 +7708,6 @@ pelze
 pelzt
 pence
 peng
-penil
 penn
 penne
 penni
@@ -7852,7 +7762,6 @@ pfelz
 pferd
 pfetz
 pfiat
-pfiff
 pfleg
 pflog
 pflug
@@ -7880,7 +7789,6 @@ phyle
 piani
 piano
 piast
-pica
 pich
 piche
 picht
@@ -7930,13 +7838,11 @@ pilot
 pils
 pilz
 pilze
-pimpe
 pimpf
 pimpt
 pinax
 ping
 pinge
-pingo
 pings
 pinie
 pink
@@ -7953,11 +7859,7 @@ pinte
 pints
 pion
 pions
-pipe
 pipen
-pipes
-pipi
-pipis
 pipox
 pips
 pique
@@ -8017,7 +7919,6 @@ pochs
 pocht
 pocke
 poco
-podex
 poem
 poeme
 poems
@@ -8092,11 +7993,6 @@ popel
 popen
 popke
 pople
-popo
-popos
-popp
-poppe
-poppt
 pops
 pore
 poren
@@ -8198,9 +8094,6 @@ pudel
 puder
 pudre
 puds
-puff
-puffe
-puffs
 pufft
 puhle
 pule
@@ -8267,14 +8160,9 @@ pushe
 pusht
 pust
 puste
-pute
-puten
-puter
 puts
 putt
-putte
 putti
-putto
 putts
 putz
 putze
@@ -8324,7 +8212,6 @@ query
 ques
 quese
 quest
-queue
 quick
 quie
 quiek
@@ -8957,7 +8844,6 @@ saami
 saat
 sabel
 sable
-sabot
 sabra
 sabre
 sache
@@ -9041,7 +8927,6 @@ salze
 salzt
 samba
 same
-samen
 samet
 sami
 samig
@@ -9218,9 +9103,7 @@ seilt
 seim
 seime
 seims
-sein
 seine
-seins
 seist
 seit
 seite
@@ -9291,8 +9174,6 @@ setz
 setze
 setzt
 seufz
-sexe
-sexen
 sexet
 sexta
 sexte
@@ -9701,7 +9582,6 @@ spur
 spure
 spurt
 sput
-spute
 staat
 stab
 stabe
@@ -9837,7 +9717,6 @@ strak
 streb
 streu
 stria
-strip
 stroh
 strom
 strub
@@ -10070,7 +9949,6 @@ tape
 tapen
 taper
 tapes
-tapet
 tapfe
 tapir
 tapp
@@ -10200,10 +10078,7 @@ terra
 terz
 tesla
 test
-teste
 tests
-tete
-teten
 tetra
 tetum
 teuer
@@ -10292,7 +10167,6 @@ titel
 titer
 title
 titre
-titte
 tixo
 tixos
 tjalk
@@ -10398,7 +10272,6 @@ tosen
 toset
 tost
 toste
-tota
 total
 tote
 totem
@@ -10406,7 +10279,6 @@ toten
 toter
 totes
 totet
-toto
 totos
 totum
 touch
@@ -10550,7 +10422,6 @@ tuche
 tuchs
 tucht
 tuck
-tucke
 tucks
 tuder
 tudre
@@ -10582,7 +10453,6 @@ tunkt
 tuns
 tunst
 tunt
-tunte
 tupel
 tupf
 tupfe
@@ -10612,7 +10482,6 @@ turnt
 turon
 tusch
 tusse
-tussi
 tust
 tute
 tutel
@@ -10941,8 +10810,6 @@ villa
 vina
 vinas
 vinyl
-viola
-viole
 viper
 viral
 viren
@@ -11017,7 +10884,6 @@ voten
 votet
 votiv
 votum
-votze
 voute
 voxel
 vreck
@@ -11109,7 +10975,6 @@ wane
 wanen
 wange
 wanin
-wank
 wanke
 wanks
 wankt
@@ -11311,7 +11176,6 @@ whips
 whist
 wich
 wiche
-wichs
 wicht
 wicke
 widah
@@ -11615,8 +11479,6 @@ zaka
 zakat
 zakum
 zamak
-zamba
-zambo
 zamia
 zamie
 zange
@@ -11729,7 +11591,6 @@ zeute
 zibbe
 zibet
 zick
-zicke
 zickt
 zider
 ziege

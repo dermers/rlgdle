@@ -34,6 +34,8 @@ describe.each(['es', 'fr', 'pt', 'de'])('the %s word list', (code) => {
   });
 
   it('has nothing left to remove', () => {
+    // An empty list would make this pass for the wrong reason.
+    expect(excludedLanguages.length).toBeGreaterThan(500);
     const isAllowed = createWordFilter(
       blockedTerms(),
       [...excludedWords(), ...excludedLanguages],

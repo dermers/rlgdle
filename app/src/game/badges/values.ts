@@ -111,7 +111,7 @@ export const VALUE_BADGES = defineBadges('values', [
     name: 'Odd Squad',
     emoji: '👽',
     rule: 'With A = 1 up to Z = 26, every letter is an odd number.',
-    poem: 'odd squad peculiar misfits lopsided',
+    poem: 'odd squad quirky misfits lopsided',
     ...onlyFrom('ACEGIKMOQSUWY'),
   },
   {

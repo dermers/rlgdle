@@ -10,7 +10,7 @@ const JACKPOTS: Row[] = [
   ['Meet the Maker', '👋', 'You rolled SHAWN, who made RLGdl.', 'meet maker builder handmade howdy', 'makers'],
   ['Name of the Game', '🎪', 'You rolled RLGDL, the name of the game.', 'name game title famous marquee', 'gameName'],
   ['Hello There', '🙋', 'You rolled HELLO.', 'hello there friend beaming wave', 'hello'],
-  ['Pure Luck', '🤞', 'You rolled LUCKY.', 'pure luck wish horseshoe chance', 'lucky'],
+  ['Pure Luck', '🤞', 'You rolled LUCKY.', 'pure luck wish clover chance', 'lucky'],
   ['Extra Cheese', '🍕', 'You rolled PIZZA.', 'extra cheese slice melted delivery', 'pizza'],
   ['Beep Boop', '👾', 'You rolled ROBOT.', 'beep boop gadget metal feelings', 'robot'],
   ['Bingo', '🎱', 'You rolled BINGO.', 'bingo grandma yell winner', 'bingo'],

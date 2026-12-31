@@ -19,12 +19,8 @@ able	10
 abler	35
 ablest	35
 ably	35
-aboard	35
 abode	35
-abodes	35
 abort	20
-aborts	20
-abound	35
 about	10
 above	10
 abroad	20
@@ -232,7 +228,6 @@ amiss	35
 amoeba	35
 amok	35
 among	10
-amoral	35
 amount	10
 ampere	35
 ample	20
@@ -473,7 +468,6 @@ babe	35
 babes	35
 babied	35
 babies	20
-baboon	35
 baby	20
 back	10
 backed	10
@@ -525,7 +519,6 @@ balls	20
 balm	35
 balms	35
 balmy	35
-bamboo	35
 banal	20
 banana	20
 band	10
@@ -1519,7 +1512,6 @@ chimps	35
 chin	35
 china	35
 chins	35
-chintz	35
 chip	10
 chips	10
 chirp	35
@@ -1561,7 +1553,6 @@ chunks	20
 chunky	35
 church	10
 churn	35
-churns	35
 chute	35
 chutes	35
 cider	20
@@ -1627,7 +1618,6 @@ clef	35
 clefs	35
 cleft	35
 clefts	35
-clench	35
 clergy	35
 cleric	35
 clerk	35
@@ -2668,8 +2658,6 @@ ebbing	35
 ebbs	35
 ebony	35
 echo	20
-echoed	20
-echoes	20
 eczema	35
 eddied	35
 eddies	35
@@ -2725,8 +2713,6 @@ elites	35
 elks	35
 elms	35
 elope	35
-eloped	35
-elopes	35
 else	10
 elude	35
 eluded	35
@@ -3103,7 +3089,6 @@ fierce	20
 fiery	35
 fiesta	35
 fifth	20
-fifths	35
 fifty	20
 fight	10
 fights	20
@@ -3522,8 +3507,6 @@ fuss	20
 fussed	35
 fusses	35
 fussy	20
-futile	20
-future	10
 fuzz	35
 fuzzed	35
 fuzzes	35
@@ -4292,9 +4275,6 @@ hock	35
 hocked	35
 hockey	35
 hocks	35
-hoed	35
-hoeing	35
-hoes	35
 hogged	35
 hogs	35
 hoist	35
@@ -4510,7 +4490,6 @@ impact	10
 impair	20
 impale	35
 impart	35
-impede	35
 impel	35
 impels	35
 impend	20
@@ -4694,10 +4673,6 @@ jibed	35
 jibes	35
 jibing	35
 jiffy	35
-jigged	35
-jiggle	35
-jigs	35
-jigsaw	35
 jilt	35
 jilted	35
 jilts	35
@@ -4882,7 +4857,6 @@ kudos	35
 label	10
 labels	10
 labor	10
-labors	35
 labs	20
 lace	35
 laced	35
@@ -5272,9 +5246,7 @@ looses	35
 loot	35
 looted	35
 loots	35
-lope	35
 loped	35
-lopes	35
 loping	35
 lopped	35
 lops	35
@@ -5762,17 +5734,11 @@ moping	35
 mopped	35
 mops	35
 moral	10
-morale	35
-morals	20
-morass	35
 morbid	35
 more	10
 morgue	35
 morn	35
 morns	35
-moron	20
-morons	20
-morose	35
 morsel	35
 mortal	20
 mortar	35
@@ -5989,8 +5955,6 @@ nicely	20
 nicer	10
 nicest	10
 nicety	35
-niche	35
-niches	35
 nick	20
 nicked	20
 nickel	35
@@ -6082,7 +6046,6 @@ nursed	35
 nurses	20
 nutmeg	35
 nuts	20
-nutted	35
 nutty	35
 nuzzle	35
 nylon	35
@@ -6999,8 +6962,6 @@ pusses	35
 putrid	35
 puts	10
 putt	10
-putted	10
-putter	35
 putts	10
 putty	35
 puzzle	20
@@ -7281,7 +7242,6 @@ refuel	35
 refuge	35
 refund	20
 refuse	10
-refute	20
 regain	20
 regal	35
 regale	35
@@ -7350,7 +7310,6 @@ replay	35
 reply	10
 report	10
 repose	35
-repute	35
 reread	20
 resale	35
 rescue	20
@@ -8029,7 +7988,6 @@ shock	20
 shocks	20
 shod	35
 shoddy	35
-shoe	20
 shoes	20
 shone	20
 shoo	35
@@ -8297,9 +8255,6 @@ slog	35
 slogan	20
 slogs	35
 slop	35
-slope	20
-sloped	35
-slopes	35
 sloppy	20
 slops	35
 slosh	35
@@ -9021,7 +8976,6 @@ tabled	35
 tables	10
 tablet	35
 taboo	35
-taboos	35
 tabs	20
 tacit	35
 tack	20
@@ -9087,7 +9041,6 @@ taped	35
 taper	35
 tapers	35
 tapes	10
-taping	35
 tapped	35
 taps	35
 tardy	35
@@ -9593,7 +9546,6 @@ tubes	20
 tubing	35
 tubs	35
 tuck	35
-tucked	35
 tucks	35
 tuft	35
 tufted	35

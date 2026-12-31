@@ -22,6 +22,8 @@ it('names each state on its own, never joined across a gap', () => {
 });
 
 it('never spells a blocked term, whatever two states a roll holds', () => {
+  // An ordinary word like SPICE may be suggested, but only whole.
+  const ordinary = new RegExp(`\\b(${readOrdinaryWords().join('|')})\\b`, 'gi');
   let shown = 0;
   let bad = 0;
   for (const first of WORD_LISTS.states) {
@@ -30,7 +32,7 @@ it('never spells a blocked term, whatever two states a roll holds', () => {
       if (containsBlocked(letters)) continue;
       shown += 1;
       // A count only, so a failure can't print one.
-      bad += notesFor(letters).filter(containsBlocked).length;
+      bad += notesFor(letters).filter((note) => containsBlocked(note.replace(ordinary, ''))).length;
     }
   }
   expect(shown).toBeGreaterThan(2000);

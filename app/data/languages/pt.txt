@@ -39,7 +39,6 @@ abeto
 abexi
 abia
 abibe
-abico
 abies
 abiga
 abio
@@ -49,17 +48,6 @@ abiu
 ablua
 ablui
 abluo
-aboar
-abobo
-aboco
-abofe
-abohm
-aboio
-aboiz
-abola
-abole
-aboli
-abono
 abra
 abram
 abras
@@ -85,7 +73,6 @@ abuta
 abuxo
 acaba
 acabe
-acabo
 acaca
 acacu
 acade
@@ -432,7 +419,6 @@ aiuiu
 aiva
 aivao
 aixe
-ajabo
 ajais
 ajaja
 ajam
@@ -654,7 +640,6 @@ amole
 amolo
 amomo
 amor
-amora
 amore
 amota
 amou
@@ -666,9 +651,7 @@ amure
 amuri
 amuso
 anabi
-anaca
 anace
-anaco
 anafa
 anafe
 anaia
@@ -740,7 +723,6 @@ anodo
 anojo
 anona
 anori
-anos
 anoso
 anota
 anote
@@ -1007,7 +989,6 @@ arrie
 arrio
 arroz
 arrua
-arse
 arses
 arsis
 artao
@@ -1293,8 +1274,6 @@ babel
 babem
 babes
 babi
-babo
-babou
 babu
 babul
 baby
@@ -1322,7 +1301,6 @@ baga
 bagar
 bagel
 bagem
-bago
 bagre
 bagua
 baht
@@ -1367,12 +1345,10 @@ balsa
 balso
 bamba
 bambe
-bambo
 bambu
 banal
 banca
 banco
-banda
 bando
 bane
 banem
@@ -1544,7 +1520,6 @@ biana
 biari
 biaro
 bias
-biba
 bibe
 bibi
 bibio
@@ -1557,8 +1532,6 @@ bicam
 bicao
 bicar
 bicas
-bico
-bicou
 bidao
 bide
 bidu
@@ -1575,15 +1548,12 @@ bigu
 bigua
 biju
 bijui
-bilau
 bile
 bilha
 bilho
 bilis
 bilro
 bimar
-bimba
-bimbo
 bimo
 bina
 binar
@@ -1609,21 +1579,16 @@ birro
 biru
 bisao
 bisar
-bisca
 bisco
 bisel
 bispo
 bisso
-bita
 bitar
-bite
-biter
 bito
 bitre
 bitu
 biva
 bivio
-bixa
 bizu
 black
 blase
@@ -1703,7 +1668,6 @@ bolai
 bolam
 bolao
 bolar
-bolas
 bolbo
 bold
 boldo
@@ -1729,7 +1693,6 @@ bonza
 bonzo
 book
 boom
-boque
 bora
 boral
 borax
@@ -1776,7 +1739,6 @@ boxar
 boxe
 boxer
 bozo
-brabo
 braca
 braco
 brada
@@ -1838,7 +1800,6 @@ buba
 bubao
 bubo
 bubu
-buca
 bucal
 bucha
 bucho
@@ -1867,7 +1828,6 @@ buggy
 bugia
 bugio
 bugle
-bugre
 buido
 buir
 bujao
@@ -1888,7 +1848,6 @@ buliu
 bulo
 bumba
 bumbo
-bunda
 bundo
 bunho
 buque
@@ -1945,11 +1904,8 @@ caber
 cabes
 cabia
 cabiu
-cabo
-caboz
 cabra
 cabre
-cabro
 cabu
 caca
 cacai
@@ -1987,7 +1943,6 @@ caete
 cafe
 cafiz
 cafra
-cafre
 cafta
 cafua
 cafus
@@ -2132,7 +2087,6 @@ caput
 capuz
 caqui
 cara
-carai
 carao
 carda
 cardo
@@ -2348,7 +2302,6 @@ cevao
 cevar
 cevo
 chaba
-chabo
 chabu
 chaca
 chaco
@@ -2360,7 +2313,6 @@ chalo
 chama
 chame
 chamo
-chana
 chao
 chapa
 chape
@@ -2407,7 +2359,6 @@ chile
 chili
 chim
 china
-chino
 chio
 chiou
 chip
@@ -2422,10 +2373,7 @@ choco
 chona
 chopa
 chope
-chora
 chore
-choro
-chota
 chova
 chove
 chovi
@@ -2439,9 +2387,6 @@ chula
 chule
 chulo
 chuna
-chupa
-chupe
-chupo
 churi
 chus
 chuta
@@ -2600,7 +2545,6 @@ cocem
 coces
 cocha
 coche
-cocho
 coco
 cocou
 cocre
@@ -2635,9 +2579,6 @@ coira
 coiro
 coisa
 coiso
-coita
-coite
-coito
 cola
 colai
 colam
@@ -2680,8 +2621,6 @@ comia
 como
 comua
 comum
-cona
-conas
 conca
 conde
 cone
@@ -2691,7 +2630,6 @@ congo
 conha
 conho
 conio
-cono
 conta
 conte
 conto
@@ -2738,7 +2676,6 @@ corja
 cormo
 corna
 corne
-corno
 coro
 coroa
 coroe
@@ -2866,7 +2803,6 @@ criai
 criam
 criar
 crias
-crica
 crico
 crido
 crie
@@ -2922,7 +2858,6 @@ cubo
 cubra
 cubre
 cubro
-cuca
 cucar
 cuche
 cuci
@@ -2931,7 +2866,6 @@ cucu
 cuda
 cudo
 cueca
-cuera
 cufea
 cufia
 cuia
@@ -2944,8 +2878,6 @@ cuira
 cuita
 cuite
 cujo
-cule
-culi
 culpa
 culpe
 culpo
@@ -3031,8 +2963,6 @@ cuvu
 cuxa
 cuxiu
 czar
-dabo
-dabom
 dabua
 dacao
 dacar
@@ -3210,7 +3140,6 @@ devio
 devir
 devo
 diaba
-diabo
 diada
 diade
 diafa
@@ -3693,7 +3622,6 @@ erbio
 erebo
 ereis
 ereo
-ereto
 erga
 ergam
 ergas
@@ -3898,7 +3826,6 @@ falia
 falir
 falis
 faliu
-falo
 falou
 falsa
 falso
@@ -4074,7 +4001,6 @@ fias
 fiau
 fiava
 fibra
-fica
 ficai
 ficam
 ficao
@@ -4096,8 +4022,6 @@ fiel
 fiem
 fies
 fieza
-fifia
-fifo
 figa
 figle
 figo
@@ -4144,7 +4068,6 @@ finto
 fiofo
 fios
 fiota
-fiote
 fioto
 fiou
 fique
@@ -4238,8 +4161,6 @@ focas
 focio
 foco
 focou
-foda
-foder
 fofa
 fofao
 fofar
@@ -4304,9 +4225,7 @@ formi
 formo
 forno
 foro
-forra
 forre
-forro
 forte
 forum
 fosca
@@ -4476,10 +4395,6 @@ fuso
 fusta
 fuste
 fusto
-fute
-futil
-futre
-futum
 fuzil
 fuzo
 fuzue
@@ -4494,8 +4409,6 @@ gabei
 gabem
 gabes
 gabia
-gabo
-gabou
 gabro
 gacha
 gacho
@@ -4777,7 +4690,6 @@ gnose
 goano
 gobo
 godao
-gode
 godo
 goela
 goes
@@ -4844,17 +4756,8 @@ gote
 goto
 gouda
 gouve
-goza
-gozai
-gozam
-gozar
-gozas
-goze
-gozei
 gozem
 gozes
-gozo
-gozou
 graal
 graca
 grade
@@ -4886,7 +4789,6 @@ grego
 grei
 grejo
 grela
-grelo
 grena
 gres
 greta
@@ -4952,7 +4854,6 @@ guaxi
 guaxo
 gude
 gueba
-guebo
 guede
 guei
 gueja
@@ -5074,7 +4975,6 @@ higra
 hilar
 hilo
 himba
-himen
 hindi
 hindu
 hinir
@@ -5413,7 +5313,6 @@ izal
 izar
 jaba
 jabe
-jabo
 jabre
 jaca
 jacea
@@ -5481,7 +5380,6 @@ jazia
 jazo
 jazz
 jeans
-jeba
 jebu
 jeca
 jegue
@@ -5507,8 +5405,6 @@ jetom
 jeton
 jiba
 jicui
-jiga
-jigue
 jihad
 jiju
 jilo
@@ -5572,7 +5468,6 @@ judo
 juga
 jugal
 jugar
-jugo
 juiz
 juiza
 juizo
@@ -5610,8 +5505,6 @@ juru
 jusao
 justa
 justo
-juta
-jutai
 juto
 juuna
 juva
@@ -5881,7 +5774,6 @@ levou
 lexia
 lhama
 lhano
-liabo
 liaca
 liam
 liame
@@ -6053,14 +5945,11 @@ loisa
 loja
 loje
 lolio
-lolo
 lomba
 lombo
 lona
 lonca
-longa
 longe
-longo
 look
 loop
 loque
@@ -6236,23 +6125,11 @@ malta
 malte
 malva
 malvo
-mama
 mamae
-mamai
 mamal
-mamam
-mamao
-mamar
-mamas
 mamba
 mambo
-mame
-mamei
-mamem
-mames
-mamo
 mamoa
-mamou
 mana
 manai
 manao
@@ -6354,7 +6231,6 @@ mecam
 mecas
 mece
 mecha
-meco
 mecru
 meda
 medao
@@ -6479,8 +6355,6 @@ miba
 mibu
 mica
 micar
-micha
-miche
 micho
 mico
 micra
@@ -6540,14 +6414,12 @@ mine
 minei
 minem
 mines
-minga
 mingo
 mingu
 minha
 mini
 minio
 mino
-minou
 minta
 minto
 miolo
@@ -6648,7 +6520,6 @@ mofou
 mogao
 mogno
 mogo
-mogol
 moia
 moiam
 moias
@@ -6673,12 +6544,9 @@ moli
 molim
 molo
 momo
-mona
 monco
-monda
 monde
 monha
-monhe
 monho
 monir
 monja
@@ -6686,12 +6554,7 @@ mono
 monta
 monte
 monto
-mora
-morai
 moral
-moram
-morar
-moras
 morbo
 morca
 morda
@@ -6709,8 +6572,6 @@ morim
 mormo
 morna
 morno
-moro
-morou
 morra
 morre
 morri
@@ -6816,7 +6677,6 @@ multe
 multi
 multo
 mumia
-mumu
 muna
 munda
 munde
@@ -6879,12 +6739,7 @@ nabal
 nabi
 nabla
 nablo
-nabo
-naca
-nacao
-nacar
 nacho
-naco
 nacre
 nada
 nadai
@@ -6920,7 +6775,6 @@ naira
 naire
 naja
 naji
-nalga
 nama
 namaz
 nambi
@@ -6990,7 +6844,6 @@ nele
 nembo
 nemeu
 nena
-nene
 nenem
 nenho
 nenia
@@ -7035,7 +6888,6 @@ niaia
 nial
 nica
 nicar
-nicho
 nico
 nicol
 nicto
@@ -7143,8 +6995,6 @@ nuca
 nucal
 nucao
 nuda
-nude
-nudez
 nudo
 nuelo
 nuer
@@ -7355,7 +7205,6 @@ orado
 orago
 orai
 orais
-oral
 oram
 orar
 orara
@@ -7388,7 +7237,6 @@ orfao
 orfia
 orga
 orgao
-orgia
 orgio
 oria
 oribi
@@ -7422,7 +7270,6 @@ ornou
 orobo
 oropa
 orou
-orto
 osana
 oscar
 osco
@@ -7655,14 +7502,10 @@ pate
 pati
 patim
 patio
-pato
-patoa
-patos
 patua
 paul
 pauna
 paura
-paus
 pausa
 pauso
 pauta
@@ -7695,9 +7538,6 @@ pecha
 peco
 pecou
 pedal
-pede
-pedem
-pedes
 pedi
 pedia
 pedir
@@ -7715,13 +7555,11 @@ pego
 pegou
 pegue
 peia
-peida
 peide
 peido
 peina
 peita
 peite
-peito
 peiu
 peixe
 peja
@@ -7759,7 +7597,6 @@ penda
 pende
 pendi
 pendo
-pene
 penei
 penem
 pengo
@@ -7797,7 +7634,6 @@ perne
 perno
 pero
 perol
-perra
 perro
 persa
 perto
@@ -7821,7 +7657,6 @@ pesou
 peste
 peta
 petar
-pete
 petia
 petiz
 peto
@@ -7852,19 +7687,13 @@ pias
 piau
 piaui
 piava
-pica
 picai
 picam
-picao
 picar
-picas
 picau
 piceo
-picha
 piche
 pichi
-picho
-pico
 picou
 picto
 picua
@@ -7897,7 +7726,6 @@ pifre
 pigro
 piina
 pijin
-pila
 pilao
 pilar
 pile
@@ -7909,8 +7737,6 @@ pilho
 pilo
 pimba
 pimbo
-pina
-pinar
 pinca
 pince
 pinco
@@ -7918,8 +7744,6 @@ pinda
 pinel
 pineo
 pineu
-pinga
-pingo
 pinha
 pinhe
 pinho
@@ -7927,7 +7751,6 @@ pino
 pint
 pinta
 pinte
-pinto
 pinus
 pioca
 piola
@@ -7940,11 +7763,8 @@ pios
 piou
 pipa
 pipal
-piper
-pipi
 pipia
 pipio
-pipis
 pipiu
 pipo
 pipra
@@ -7996,7 +7816,6 @@ piti
 pitia
 pitio
 pitiu
-pito
 pitom
 piton
 pitu
@@ -8007,7 +7826,6 @@ piuca
 pium
 piuna
 pivo
-pixa
 pixe
 pixel
 pixeu
@@ -8103,7 +7921,6 @@ polme
 polmo
 polo
 polpa
-polvo
 poma
 pomar
 pomba
@@ -8131,7 +7948,6 @@ pool
 popa
 popao
 pope
-popo
 pora
 porao
 poras
@@ -8142,7 +7958,6 @@ porem
 pores
 poria
 poro
-porra
 porre
 porro
 porta
@@ -8172,7 +7987,6 @@ pote
 potem
 poti
 potin
-poto
 potra
 potro
 pouca
@@ -8273,7 +8087,6 @@ pubar
 pube
 pubo
 puca
-pucha
 pucho
 puco
 pude
@@ -8285,7 +8098,6 @@ puela
 puem
 puera
 pufe
-puff
 pufo
 pugil
 pugna
@@ -8346,8 +8158,6 @@ puri
 puro
 purui
 puser
-puti
-putto
 puvi
 puxa
 puxai
@@ -8412,16 +8222,13 @@ quivi
 quixo
 quiz
 quota
-rabao
 rabaz
 rabel
 rabi
 rabia
 rabil
-rabo
 raca
 racao
-racha
 rache
 racho
 racio
@@ -8456,7 +8263,6 @@ raiom
 raiou
 raiva
 raiz
-raja
 rajai
 rajam
 rajao
@@ -8540,7 +8346,6 @@ raspe
 raspo
 rasta
 rasto
-rata
 ratao
 ratar
 rate
@@ -8557,7 +8362,6 @@ reagi
 reaja
 reajo
 real
-reata
 reate
 reato
 rebar
@@ -8882,12 +8686,10 @@ rois
 rojao
 rojar
 rojo
-rola
 rolai
 rolam
 rolao
 rolar
-rolas
 rolda
 role
 rolei
@@ -8921,7 +8723,6 @@ rosa
 rosal
 rosao
 rosar
-rosca
 rose
 roseo
 rosna
@@ -9012,7 +8813,6 @@ rujam
 rujas
 rujo
 rular
-rule
 rulo
 ruma
 rumai
@@ -9059,7 +8859,6 @@ sabio
 sabir
 sabiu
 sable
-sabor
 sabra
 sabre
 saca
@@ -9076,7 +8875,6 @@ saci
 sacia
 sacie
 sacio
-saco
 sacou
 sacra
 sacre
@@ -9206,7 +9004,6 @@ sara
 sarai
 saram
 sarar
-saras
 sarau
 sarca
 sarda
@@ -9293,8 +9090,6 @@ seibo
 seica
 seice
 seima
-seio
-seios
 seira
 seis
 seita
@@ -9337,7 +9132,6 @@ senha
 senho
 senil
 senio
-seno
 senso
 senta
 sente
@@ -9386,11 +9180,7 @@ seva
 sevar
 sevas
 sevo
-sexa
-sexar
-sexo
 sexta
-sexto
 sezao
 sheik
 short
@@ -9658,7 +9448,6 @@ stent
 stilb
 still
 stop
-strip
 stud
 suacu
 suado
@@ -9805,8 +9594,6 @@ tabe
 tabes
 tabi
 tabla
-tabo
-taboa
 tabu
 tabua
 taca
@@ -10081,20 +9868,15 @@ terno
 terol
 terra
 terso
-tesao
 tesar
 tese
 tesis
 tesla
 teso
 testa
-teste
 testo
-teta
-tetas
 teteu
 tetim
-teto
 tetra
 tetro
 tetum
@@ -10210,7 +9992,6 @@ tiupa
 tive
 tiver
 tiza
-tiziu
 tlena
 tlim
 tmese
@@ -10351,10 +10132,8 @@ tossi
 tosta
 toste
 tosto
-tota
 total
 totem
-toto
 touca
 tour
 toura
@@ -10389,7 +10168,6 @@ tras
 trata
 trate
 trato
-trava
 trave
 travo
 traz
@@ -10405,9 +10183,6 @@ tremi
 tremo
 trena
 treno
-trepa
-trepe
-trepo
 tres
 treso
 treta
@@ -10519,7 +10294,6 @@ turi
 turma
 turne
 turno
-turra
 turu
 turva
 turve
@@ -10779,7 +10553,6 @@ vacua
 vacum
 vacuo
 vades
-vadia
 vadie
 vadio
 vafro
@@ -10886,8 +10659,6 @@ vazes
 vazia
 vazo
 vazou
-veada
-veado
 veda
 vedai
 vedam
@@ -10956,8 +10727,6 @@ verde
 verei
 verem
 veres
-verga
-verge
 veria
 verme
 verno
@@ -11000,7 +10769,6 @@ vexo
 vexou
 vezar
 vezo
-viado
 viaja
 viaje
 viajo
@@ -11010,7 +10778,6 @@ vias
 viba
 vibra
 vibre
-vibro
 vicar
 vice
 vichi
@@ -11066,9 +10833,6 @@ vinha
 vinho
 vinil
 vinte
-viola
-viole
-violo
 vira
 virai
 viral
@@ -11217,7 +10981,6 @@ xaja
 xale
 xama
 xampu
-xana
 xango
 xanto
 xaoro
@@ -11284,16 +11047,13 @@ xodo
 xogum
 xona
 xorca
-xota
 xotar
 xote
 xoxo
 xuate
 xucro
-xupe
 xuri
 xuru
-xuxo
 yacht
 yagi
 yang
@@ -11311,7 +11071,6 @@ zaira
 zaire
 zambe
 zambi
-zambo
 zanga
 zango
 zanho
@@ -11397,7 +11156,6 @@ zoom
 zoose
 zopo
 zoro
-zorra
 zorro
 zote
 zouk

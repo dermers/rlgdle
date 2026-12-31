@@ -38,10 +38,6 @@ ables
 ably
 abmho
 abode
-abohm
-aboil
-aboma
-aboon
 abort
 about
 above
@@ -782,7 +778,6 @@ babe
 babel
 babes
 babka
-baboo
 babu
 babul
 babus
@@ -1116,7 +1111,6 @@ billy
 bima
 bimah
 bimas
-bimbo
 bin
 binal
 bind
@@ -1666,7 +1660,6 @@ cabby
 caber
 cabin
 cable
-cabob
 cabs
 caca
 cacao
@@ -1966,7 +1959,6 @@ chimp
 chin
 china
 chine
-chino
 chins
 chip
 chips
@@ -3100,7 +3092,6 @@ dowry
 dows
 dowse
 doxie
-doxy
 doyen
 doyly
 doze
@@ -3881,10 +3872,6 @@ fiefs
 field
 fiend
 fiery
-fife
-fifed
-fifer
-fifes
 fifth
 fifty
 fig
@@ -4211,7 +4198,6 @@ frit
 frith
 frits
 fritt
-fritz
 friz
 frizz
 fro
@@ -4300,8 +4286,6 @@ fusil
 fuss
 fussy
 fusty
-futon
-futz
 fuze
 fuzed
 fuzee
@@ -5294,11 +5278,6 @@ hocus
 hod
 hodad
 hods
-hoe
-hoed
-hoer
-hoers
-hoes
 hog
 hogan
 hogg
@@ -5710,7 +5689,6 @@ ixtle
 izar
 izars
 jab
-jabot
 jabs
 jacal
 jack
@@ -5815,8 +5793,6 @@ jibs
 jiff
 jiffs
 jiffy
-jig
-jigs
 jihad
 jill
 jills
@@ -5949,7 +5925,6 @@ kaas
 kab
 kabab
 kabar
-kabob
 kabs
 kadi
 kadis
@@ -6780,10 +6755,7 @@ loose
 loot
 loots
 lop
-lope
 loped
-loper
-lopes
 loppy
 lops
 loral
@@ -6985,7 +6957,6 @@ magma
 magot
 mags
 magus
-mahoe
 maid
 maids
 mail
@@ -7247,7 +7218,6 @@ mibs
 mica
 micas
 mice
-miche
 micra
 micro
 mid
@@ -7429,8 +7399,6 @@ mommy
 moms
 momus
 mon
-monad
-monas
 monde
 mondo
 money
@@ -7471,17 +7439,13 @@ mopey
 mops
 mopy
 mor
-mora
-morae
 moral
-moras
 moray
 more
 morel
 mores
 morn
 morns
-moron
 morph
 morro
 mors
@@ -7655,7 +7619,6 @@ nab
 nabe
 nabes
 nabis
-nabob
 nabs
 nacho
 nacre
@@ -7799,7 +7762,6 @@ nibs
 nicad
 nice
 nicer
-niche
 nick
 nicks
 nicol
@@ -8030,7 +7992,6 @@ octal
 octan
 octet
 octyl
-oculi
 od
 odd
 odder
@@ -8529,7 +8490,6 @@ pecky
 pecs
 ped
 pedal
-pedes
 pedro
 peds
 pee
@@ -9159,7 +9119,6 @@ put
 puts
 putt
 putti
-putto
 putts
 putty
 putz
@@ -9901,7 +9860,6 @@ sabes
 sabin
 sabir
 sable
-sabot
 sabra
 sabre
 sabs
@@ -10358,9 +10316,6 @@ shoal
 shoat
 shock
 shod
-shoe
-shoed
-shoer
 shoes
 shog
 shogs
@@ -10637,7 +10592,6 @@ sloid
 slojd
 sloop
 slop
-slope
 slops
 slosh
 slot
@@ -11340,7 +11294,6 @@ tabid
 tabla
 table
 taboo
-tabor
 tabs
 tabu
 tabun
