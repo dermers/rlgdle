@@ -93,14 +93,15 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
     name: 'Key Smash',
     emoji: '💥',
     rule: 'All five letters sit side by side in one keyboard row, in order, like ASDFG.',
-    poem: 'key smash keyboard chaos thunder',
+    poem: 'key smash keyboard chaos storm',
     ...keySlide(5),
   },
   {
-    name: 'Flip Phone',
+    id: 'flip-phone', // Its name until 1.1.0. Saves hold it.
+    name: 'Speed Dial',
     emoji: '📞',
     rule: 'Every letter shares one key on an old phone, like ABC on 2.',
-    poem: 'flip phone ring call pocket',
+    poem: 'speed dial ring call pocket',
     test: ({ letters }) => letters.every((letter) => PHONE_KEY[letter] === PHONE_KEY[letters[0]!]),
   },
   {

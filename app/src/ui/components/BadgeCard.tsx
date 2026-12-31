@@ -23,7 +23,7 @@ const WORD_NOTES: Record<string, Wording> = {
   'best-play': (word) => ['Your best play is', `, for ${wordPoints(word)} points.`],
   'wrong-number': () => ['On an old phone, that’s', '.'],
   'secret-decoder': (word, letters) => [`Shifted ${plural(shiftSteps(letters, word), 'step')}, it’s`, '.'],
-  leapfrog: () => ['Every other letter spells', '.'],
+  'stepping-stones': () => ['Every other letter spells', '.'],
 };
 
 function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {

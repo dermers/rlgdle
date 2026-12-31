@@ -77,7 +77,7 @@ describe('badge tiles and words', () => {
     ['LEVEL', 'two-pair', [0, 1, 3, 4], undefined],
     ['AABCA', 'three-of-a-kind', [0, 1, 4], undefined],
     ['BCDFA', 'lone-vowel', [4], undefined],
-    ['CXAXT', 'leapfrog', [0, 2, 4], 'cat'],
+    ['CXAXT', 'stepping-stones', [0, 2, 4], 'cat'],
     ['TXLBX', 'lunch-order', [0, 2, 3], undefined],
     ['JXBPX', 'lunch-order', [0, 2, 3], undefined],
     ['BLTBX', 'lunch-order', [0, 1, 2, 3], undefined],

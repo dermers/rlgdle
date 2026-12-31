@@ -82,7 +82,7 @@ const endsWith = (text: string) => {
 };
 
 /** The first, middle and last letters as one code. */
-const leapCode = ({ letters }: RollContext) =>
+const stoneCode = ({ letters }: RollContext) =>
   (letters[0]! * 26 + letters[2]!) * 26 + letters[4]!;
 
 /** First pairs of letters where the first one isn't pronounced, as in KNEE. */
@@ -204,7 +204,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Near Miss',
     emoji: '🎯',
-    rule: 'So close: four letters in a row are one change from a common four-letter word.',
+    rule: 'No word of four letters or more, but four in a row are one change from a common one.',
     poem: 'near miss arrow barely whoosh',
     test: (roll) =>
       !roll.isWord && roll.wordStarts[4].length === 0 && nearMissStart(roll) !== undefined,
@@ -277,13 +277,13 @@ export const WORD_BADGES = defineBadges('words', [
     ...findLetters(['SH']),
   },
   {
-    name: 'Leapfrog',
-    emoji: '🐸',
+    name: 'Stepping Stones',
+    emoji: '🪨',
     rule: 'Your first, middle and last letters spell a word.',
-    poem: 'leapfrog hop lily pond ribbit',
-    test: (roll) => roll.dictionary.isWord(leapCode(roll), 3),
+    poem: 'stepping stones wade splash river',
+    test: (roll) => roll.dictionary.isWord(stoneCode(roll), 3),
     tiles: () => [0, 2, 4],
-    word: (roll) => decode(leapCode(roll), 3).toLowerCase(),
+    word: (roll) => decode(stoneCode(roll), 3).toLowerCase(),
   },
   {
     name: 'Secret Decoder',

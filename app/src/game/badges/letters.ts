@@ -10,7 +10,7 @@ const LETTERS: [name: string, emoji: string, poem: string][] = [
   ['Echo', '🔊', 'elephant escape elegant'],
   ['Foxtrot', '🦊', 'fox fiddle fluffy'],
   ['Golf', '⛳', 'goose grumble gentle'],
-  ['Hotel', '🏨', 'hedgehog hover hungry'],
+  ['Hotel', '🏨', 'hedgehog hover hubbub'],
   ['India', '🐅', 'iguana ink invisible'],
   ['Juliett', '🌹', 'jam jitterbug jealous'],
   ['Kilo', '⚖️', 'kangaroo knit keen'],

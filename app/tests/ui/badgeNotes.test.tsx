@@ -22,7 +22,7 @@ it.each([
   ['GDKKN', 'Wrong Number: On an old phone, that’s HELLO.'],
   ['BQQMF', 'Secret Decoder: Shifted 1 step, it’s APPLE.'],
   ['CRRNG', 'Secret Decoder: Shifted 2 steps, it’s APPLE.'],
-  ['CXAXT', 'Leapfrog: Every other letter spells CAT.'],
+  ['CXAXT', 'Stepping Stones: Every other letter spells CAT.'],
   ['HOLAX', 'Por Favor: You found HOLA.'],
   ['FUEGO', 'Fiesta: You found FUEGO.'],
 ])('says what it found in %s', (letters, note) => {

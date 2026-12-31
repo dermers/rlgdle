@@ -15,7 +15,7 @@ describe('Crickets', () => {
   it.each([
     ['QUEEN', 'real-word'],
     ['MCSLG', 'no-vowels'],
-    ['VGEUG', 'leapfrog'],
+    ['VGEUG', 'stepping-stones'],
   ])('is not given to %s, which has %s', (roll, other) => {
     expect(ids(roll)).toContain(other);
     expect(ids(roll)).not.toContain('crickets');
