@@ -32,7 +32,16 @@ Open the address Vite prints. The site is served at the root, `/`.
 
 Pushing to `main` runs the checks in GitHub Actions and then deploys to GitHub Pages. In a new copy of the repo, switch Pages on once under Settings, Pages, with GitHub Actions as the source.
 
-The custom domain, rlgdl.com, is set in the same place, under Settings, Pages. A copy of the repo served from a project path, such as `https://<user>.github.io/<repo>/`, needs its own `base` in `app/vite.config.ts` and its own address in `app/index.html` and `app/src/play/shareText.ts`.
+The custom domain, rlgdl.com, is set under Settings, Pages too.
+
+A copy of the repo served from a project path, such as `https://<user>.github.io/<repo>/`, must change all of these, or its tests fail and it never deploys:
+
+- `app/vite.config.ts`: `base` becomes `/<repo>/`.
+- `app/playwright.config.ts`: `url` ends in `/<repo>/`.
+- `app/tests/e2e/support.ts`: the `pathname` in `fakeHost` becomes `/<repo>/`.
+- `app/index.html`: `og:url` and `og:image` use the new address.
+- `app/src/play/shareText.ts`: `SITE_URL` is the new address.
+- `app/tests/play/shareText.test.ts` and `app/tests/e2e/share.spec.ts`: the expected address is the new one. In `share.spec.ts` it is a pattern, so write `/` as `\/` and `.` as `\.`.
 
 ## Change badges
 
