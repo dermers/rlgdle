@@ -24,6 +24,7 @@ export const FAKE_BADGES: BadgeInfo[] = [
 
 export function fakeGame() {
   return {
+    canName: () => true,
     badgeById: (id: string) => FAKE_BADGES.find((info) => info.id === id),
     // Real thresholds, near enough: rarer badges are worth more.
     earnedTier: (ep: number) => (ep > 100_000 ? 'epic' : ep > 1000 ? 'uncommon' : 'common'),

@@ -127,7 +127,7 @@ New blocked terms slightly change which rolls are allowed, so all odds are rebui
 | ☎️ Wrong Number | keyboard | Not a word, but on an old phone it dials the same number as a common one. | 7.93% | 1,260 |
 | 🥱 Bored in Math | themes | Every letter can be typed on a calculator held upside down. | 0.494% | 20,260 |
 | 🥓 Lunch Order | themes | You have the letters for a BLT or a PBJ, in any order. | 0.606% | 16,511 |
-| 🐸 Leapfrog | words | Your first, middle and last letters spell a word. | 5.44% | 1,839 |
+| 🪨 Stepping Stones | words | Your first, middle and last letters spell a word. | 5.44% | 1,839 |
 | 🔑 Secret Decoder | words | Not a word, but move every letter the same number of steps along the alphabet and you get a common one. | 0.717% | 13,953 |
 | 🐍 Snake | keyboard | Each letter touches the next one on a keyboard. | 0.0876% | 114,115 |
 | 🚜 Old MacDonald | themes | Every letter is an E, an I or an O. | 0.00205% | 4,874,549 |
@@ -183,7 +183,7 @@ The rule is that a roll never suggests two different words that are one change a
 
 - **Wrong Number** names the word Typo names, if it dials the same number. If not, it names the most common match that is more than one change away. If there is none, which is 8,184 rolls, the card names no word, as Fat Finger already does beside Swapped.
 - **Secret Decoder** picks its word the same way. Every roll measured has a match that is more than one change away. The card says "Shifted 1 step, it's APPLE." It wraps from Z to A, and gives the smaller number of steps.
-- **Best Play** and **Leapfrog** name words made from the player's own letters. Like Scrambled, they aren't suggestions. `_config/game-rules.md` gets a sentence saying so.
+- **Best Play** and **Stepping Stones** name words made from the player's own letters. Like Scrambled, they aren't suggestions. `_config/game-rules.md` gets a sentence saying so.
 
 ## Changelog
 
@@ -200,6 +200,7 @@ The rule is that a roll never suggests two different words that are one change a
 - `RULESET_VERSION` becomes 3. The save's shape doesn't change.
 - Rolls already saved keep their badges, EP and tier. They don't gain new badges.
 - This holds even if a saved roll contains a term that is blocked now, because a saved roll never changes. The site has been live for a day and such rolls are very rare. **(call)**
+- A word the site would name from an old roll is left out if it has been blocked since. The stored save keeps it. **(call, from the review)**
 - Badges found so far still count, out of 218.
 
 ## Errors

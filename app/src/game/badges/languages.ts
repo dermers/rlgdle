@@ -13,6 +13,7 @@ function wordIn(language: Language, length: keyof typeof STARTS) {
       dictionary.languages.has(language, encode(letters, start, length), length),
     );
   return {
+    language,
     test: (roll: RollContext) => findStart(roll) !== undefined,
     tiles: (roll: RollContext) => tilesFrom(findStart(roll)!, length),
     word: (roll: RollContext) => textAt(roll, findStart(roll)!, length),

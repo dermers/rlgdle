@@ -5,7 +5,7 @@ import { CATALOG } from './badges';
 import { createSearchCorrections } from './corrections';
 import { createDictionary } from './dictionary';
 import { createGuard, createRollGuard, drawLetters, secureRandom } from './guard';
-import { toNumbers } from './letters';
+import { ROLL_LENGTH, toNumbers } from './letters';
 import { shiftSteps } from './lookalikes';
 import { badgeTier, type Ranking } from './ranking';
 import { describeBadge, scoreWith, type Rules } from './score';
@@ -67,6 +67,10 @@ const cannotBeRolled = createRollGuard(dictionaryData);
 
 /** Whether text of any length has a blocked term in it. Anything but a letter breaks up the text. */
 export const containsBlocked = (text: string): boolean => isBlocked(toNumbers(text));
+
+/** Whether the site may show a word by itself. A few ordinary five-letter words contain a blocked term. */
+export const canName = (word: string): boolean =>
+  !containsBlocked(word) || (word.length === ROLL_LENGTH && !cannotBeRolled(toNumbers(word)));
 
 export const randomLetters = (random: (max: number) => number = secureRandom): string =>
   drawLetters(cannotBeRolled, random);

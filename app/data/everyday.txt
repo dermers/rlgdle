@@ -111,7 +111,6 @@ affirm	35
 affix	35
 afford	10
 afield	35
-aflame	35
 afloat	35
 afoot	35
 afraid	10
@@ -361,7 +360,6 @@ ashed	35
 ashen	35
 ashes	20
 ashing	35
-ashore	35
 aside	10
 asides	35
 asked	10
@@ -380,8 +378,6 @@ asses	35
 assess	20
 asset	20
 assets	20
-assign	20
-assist	20
 assort	20
 assume	10
 assure	10
@@ -677,14 +673,12 @@ began	10
 beggar	35
 begged	35
 begin	10
-begins	10
 begs	35
 begun	10
 behalf	10
 behave	10
 behead	35
 beheld	35
-behind	10
 behold	35
 beige	35
 being	10
@@ -709,7 +703,6 @@ bemoan	35
 bemuse	35
 bench	20
 bend	20
-bender	35
 bends	20
 bent	20
 bents	35
@@ -789,9 +782,6 @@ blacks	20
 blade	20
 blades	20
 blame	10
-blamed	20
-blamer	35
-blames	20
 blanch	35
 bland	35
 blank	10
@@ -949,7 +939,6 @@ boring	20
 born	20
 borne	10
 borrow	10
-bosom	35
 bosoms	35
 boss	20
 bossed	35
@@ -1255,7 +1244,6 @@ caged	35
 cages	35
 cagey	35
 cagier	35
-caging	35
 cajole	35
 cake	20
 caked	35
@@ -1507,8 +1495,6 @@ chilly	35
 chime	35
 chimed	35
 chimes	35
-chimp	35
-chimps	35
 chin	35
 china	35
 chins	35
@@ -1532,7 +1518,6 @@ choral	20
 chord	20
 chords	35
 chore	35
-chores	35
 chorus	20
 chose	10
 chosen	10
@@ -1543,14 +1528,10 @@ chrome	35
 chubby	35
 chuck	20
 chucks	20
-chug	35
-chugs	35
 chum	35
 chummy	35
 chums	35
 chunk	20
-chunks	20
-chunky	35
 church	10
 churn	35
 chute	35
@@ -1569,7 +1550,6 @@ circus	35
 cite	20
 cited	20
 cites	20
-cities	20
 citing	20
 citric	35
 citrus	35
@@ -1705,9 +1685,7 @@ cobra	35
 cobras	35
 cobs	35
 cobweb	35
-cock	35
 cocked	35
-cocks	35
 cocky	35
 cocoa	35
 cocoas	35
@@ -1739,7 +1717,6 @@ colder	35
 coldly	35
 colds	35
 colic	35
-collar	20
 collie	35
 colon	20
 colons	35
@@ -1940,7 +1917,6 @@ crepes	35
 crept	35
 crest	35
 crests	35
-cretin	35
 crew	20
 crewed	35
 crews	35
@@ -2667,7 +2643,6 @@ edged	35
 edger	35
 edges	20
 edgier	35
-edging	35
 edgy	35
 edible	35
 edict	35
@@ -2683,7 +2658,6 @@ effect	10
 effigy	35
 effort	10
 egged	35
-egging	35
 eggs	20
 egoism	35
 egos	20
@@ -2756,7 +2730,6 @@ enemas	35
 enemy	10
 energy	20
 engage	20
-engine	20
 engulf	35
 enjoy	10
 enjoys	20
@@ -2777,7 +2750,6 @@ enters	10
 entice	35
 entire	10
 entity	10
-entrap	35
 entry	10
 envied	35
 envies	35
@@ -2942,7 +2914,6 @@ fair	10
 fairer	20
 fairly	10
 fairs	35
-fairy	20
 faith	10
 faiths	35
 fake	20
@@ -3178,8 +3149,6 @@ flaked	35
 flakes	35
 flaky	35
 flame	20
-flamed	35
-flames	20
 flank	35
 flanks	35
 flap	35
@@ -3230,8 +3199,6 @@ fling	35
 flings	35
 flint	35
 flints	35
-flip	20
-flips	20
 flirt	35
 flirts	35
 flit	35
@@ -3440,8 +3407,6 @@ frisky	35
 frizzy	35
 frock	35
 frocks	35
-frog	20
-frogs	20
 frolic	35
 from	10
 frond	35
@@ -3459,9 +3424,6 @@ frowns	20
 froze	20
 frozen	20
 frugal	35
-fruit	20
-fruits	20
-fruity	35
 frying	20
 fudge	20
 fudged	35
@@ -3575,7 +3537,6 @@ gashed	35
 gashes	35
 gasket	35
 gasp	20
-gasped	35
 gasps	35
 gassed	35
 gate	20
@@ -3663,9 +3624,6 @@ gills	35
 gilt	35
 gilts	35
 gimme	35
-ginger	35
-ginned	35
-gins	35
 girder	35
 girdle	35
 girl	10
@@ -3907,7 +3865,6 @@ groom	35
 grooms	35
 groove	35
 groovy	35
-grope	35
 groped	35
 gropes	35
 gross	10
@@ -3950,7 +3907,6 @@ guilds	35
 guile	35
 guilt	20
 guilty	20
-guinea	20
 guise	35
 guises	35
 guitar	20
@@ -4360,7 +4316,6 @@ hotbed	35
 hotel	10
 hotels	35
 hotly	35
-hotter	35
 hound	35
 hounds	35
 hour	10
@@ -4413,14 +4368,7 @@ humped	35
 humps	35
 hums	35
 hunch	35
-hung	10
-hunger	35
-hungry	20
-hunk	35
 hunks	35
-hunt	10
-hunted	20
-hunter	35
 hunts	20
 hurdle	35
 hurl	35
@@ -4893,12 +4841,6 @@ lamb	35
 lambda	35
 lambed	35
 lambs	35
-lame	35
-lamed	35
-lament	35
-lamer	35
-lames	35
-lamest	35
 laming	35
 lamp	20
 lamps	35
@@ -4914,7 +4856,6 @@ lanes	35
 lanky	35
 lapel	35
 lapels	35
-lapped	35
 laps	35
 lapse	35
 lapsed	35
@@ -5048,8 +4989,6 @@ lens	20
 lenses	20
 lent	20
 lentil	35
-leper	35
-lepers	35
 lesion	35
 less	10
 lessen	35
@@ -5144,7 +5083,6 @@ lips	20
 liquid	20
 liquor	20
 lisp	20
-lisped	35
 lisps	35
 list	10
 listed	10
@@ -5428,7 +5366,6 @@ marble	35
 march	10
 mare	35
 mares	35
-margin	20
 maria	35
 marina	35
 marine	35
@@ -5707,7 +5644,6 @@ moms	35
 money	10
 monies	35
 monk	35
-monkey	20
 monks	35
 month	10
 months	10
@@ -6179,7 +6115,6 @@ ores	35
 organ	20
 organs	20
 orient	20
-origin	10
 ornate	35
 orphan	35
 other	10
@@ -6251,7 +6186,6 @@ pact	35
 pacts	35
 padded	20
 paddle	35
-paddy	35
 pads	20
 pagan	35
 pagans	35
@@ -6259,7 +6193,6 @@ page	10
 paged	20
 pager	35
 pages	10
-paging	20
 pagoda	35
 paid	10
 pail	35
@@ -6578,8 +6511,6 @@ pistol	35
 piston	35
 pitch	20
 pithy	35
-pitied	35
-pities	35
 pits	35
 pitted	35
 pity	20
@@ -6712,7 +6643,6 @@ polls	20
 polo	35
 polyp	35
 polyps	35
-pomp	35
 poncho	35
 pond	35
 ponder	35
@@ -6806,7 +6736,6 @@ preys	35
 price	10
 priced	20
 prices	10
-prick	35
 pricks	35
 pride	20
 prided	35
@@ -7059,7 +6988,6 @@ rage	20
 raged	35
 rages	35
 ragged	35
-raging	35
 rags	35
 raid	20
 raided	35
@@ -7124,7 +7052,6 @@ rasher	35
 rashes	35
 rashly	35
 rasp	35
-rasped	35
 rasps	35
 raster	35
 rate	10
@@ -7999,8 +7926,6 @@ shoots	20
 shop	10
 shops	10
 shore	35
-shored	35
-shores	35
 short	10
 shorts	20
 shot	20
@@ -8037,10 +7962,8 @@ shrugs	35
 shrunk	35
 shuck	35
 shucks	35
-shun	35
 shuns	35
 shunt	35
-shunts	35
 shut	10
 shuts	10
 shyer	35
@@ -8197,8 +8120,6 @@ slakes	35
 slam	35
 slams	35
 slang	20
-slant	35
-slants	35
 slap	35
 slaps	35
 slash	20
@@ -8348,7 +8269,6 @@ sniff	20
 sniffs	35
 snipe	35
 snips	35
-snitch	35
 snob	35
 snobs	35
 snoop	35
@@ -8476,9 +8396,6 @@ sows	35
 space	10
 spaced	20
 spaces	10
-spade	35
-spaded	35
-spades	35
 span	20
 spank	35
 spanks	35
@@ -8509,7 +8426,6 @@ spear	35
 spears	35
 speck	35
 specks	35
-sped	20
 speech	10
 speed	10
 speeds	20
@@ -8766,7 +8682,6 @@ strain	20
 strait	35
 strand	35
 strap	35
-straps	35
 strata	35
 straw	20
 straws	35
@@ -9093,8 +9008,6 @@ teas	35
 tease	35
 teased	35
 teases	35
-teat	35
-teats	35
 tedium	35
 teed	35
 teeing	35
@@ -9294,7 +9207,6 @@ tinges	35
 tingle	35
 tings	35
 tinier	35
-tinker	35
 tinkle	35
 tinned	35
 tinny	35
@@ -9448,12 +9360,9 @@ traits	35
 tramp	35
 tramps	35
 trance	35
-trap	10
-traps	10
 trash	10
 trashy	35
 trauma	35
-travel	10
 trawl	35
 trawls	35
 tray	20
@@ -9735,7 +9644,6 @@ urge	20
 urged	20
 urgent	20
 urges	20
-urging	20
 urine	35
 urns	35
 usable	20
@@ -9887,7 +9795,6 @@ violin	20
 viper	35
 vipers	35
 viral	35
-virgin	20
 virile	35
 virtue	10
 virus	20
@@ -9961,7 +9868,6 @@ wager	35
 wagers	35
 wages	20
 wagged	35
-waging	35
 wagon	35
 wagons	35
 wags	35

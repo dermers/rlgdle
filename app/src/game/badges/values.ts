@@ -107,7 +107,7 @@ export const VALUE_BADGES = defineBadges('values', [
     name: 'Century Club',
     emoji: '💯',
     rule: 'With A = 1 up to Z = 26, your letters add up to 100.',
-    poem: 'century club hundred candles ancient',
+    poem: 'century club fanfare candles ancient',
     ...alphabetTotal((total) => total === 100),
   },
   {

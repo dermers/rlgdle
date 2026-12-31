@@ -135,8 +135,18 @@
   .badge:is([data-tier='epic'], [data-tier='legendary'], [data-tier='mythic']) .badge-ep {
     font-size: 1rem;
   }
-  /* Millions of EP need a line of their own. */
+}
+
+/* Millions of EP need a line of their own. Below this width the whole card is one column. */
+@media (19rem <= width < 30rem) {
   .badge[data-tier='mythic'] :is(.badge-title, .badge-ep) {
+    grid-column: 2 / -1;
+  }
+}
+
+/* On the narrowest phones, so do hundreds of thousands. */
+@media (19rem <= width < 22rem) {
+  .badge:is([data-tier='epic'], [data-tier='legendary']) :is(.badge-title, .badge-ep) {
     grid-column: 2 / -1;
   }
 }

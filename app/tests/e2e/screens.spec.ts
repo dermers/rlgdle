@@ -85,6 +85,29 @@ test('the longest headline about other languages fits at 320 px', async ({ page 
   expect(await page.evaluate(findCutOffText)).toEqual([]);
 });
 
+/** Media queries see a phone with large text as a narrower screen. */
+for (const width of [240, 280, 320]) {
+  test(`big badge cards keep their text readable at ${width} px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('./');
+    await roll(page, 'PYFCG');
+    const card = page.locator('.badge[data-tier="mythic"]').first();
+    const { width: ruleWidth } = (await card.locator('.badge-rule').boundingBox())!;
+    expect(ruleWidth).toBeGreaterThan(width / 2);
+  });
+}
+
+test('a long badge name keeps its distance from its EP at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./');
+  await roll(page, 'FLEUR');
+  const card = page.locator('.badge', { has: page.getByRole('heading', { name: 'Magnifique' }) });
+  const name = (await card.getByRole('heading').boundingBox())!;
+  const ep = (await card.locator('.badge-ep').boundingBox())!;
+  const apart = ep.x - (name.x + name.width) >= 8 || ep.y >= name.y + name.height;
+  expect(apart).toBe(true);
+});
+
 test('the about page says which other languages count', async ({ page }) => {
   await page.goto('./#/about');
   await expect(page.getByRole('main')).toContainText(

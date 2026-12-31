@@ -339,7 +339,6 @@ agiam
 agias
 agido
 agil
-agino
 agio
 agir
 agira
@@ -661,8 +660,6 @@ anaje
 anana
 anani
 anano
-anao
-anaos
 anari
 anata
 anate
@@ -1044,7 +1041,6 @@ asse
 assei
 assem
 asses
-assim
 asso
 assoa
 assoe
@@ -1367,7 +1363,6 @@ baniu
 banja
 banjo
 banto
-bantu
 banza
 banze
 banzo
@@ -2324,8 +2319,6 @@ chata
 chato
 chau
 chaua
-chave
-chavo
 checa
 checo
 cheda
@@ -2386,7 +2379,6 @@ chufa
 chula
 chule
 chulo
-chuna
 churi
 chus
 chuta
@@ -2480,7 +2472,6 @@ civel
 civil
 clade
 clama
-clame
 clamo
 clara
 claro
@@ -2814,7 +2805,6 @@ crime
 crina
 crino
 crio
-criou
 cris
 crise
 criso
@@ -2909,7 +2899,6 @@ cupez
 cupi
 cupim
 cupio
-cupom
 cupu
 cuque
 cura
@@ -3288,7 +3277,6 @@ domou
 dona
 donde
 dondo
-dong
 dongo
 dono
 doou
@@ -3839,7 +3827,6 @@ faluz
 fama
 fame
 fanal
-fanao
 fanar
 fanca
 fando
@@ -4642,11 +4629,6 @@ gila
 gile
 gilia
 gimbo
-ginco
-ginga
-ginge
-gingo
-ginja
 gira
 girai
 giram
@@ -4878,7 +4860,6 @@ guies
 guiga
 guigo
 guina
-guine
 guio
 guiou
 guipa
@@ -5016,8 +4997,6 @@ humil
 humo
 humor
 humus
-hungo
-huno
 hura
 huri
 hurra
@@ -5178,7 +5157,6 @@ inda
 index
 indez
 india
-indio
 indo
 indol
 indri
@@ -5579,7 +5557,6 @@ lambe
 lambi
 lambo
 lambu
-lame
 lamia
 lamio
 lampa
@@ -5930,7 +5907,6 @@ lofio
 lofo
 loft
 logar
-login
 logo
 logon
 logos
@@ -6132,7 +6108,6 @@ mambo
 mamoa
 mana
 manai
-manao
 manar
 manau
 manca
@@ -7415,7 +7390,6 @@ pampa
 pampo
 pana
 panal
-panao
 panar
 panax
 panca
@@ -7447,7 +7421,6 @@ papua
 papus
 paque
 para
-parai
 param
 parar
 paras
@@ -7921,15 +7894,6 @@ polme
 polmo
 polo
 polpa
-poma
-pomar
-pomba
-pombe
-pombo
-pomes
-pomo
-pomos
-pompa
 ponca
 ponco
 ponde
@@ -8031,8 +7995,6 @@ premi
 preon
 presa
 preso
-preta
-preto
 preve
 previ
 preza
@@ -9042,7 +9004,6 @@ sauna
 sauni
 saura
 saute
-sauva
 saval
 savel
 saxao
@@ -9226,7 +9187,6 @@ silvo
 sima
 simao
 simil
-simio
 simum
 sina
 sinal
@@ -9266,7 +9226,6 @@ sita
 sitar
 site
 sitia
-sitie
 sitio
 sito
 situa
@@ -10160,16 +10119,11 @@ trajo
 trama
 tramo
 trans
-trapa
-trape
-trapo
 trara
 tras
 trata
 trate
 trato
-trave
-travo
 traz
 traze
 treco
@@ -10497,7 +10451,6 @@ ursa
 urso
 urua
 uruba
-urubu
 urucu
 uruma
 urumi
@@ -11049,7 +11002,6 @@ xona
 xorca
 xotar
 xote
-xoxo
 xuate
 xucro
 xuri

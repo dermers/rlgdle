@@ -3,7 +3,7 @@ import { decode, encode, toNumbers } from '../letters';
 import type { BadgeInfo } from '../types';
 
 export interface BadgeDefinition
-  extends Pick<BadgeInfo, 'id' | 'name' | 'emoji' | 'group' | 'rule' | 'poemWords'> {
+  extends Pick<BadgeInfo, 'id' | 'name' | 'emoji' | 'group' | 'language' | 'rule' | 'poemWords'> {
   /** Whether a roll earns the badge. Runs millions of times when the odds are built. */
   test(roll: RollContext): boolean;
   /** Which letters to highlight, for a roll that has earned it. */
@@ -16,7 +16,7 @@ export interface BadgeDefinition
 
 type Written = Pick<
   BadgeDefinition,
-  'name' | 'emoji' | 'rule' | 'test' | 'word' | 'letterValue'
+  'name' | 'emoji' | 'language' | 'rule' | 'test' | 'word' | 'letterValue'
 > & {
   /** Only for a badge renamed after release: the ID it had before, so that players keep it. */
   id?: string;

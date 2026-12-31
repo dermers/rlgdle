@@ -6,7 +6,6 @@ import { ids, seededRandom } from './support';
 const letterBadges = new Set(BADGES.filter(({ group }) => group === 'letters').map(({ id }) => id));
 /** The badges that don't count against Crickets, besides the letters. */
 const counts = (id: string) => !letterBadges.has(id) && !['all-different', 'pair'].includes(id);
-const BIGGER_HANDS = ['two-pair', 'three-of-a-kind', 'full-house', 'four-of-a-kind', 'five-of-a-kind'];
 
 describe('Crickets', () => {
   it('goes to a roll with nothing else', () => {
@@ -16,7 +15,7 @@ describe('Crickets', () => {
   it.each([
     ['QUEEN', 'real-word'],
     ['MCSLG', 'no-vowels'],
-    ['VGEUG', 'leapfrog'],
+    ['VGEUG', 'stepping-stones'],
   ])('is not given to %s, which has %s', (roll, other) => {
     expect(ids(roll)).toContain(other);
     expect(ids(roll)).not.toContain('crickets');
@@ -33,9 +32,7 @@ describe('Crickets', () => {
       const earned = ids(roll);
       const others = earned.filter((id) => id !== 'crickets' && counts(id));
       expect(earned.includes('crickets'), roll).toBe(others.length === 0);
-      if (!earned.includes('crickets')) continue;
-      crickets++;
-      expect(earned.filter((id) => BIGGER_HANDS.includes(id)), roll).toEqual([]);
+      if (earned.includes('crickets')) crickets++;
     }
     expect(crickets).toBeGreaterThan(0);
   }, 60_000);

@@ -310,7 +310,6 @@ alfes
 alfs
 alge
 algen
-algin
 alia
 alias
 alibi
@@ -626,9 +625,6 @@ assen
 asser
 asses
 asset
-assi
-assig
-assis
 asst
 astat
 aste
@@ -862,7 +858,6 @@ bannt
 bans
 banse
 banst
-bantu
 banus
 bapp
 barbe
@@ -903,7 +898,6 @@ basis
 baske
 bass
 basse
-bassi
 basso
 bast
 basta
@@ -1335,7 +1329,6 @@ bolid
 bolk
 bolke
 bolkt
-bolle
 bolus
 bolz
 bolze
@@ -1576,7 +1569,6 @@ busst
 buste
 busy
 butan
-butch
 buten
 butin
 butt
@@ -2022,13 +2014,10 @@ dimmt
 dinar
 diner
 ding
-dinge
 dingi
 dingo
 dings
 dingt
-dink
-dinks
 dino
 dinos
 diode
@@ -2110,8 +2099,6 @@ doms
 dona
 donas
 doner
-dong
-dongs
 donna
 donor
 dons
@@ -3053,7 +3040,6 @@ flaks
 flame
 flamm
 flank
-flapp
 flaps
 flare
 flash
@@ -3091,9 +3077,6 @@ flies
 flink
 flint
 flinz
-flip
-flipp
-flips
 flirr
 flirt
 flitz
@@ -3438,7 +3421,6 @@ gaset
 gasig
 gasol
 gasse
-gassi
 gast
 gaste
 gasts
@@ -3623,12 +3605,6 @@ gilbt
 gilde
 gilet
 gilt
-ging
-ginge
-gingt
-ginko
-gins
-ginst
 girat
 giri
 girl
@@ -4160,7 +4136,6 @@ heide
 heim
 heime
 heims
-heini
 heisa
 heiss
 heiz
@@ -4402,11 +4377,6 @@ hopst
 hora
 horch
 horde
-hore
-horen
-horer
-horet
-horig
 horn
 horne
 horns
@@ -4423,7 +4393,6 @@ hosts
 hotel
 hots
 hott
-hotte
 hotto
 house
 howdy
@@ -4493,19 +4462,7 @@ humil
 humor
 humos
 humus
-hund
-hunde
-hunds
-hune
-hunen
-hunne
-hunni
-hunt
-hunte
 hunts
-hunz
-hunze
-hunzt
 hupe
 hupen
 hupet
@@ -4655,7 +4612,6 @@ inder
 indes
 index
 indie
-indio
 indit
 indiz
 indol
@@ -4858,7 +4814,6 @@ jogg
 jogge
 joggt
 jogi
-jogin
 jogis
 johl
 johle
@@ -5112,7 +5067,6 @@ kauze
 kaval
 kawa
 kawi
-kawis
 kazoo
 keas
 kebab
@@ -5298,7 +5252,6 @@ klage
 klagt
 klamm
 klapf
-klapp
 klaps
 klar
 klare
@@ -5823,9 +5776,6 @@ lalle
 lallt
 lama
 lamas
-lame
-lamee
-lames
 lamm
 lamme
 lamms
@@ -5840,9 +5790,6 @@ langs
 langt
 lanze
 laote
-lapp
-lappe
-lappt
 laren
 large
 largo
@@ -5859,7 +5806,6 @@ laset
 lasik
 lass
 lasse
-lassi
 lasso
 lasst
 last
@@ -6125,7 +6071,6 @@ lions
 lipa
 lipas
 lipid
-lipom
 lippe
 lipsi
 lira
@@ -6187,7 +6132,6 @@ logg
 logge
 loggt
 logik
-login
 logis
 logo
 logoi
@@ -6212,7 +6156,6 @@ loko
 loks
 lokus
 lolch
-loli
 lolis
 lolli
 longe
@@ -7564,7 +7507,6 @@ packe
 packs
 packt
 padak
-paddy
 padre
 padri
 pads
@@ -7620,7 +7562,6 @@ papat
 papel
 paper
 papi
-papis
 papp
 pappe
 papps
@@ -7770,7 +7711,6 @@ pfuhl
 pfui
 pfuis
 pfund
-phage
 pharo
 phase
 phat
@@ -7973,8 +7913,6 @@ polyp
 polz
 polze
 polzt
-pomp
-pomps
 ponal
 pond
 ponds
@@ -8043,7 +7981,6 @@ preit
 prell
 prepp
 press
-prick
 pride
 priel
 priem
@@ -8164,7 +8101,6 @@ puts
 putt
 putti
 putts
-putz
 putze
 putzt
 puwo
@@ -9179,8 +9115,6 @@ sexta
 sexte
 sexus
 sexye
-shag
-shags
 shake
 share
 shire
@@ -10315,10 +10249,6 @@ trane
 trank
 trans
 trant
-trap
-trapo
-trapp
-traps
 trara
 trash
 trass
@@ -10835,7 +10765,6 @@ vivat
 vize
 vizes
 vizin
-vlame
 vlax
 vlies
 vlog
@@ -10976,7 +10905,6 @@ wanen
 wange
 wanin
 wanke
-wanks
 wankt
 wann
 wanne
@@ -11423,7 +11351,6 @@ ylids
 yoga
 yogas
 yogi
-yogin
 yogis
 yomud
 ysop

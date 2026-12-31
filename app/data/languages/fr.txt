@@ -360,8 +360,6 @@ assai
 asse
 asses
 assez
-assis
-assit
 aster
 asti
 astis
@@ -1277,7 +1275,6 @@ claie
 clair
 clam
 clama
-clame
 clamp
 clams
 clan
@@ -1352,7 +1349,6 @@ coke
 cola
 colin
 colis
-colla
 colle
 colon
 cols
@@ -2069,7 +2065,6 @@ enfin
 enfla
 enfle
 enfui
-engin
 enjeu
 enlia
 enlie
@@ -2302,7 +2297,6 @@ fasce
 fasse
 faste
 fatal
-fatma
 fats
 fatum
 faune
@@ -2618,7 +2612,6 @@ frole
 front
 froua
 froue
-fruit
 fucus
 fuel
 fuels
@@ -2834,7 +2827,6 @@ gigue
 gilde
 gilet
 gille
-gins
 girie
 girl
 girls
@@ -3066,7 +3058,6 @@ harda
 harde
 hardi
 harem
-harki
 harle
 haro
 haros
@@ -3168,7 +3159,6 @@ hosto
 hote
 hotel
 hotes
-hotte
 houa
 houai
 houas
@@ -3217,8 +3207,6 @@ humer
 humes
 humez
 humus
-hune
-hunes
 huons
 huppe
 hurla
@@ -3605,11 +3593,6 @@ lama
 lamai
 lamas
 lamat
-lame
-lamee
-lamer
-lames
-lamez
 lamie
 lampa
 lampe
@@ -4890,7 +4873,6 @@ pacha
 pack
 packs
 pacte
-paddy
 padou
 page
 pagea
@@ -4970,12 +4952,10 @@ papas
 pape
 papes
 papi
-papis
 papy
 papys
 paque
 para
-parai
 paras
 parat
 parc
@@ -5158,7 +5138,6 @@ peux
 peze
 pezes
 pfft
-phage
 phare
 phase
 philo
@@ -5243,7 +5222,6 @@ pista
 piste
 pite
 pites
-pitie
 piton
 pitre
 pive
@@ -5329,10 +5307,6 @@ polit
 polka
 polo
 polos
-pomma
-pomme
-pompa
-pompe
 ponca
 pond
 ponde
@@ -5388,7 +5362,6 @@ prele
 prend
 pres
 pret
-preta
 prete
 prets
 preux
@@ -5483,7 +5456,6 @@ purge
 purin
 purot
 purs
-pusse
 putti
 puys
 pyrex
@@ -5960,7 +5932,6 @@ rouis
 rouit
 roula
 roule
-roumi
 round
 routa
 route
@@ -6120,7 +6091,6 @@ saut
 sauta
 saute
 sauts
-sauva
 sauve
 savez
 savon
@@ -6616,7 +6586,6 @@ tassa
 tasse
 tata
 tatai
-tatas
 tatat
 tate
 tatee
@@ -6704,7 +6673,6 @@ theta
 thon
 thons
 thora
-thune
 thuya
 thym
 thyms
@@ -6805,7 +6773,6 @@ tonde
 tonds
 tondu
 tonie
-tonka
 tonna
 tonne
 tons
@@ -6876,7 +6843,6 @@ tram
 trama
 trame
 trams
-trapu
 trema
 tres
 treve
@@ -7025,7 +6991,6 @@ urina
 urine
 urne
 urnes
-urubu
 urus
 usage
 usai

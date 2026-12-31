@@ -119,7 +119,7 @@ export const MATCHING_BADGES = defineBadges('matching', [
     name: 'Bookends',
     emoji: '📚',
     rule: 'Your first and last letters match.',
-    poem: 'book ends shelf dusty begin',
+    poem: 'book ends shelf dusty start',
     test: ({ letters }) => letters[0] === letters[4],
     tiles: () => [0, 4],
   },
@@ -140,7 +140,7 @@ export const MATCHING_BADGES = defineBadges('matching', [
   {
     name: 'Chorus',
     emoji: '🎸',
-    rule: 'The same two letters, side by side, show up twice, like ABCAB.',
+    rule: 'The same two letters, side by side, show up twice without sharing a tile, like ABCAB.',
     poem: 'chorus guitar crowd repeat sing',
     test: (roll) => chorusStarts(roll) !== undefined,
     tiles: (roll) => tilesCovering(chorusStarts(roll)!, 2),

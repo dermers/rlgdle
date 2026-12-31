@@ -2,7 +2,7 @@
 # The two screening passes were unsure about these. Each line: term, and how it is treated now.
 
 # Spanish
-anob	never named
+anob	blocked
 arzn	allowed
 cvpb	never named
 cvpub	never named
@@ -11,8 +11,8 @@ ehy	never named
 ehyr	never named
 eratb	allowed
 fncn	allowed
-fvzvb	allowed
-fvzvn	allowed
+fvzvb	blocked
+fvzvn	blocked
 gheeb	allowed
 gnab	allowed
 gnan	allowed
@@ -31,7 +31,7 @@ pubeb	never named
 puben	never named
 puhgb	allowed
 pvrfb	never named
-ranab	allowed
+ranab	blocked
 thvyn	blocked
 uqc	blocked
 wbgn	allowed
@@ -85,8 +85,8 @@ zvabh	never named
 # Portuguese
 artnb	blocked
 cdc	blocked
-cergb	allowed
-cergn	allowed
+cergb	blocked
+cergn	blocked
 chgv	blocked
 inpn	allowed
 inpnf	allowed
@@ -95,7 +95,7 @@ khkn	never named
 khkne	never named
 khknf	never named
 kvpn	allowed
-nanb	allowed
+nanb	blocked
 ovfpn	blocked
 ovzob	blocked
 pbkb	allowed
@@ -123,3 +123,83 @@ whqr	allowed
 whqra	allowed
 whqva	allowed
 ynggr	never named
+
+# English. One of two reviewers had doubts about each of these, and called it mostly an ordinary word or a mild insult.
+abex	allowed
+anccl	allowed
+cbapl	allowed
+cebq	allowed
+cebqf	allowed
+cnary	allowed
+crqny	allowed
+cvxre	allowed
+dhrra	allowed
+fbq	allowed
+fjvfu	allowed
+fnine	allowed
+frccb	allowed
+furra	allowed
+fuvar	allowed
+fxnt	allowed
+fzbxr	allowed
+gbf	allowed
+genzc	allowed
+gneg	allowed
+gnegf	allowed
+gres	allowed
+guht	allowed
+jrapu	allowed
+jryfu	allowed
+jrypu	allowed
+lbxry	allowed
+lnax	allowed
+lnaxf	allowed
+mvc	allowed
+ncr	allowed
+ncrf	allowed
+obtna	allowed
+oebnq	allowed
+oenir	allowed
+oevg	allowed
+oevgf	allowed
+ohpx	allowed
+onoh	allowed
+onohf	allowed
+orna	allowed
+ornaf	allowed
+ovqql	allowed
+pbj	allowed
+pebar	allowed
+pebj	allowed
+penml	allowed
+pheel	allowed
+pnsmh	allowed
+pubp	allowed
+punat	allowed
+puvpx	allowed
+puvrs	allowed
+qbjal	allowed
+qhzo	allowed
+qhzzl	allowed
+sernx	allowed
+sngfb	allowed
+tben	allowed
+tbt	allowed
+tnl	allowed
+tnlf	allowed
+tnqwb	allowed
+ubob	allowed
+uhffl	allowed
+unt	allowed
+uvpx	allowed
+vqvbg	allowed
+wbrl	allowed
+wbrlf	allowed
+wnpxl	allowed
+ybbal	allowed
+ybpb	allowed
+zbby	allowed
+zbxr	allowed
+zbyy	allowed
+zryba	allowed
+zvqtr	allowed

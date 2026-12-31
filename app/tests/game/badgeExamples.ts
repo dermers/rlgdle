@@ -27,7 +27,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['undone', ['UNQWX'], ['QUNWX']],
     ['silent-partner', ['KNQWX', 'PSQWX', 'WRQWX'], ['QKNWX', 'NKQWX']],
     ['quiet-please', ['QSHWX'], ['QSXHW']],
-    ['leapfrog', ['CXAXT'], ['CXXAT']],
+    ['stepping-stones', ['CXAXT'], ['CXXAT']],
     ['secret-decoder', ['BQQMF', 'ZOOKD'], ['APPLE', 'BQQMG']],
   ],
   languages: [

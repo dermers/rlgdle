@@ -1,4 +1,4 @@
-import { badgeById, containsBlocked, letterValues, shiftSteps, wordPoints, type EarnedBadge } from '../../game';
+import { badgeById, canName, containsBlocked, letterValues, shiftSteps, wordPoints, type EarnedBadge } from '../../game';
 import { formatNumber, nameFromId, plural } from '../format';
 import { litPieces } from '../result';
 import { badgeTier } from '../tiers';
@@ -23,7 +23,7 @@ const WORD_NOTES: Record<string, Wording> = {
   'best-play': (word) => ['Your best play is', `, for ${wordPoints(word)} points.`],
   'wrong-number': () => ['On an old phone, that’s', '.'],
   'secret-decoder': (word, letters) => [`Shifted ${plural(shiftSteps(letters, word), 'step')}, it’s`, '.'],
-  leapfrog: () => ['Every other letter spells', '.'],
+  'stepping-stones': () => ['Every other letter spells', '.'],
 };
 
 function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
@@ -32,6 +32,8 @@ function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
     const pieces = word ? [word.toUpperCase()] : litPieces(letters, tiles);
     // State codes can overlap, like MI and IN in MIN, which the lit tiles show better than a sentence.
     if (id === 'road-trip' && pieces.some((piece) => piece.length > 2)) return undefined;
+    // An old roll can hold a term that has been blocked since.
+    if (!pieces.every(canName)) return undefined;
     return { before: 'You found', word: pieces.join(' and '), after: '.' };
   }
   const wording = group === 'languages' ? youFound : WORD_NOTES[id];
@@ -40,9 +42,16 @@ function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
   return { before, word: word.toUpperCase(), after };
 }
 
-/** Lights the whole roll when the badge's own tiles would pick a blocked term out of a word like SPICE. */
+/**
+ * Lights the whole roll when the badge's own tiles would leave a blocked term standing alone: lit, dimmed,
+ * or as lit letters with a gap between them, which a screen reader reads in a row.
+ */
 function tilesToLight({ tiles }: EarnedBadge, letters: string): number[] {
-  return litPieces(letters, tiles).some(containsBlocked) ? [...letters].map((_, i) => i) : tiles;
+  const all = [...letters].map((_, i) => i);
+  const dimmed = all.filter((i) => !tiles.includes(i));
+  const inARow = tiles.map((i) => letters[i]).join('');
+  const shown = [...litPieces(letters, tiles), ...litPieces(letters, dimmed), inARow];
+  return shown.some(containsBlocked) ? all : tiles;
 }
 
 interface BadgeCardProps {
@@ -72,7 +81,7 @@ export function BadgeCard({ badge, letters, isNew }: BadgeCardProps) {
         {info && <p className="badge-rule">{info.rule}</p>}
         {note && (
           <p className="badge-note">
-            {note.before} <strong>{note.word}</strong>
+            {note.before} <strong lang={info?.language}>{note.word}</strong>
             {note.after}
           </p>
         )}
