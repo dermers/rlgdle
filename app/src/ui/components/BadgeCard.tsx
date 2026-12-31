@@ -1,4 +1,4 @@
-import { badgeById, containsBlocked, letterValues, shiftSteps, wordPoints, type EarnedBadge } from '../../game';
+import { badgeById, canName, containsBlocked, letterValues, shiftSteps, wordPoints, type EarnedBadge } from '../../game';
 import { formatNumber, nameFromId, plural } from '../format';
 import { litPieces } from '../result';
 import { badgeTier } from '../tiers';
@@ -32,6 +32,8 @@ function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
     const pieces = word ? [word.toUpperCase()] : litPieces(letters, tiles);
     // State codes can overlap, like MI and IN in MIN, which the lit tiles show better than a sentence.
     if (id === 'road-trip' && pieces.some((piece) => piece.length > 2)) return undefined;
+    // An old roll can hold a term that has been blocked since.
+    if (!pieces.every(canName)) return undefined;
     return { before: 'You found', word: pieces.join(' and '), after: '.' };
   }
   const wording = group === 'languages' ? youFound : WORD_NOTES[id];

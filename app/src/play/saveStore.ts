@@ -1,3 +1,4 @@
+import { hideBlocked } from './hideBlocked';
 import { withPlayLock } from './playLock';
 import { isAllowedPoem } from './poem';
 import { parseSave } from './saveShape';
@@ -61,7 +62,7 @@ export function createLocalSaveStore(storage?: Storage): SaveStore {
     },
 
     async load() {
-      return read();
+      return hideBlocked(read());
     },
 
     /** Call this while holding the play lock, as rollToday does. */

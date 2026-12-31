@@ -12,7 +12,7 @@ const LETTERS: [name: string, emoji: string, poem: string][] = [
   ['Golf', '⛳', 'goose grumble gentle'],
   ['Hotel', '🏨', 'hedgehog hover hungry'],
   ['India', '🐅', 'iguana ink invisible'],
-  ['Juliett', '🌹', 'jam jumpy jealous'],
+  ['Juliett', '🌹', 'jam jitterbug jealous'],
   ['Kilo', '⚖️', 'kangaroo knit keen'],
   ['Lima', '🦙', 'llama lemon linger'],
   ['Mike', '🎤', 'marmalade moth mysterious'],
