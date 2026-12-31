@@ -70,9 +70,9 @@ describe('the word a badge names', () => {
 
 describe('steps between a roll and a word', () => {
   it('counts the shorter way round', () => {
-    expect(shiftSteps('BQQMF', 'apple')).toBe(1);
+    expect(shiftSteps('BQQMF', 'apple')).toBe(-1);
     expect(shiftSteps('ZABCD', 'abcde')).toBe(1);
-    expect(shiftSteps('ABCDE', 'zabcd')).toBe(1);
+    expect(shiftSteps('ABCDE', 'zabcd')).toBe(-1);
     expect(shiftSteps('NCCYR', 'apple')).toBe(13);
   });
 });

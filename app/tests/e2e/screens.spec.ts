@@ -111,7 +111,7 @@ test('a long badge name keeps its distance from its EP at 320 px', async ({ page
 test('the about page says which other languages count', async ({ page }) => {
   await page.goto('./#/about');
   await expect(page.getByRole('main')).toContainText(
-    'Spanish, French, Portuguese and German words count too. Leave out the accents.',
+    'Spanish, French, Portuguese and German words earn badges too. They’re spelled without accents.',
   );
 });
 

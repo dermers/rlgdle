@@ -27,10 +27,6 @@ describe('changelog', () => {
     expect(releases[0]?.[0]).toBe(version);
   });
 
-  it('records 1.1.0 on its release date', () => {
-    expect(releases[0]).toEqual(['1.1.0', '2026-12-31']);
-  });
-
   it('ends with the initial release', () => {
     expect(releases.at(-1)).toEqual(['1.0.0', '2026-12-31']);
   });

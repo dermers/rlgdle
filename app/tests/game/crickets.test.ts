@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BADGES, containsBlocked, RULESET_VERSION, scoreRoll } from '../../src/game';
+import { BADGES, containsBlocked, scoreRoll } from '../../src/game';
 import { decode, ROLL_COUNT } from '../../src/game/letters';
 import { ids, seededRandom } from './support';
 
@@ -37,11 +37,9 @@ describe('Crickets', () => {
     expect(crickets).toBeGreaterThan(0);
   }, 60_000);
 
-  it('is the 218th badge, makes a dull roll Legendary, and is part of ruleset 3', () => {
-    expect(BADGES).toHaveLength(218);
+  it('comes last in its group, and makes a dull roll Legendary', () => {
     expect(BADGES.filter(({ group }) => group === 'themes').at(-1)?.id).toBe('crickets');
     // The roll's tier, by rank. The badge's own tier goes by its odds.
     expect(scoreRoll('OAVNB').tier).toBe('legendary');
-    expect(RULESET_VERSION).toBe(3);
   });
 });

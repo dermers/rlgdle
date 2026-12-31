@@ -69,8 +69,8 @@ export function nameApart(
   return candidates.find((word) => !near.has(encode(toNumbers(word))));
 }
 
-/** Fewest steps from one to the other, 1 to 13. */
+/** Fewest steps from one to the other: 1 to 13 forward through the alphabet, or -1 to -12 back. */
 export function shiftSteps(roll: string, word: string): number {
   const forward = (toNumbers(word)[0]! - toNumbers(roll)[0]! + 26) % 26;
-  return Math.min(forward, 26 - forward);
+  return forward > 13 ? forward - 26 : forward;
 }

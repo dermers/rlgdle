@@ -15,7 +15,7 @@ All notable changes to RLGdl are listed here, newest first. The format follows [
 
 ### Changed
 
-- More offensive terms can never be rolled.
+- We blocked more offensive terms, so they can’t be rolled.
 - The 📞 badge is now called Speed Dial. If you earned it, you still have it.
 - Cards show large text properly on small phones.
 - A few poem words and rules were reworded.

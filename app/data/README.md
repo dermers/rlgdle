@@ -27,14 +27,14 @@ The ROT13 files are encoded so that nobody reads them by accident.
 
 Capitalized entries are names, so they are left out, except in German, where they are nouns. Plain letters match the tiles: é becomes e, ñ becomes n, ü becomes u, ß becomes ss and œ becomes oe (`scripts/fold.ts`).
 
-| To | Run in `app/` |
+| To | Run in `app/`, then `npm run data` |
 |---|---|
 | Apply a newly blocked or excluded word | `npx tsx scripts/prepare-languages.ts` |
 | Bring a word back, or rebuild from scratch | `npx tsx scripts/prepare-languages.ts <es.txt> <fr.txt> <lexico> <conjugações> <german words>` |
 
 ## Changing the lists
 
-Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.txt`, `excluded.rot13.txt` or `ordinary.txt`, run both scripts. `prepare-words.ts` builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
+Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.txt`, `excluded.rot13.txt` or `ordinary.txt`, run both scripts. After a change to `excluded-languages.rot13.txt`, run only `prepare-languages.ts`. `prepare-words.ts` builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
 
 | To | Run in `app/`, then `npm run data` |
 |---|---|
@@ -43,7 +43,7 @@ Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.t
 
 - A blocked term must have three to five letters, because a roll has five. Cut longer ones to the part that fits, and block the shortest form that is a slur.
 - Blocking a term also blocks every roll that contains it. Check which ordinary words that costs. A five-letter one can go in `ordinary.txt` if it is innocent by itself: never a slur, a plural of one or a respelling.
-- After adding to `ordinary.txt`, rebuild from scratch to bring the word back.
+- After adding to `ordinary.txt`, rebuild both from scratch to bring the word back. If the word is still in the lists, add it before you run the scripts and it stays.
 - Raise `RULESET_VERSION` in `src/game/index.ts` if the site has already been released with the old lists.
 
 The words that Finds badges look for, such as animals and foods, are in `src/game/badges/wordLists.ts`.

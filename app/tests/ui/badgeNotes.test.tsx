@@ -20,8 +20,10 @@ function notesFor(letters: string): string[] {
 it.each([
   ['ARZBE', 'Best Play: Your best play is ZEBRA, for 16 points.'],
   ['GDKKN', 'Wrong Number: On an old phone, that’s HELLO.'],
-  ['BQQMF', 'Secret Decoder: Shifted 1 step, it’s APPLE.'],
-  ['CRRNG', 'Secret Decoder: Shifted 2 steps, it’s APPLE.'],
+  ['BQQMF', 'Secret Decoder: Shifted 1 step back, it’s APPLE.'],
+  ['GDKKN', 'Secret Decoder: Shifted 1 step forward, it’s HELLO.'],
+  ['NCCYR', 'Secret Decoder: Shifted 13 steps, it’s APPLE.'],
+  ['CRRNG', 'Secret Decoder: Shifted 2 steps back, it’s APPLE.'],
   ['CXAXT', 'Stepping Stones: Every other letter spells CAT.'],
   ['HOLAX', 'Por Favor: You found HOLA.'],
   ['FUEGO', 'Fiesta: You found FUEGO.'],

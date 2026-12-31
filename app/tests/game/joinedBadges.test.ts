@@ -134,5 +134,5 @@ describe('language data', () => {
 
 it('offers what the badge cards need to describe a word', () => {
   expect(wordPoints('zebra')).toBe(16);
-  expect(shiftSteps('BQQMF', 'apple')).toBe(1);
+  expect(shiftSteps('BQQMF', 'apple')).toBe(-1);
 });

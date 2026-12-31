@@ -42,12 +42,18 @@ const WORDINGS: readonly [badgeId: string, wording: Wording][] = [
   ['fat-finger', oneChange],
   ['typo', oneChange],
   ['scrambled', (word) => ({ screen: `Shuffle it and you get ${word}.`, share: `Shuffles into ${word}` })],
+  ['secret-decoder', (word) => ({ screen: `Shift every letter and you get ${word}.`, share: `Shifts into ${word}` })],
   ['autocorrect', (word) => ({ screen: `Two changes from ${word}.`, share: `Two changes from ${word}` })],
+  [
+    'wrong-number',
+    (word) => ({ screen: `On an old phone, it dials the same as ${word}.`, share: `Dials the same as ${word}` }),
+  ],
 ];
 
 /** How close the roll came to a word. Needs only the saved record. */
 export function nearestWord(record: RollRecord): NearestWord {
   const { badges } = record;
+  if (badges.some(({ id }) => id === 'crickets')) return { screen: 'Nothing but crickets.', share: 'Nothing but crickets' };
   const isEnglish = badges.some(({ id }) => id === 'real-word');
   const elsewhere = isEnglish ? undefined : otherLanguages(record);
   if (elsewhere) return elsewhere;
