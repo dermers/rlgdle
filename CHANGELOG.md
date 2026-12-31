@@ -2,12 +2,6 @@
 
 All notable changes to RLGdl, newest first. Players read this on the site, so it follows `_config/voice.md`.
 
-## [1.2.0] - 2026-12-31
-
-### Added
-
-- This changelog. Find it at the bottom of the About page.
-
 ## [1.1.0] - 2026-12-31
 
 ### Added
@@ -17,6 +11,7 @@ All notable changes to RLGdl, newest first. Players read this on the site, so it
 - 🅰️ Best Play, for the best Scrabble word your letters can make, and 🦗 Crickets, for a roll with nothing much else to show.
 - Keyboard layouts: ⌨️ QWERTY, 🗼 AZERTY, 🧑‍💻 Colemak and 🎻 Dvorak, each with a mixed-up version: 🥛 Spilled QWERTY, 🍷 Spilled AZERTY, 🧃 Spilled Colemak and 🫗 Spilled Dvorak.
 - And more: 🪨 Stepping Stones, 🔑 Secret Decoder, 🐍 Snake, ☎️ Wrong Number, 🥱 Bored in Math, 🥓 Lunch Order and 🚜 Old MacDonald. That makes 218 badges.
+- This changelog. Find it at the bottom of the About page.
 
 ### Changed
 
