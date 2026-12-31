@@ -11,7 +11,7 @@ The branch `custom-domain`: the rename to RLGdl, the move from `/rlgdle/` to `/`
 | ID | Severity | Finding | Confirmed | Outcome |
 |---|---|---|---|---|
 | F1 | Moderate | The README's advice for a copy served from a project path left out four files, so its tests failed and it could not deploy | Yes, in a scratch copy | Fixed. A copy made by following the new text passes every test |
-| F2 | Serious | Saved rolls and the theme stay with the old address. Players start with an empty History at rlgdl.com and can roll again on the day of the move | Yes, by simulating the redirect | Comes with any change of address. The owner decides at release |
+| F2 | Serious | Saved rolls and the theme stay with the old address. Players start with an empty History at rlgdl.com and can roll again on the day of the move | Yes, by simulating the redirect | Comes with any change of address. Accepted by the owner |
 | F3 | Minor | A tab left open across the move can't roll or save, and blames the connection. Reloading fixes it | Yes, by simulating the redirect | Accepted. Tabs already open can't be changed |
 | F4 | Moderate | Rolls made at `http://rlgdl.com` before HTTPS is enforced are lost when it is | Yes, with stubbed pages | Release order: enforce HTTPS as soon as the certificate exists, and announce the address only after that |
 | F5 | Moderate | The site is blank between the deployment and setting the domain | Yes | Release order: set the domain as soon as the deployment finishes |
@@ -28,10 +28,10 @@ No separate collaborative round. **(call)** The change adds no new screens, copy
 
 ## Open findings
 
-F2, for the owner. It blocks release until the owner accepts it or asks for a way to carry saves over. F3 to F7 are handled in the release.
+None that block release. The owner accepted F2 on 2026-12-31: old rolls stay behind, one day after the first release. F3 to F7 are handled in the release.
 
 ## Verdict
 
-The code is ready. Release waits for the owner's decision on F2.
+Ready to release.
 
 Checks run on the combined branch: types, 579 unit tests, odds, build, and 52 browser tests with 2 skipped because they apply only to phones. The built site has no trace of the old name. The commits after that change documents only.
