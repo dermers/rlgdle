@@ -8,12 +8,33 @@
 | `excluded.rot13.txt` | Words that never count as words, corrections or poem words: sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing isn't listed |
 | `ordinary.txt` | Innocent five-letter words that contain a blocked term, like `spice`. They can be rolled, but only as the whole roll |
 | `SCOWL-COPYRIGHT.txt` | SCOWL's licence notice, which must stay with `everyday.txt` |
+| `languages/<code>.txt` | Spanish, French, Portuguese and German words of four or five letters, with accents dropped |
+| `languages/PT-BR-LICENSE.txt` | The MIT notice, which must stay with `languages/pt.txt` |
+| `excluded-languages.rot13.txt` | Sexual and anatomical words in those languages. No language list holds them. English words don't use it |
 
-The two ROT13 files are encoded so that nobody reads them by accident.
+`public/licenses.txt` ships the MIT and SCOWL notices with the site. Copy a changed notice there too.
+
+The ROT13 files are encoded so that nobody reads them by accident.
+
+## Language lists
+
+| List | Source | Licence |
+|---|---|---|
+| `es.txt` | [lorenbrichter/Words](https://github.com/lorenbrichter/Words), `Words/es.txt` | CC0 |
+| `fr.txt` | [lorenbrichter/Words](https://github.com/lorenbrichter/Words), `Words/fr.txt` | CC0 |
+| `pt.txt` | [fserb/pt-br](https://github.com/fserb/pt-br), `lexico` and `conjugações`, Brazilian spelling. Capitalized entries are names, so they are left out | MIT |
+| `de.txt` | [enz/german-wordlist](https://github.com/enz/german-wordlist), `words` | CC0 |
+
+Plain letters match the tiles: é becomes e, ñ becomes n, ü becomes u, ß becomes ss and œ becomes oe (`scripts/fold.ts`).
+
+| To | Run in `app/` |
+|---|---|
+| Apply a newly blocked or excluded word | `npx tsx scripts/prepare-languages.ts` |
+| Bring a word back, or rebuild from scratch | `npx tsx scripts/prepare-languages.ts <es.txt> <fr.txt> <lexico> <conjugações> <german words>` |
 
 ## Changing the lists
 
-Edit only the two ROT13 files and `ordinary.txt`. The script builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
+Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.txt` or `ordinary.txt`, run both scripts. `prepare-words.ts` builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
 
 | To | Run in `app/`, then `npm run data` |
 |---|---|
