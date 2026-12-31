@@ -10,6 +10,7 @@ This repo follows the Interpretable Context Methodology (ICM). Folders are the a
 |---|---|---|
 | `CLAUDE.md` | 0 | This file: identity, map, naming, routing |
 | `CONTEXT.md` | 1 | Which task goes to which stage |
+| `CHANGELOG.md` | product | Release history, newest first |
 | `_config/` | 3 | Lasting rules: game, design, voice, engineering |
 | `shared/` | 3 | Review protocol, used by more than one stage |
 | `stages/01-design/` | 2 | What to build and why |
