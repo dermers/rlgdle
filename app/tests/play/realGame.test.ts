@@ -33,6 +33,7 @@ it.each([
   ['QUEEN', 'You spelled QUEEN.', undefined],
   ['QUEEM', 'One change from QUEEN.', 'One change from QUEEN'],
   ['PCKSY', 'Two changes from PICKS.', 'Two changes from PICKS'],
+  ['FUEGO', 'You spelled FUEGO, in Spanish.', 'Spells a word in Spanish'],
 ])('says how close %s came to a word', (letters, screen, share) => {
   expect(nearestWord({ ...scoreRoll(letters), day: '2026-12-30', poem: [] })).toEqual({ screen, share });
 });

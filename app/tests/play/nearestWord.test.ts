@@ -34,3 +34,37 @@ it('admits it when nothing is close, whatever else the roll earned', () => {
   expect(near()).toEqual(soup);
   expect(near(['near-miss', 'duck'], ['backwords', 'motor'], ['typo'])).toEqual(soup);
 });
+
+it.each([
+  ['fiesta', 'Spanish'],
+  ['magnifique', 'French'],
+  ['maravilha', 'Portuguese'],
+  ['sehr-gut', 'German'],
+])('says which language the word is in for %s', (id, language) => {
+  expect(near([id, 'fuego'])).toEqual({
+    screen: `You spelled FUEGO, in ${language}.`,
+    share: `Spells a word in ${language}`,
+  });
+});
+
+it('names every language, always in the same order', () => {
+  // Badges are saved highest EP first, which is not the order the languages are named in.
+  const two = near(['magnifique', 'porte'], ['fiesta', 'porte']);
+  expect(two.screen).toBe('You spelled PORTE, in Spanish and French.');
+  expect(two.share).toBe('Spells a word in Spanish and French');
+  expect(near(['maravilha', 'a'], ['fiesta', 'a'], ['magnifique', 'a']).share).toBe(
+    'Spells a word in Spanish, French and Portuguese',
+  );
+  expect(near(['sehr-gut', 'a'], ['maravilha', 'a'], ['fiesta', 'a'], ['magnifique', 'a']).screen).toBe(
+    'You spelled A, in Spanish, French, Portuguese and German.',
+  );
+});
+
+it('puts an English word first, and another language before a near miss', () => {
+  expect(near(['fiesta', 'queen'], ['real-word', 'queen']).screen).toBe('You spelled QUEEN.');
+  expect(near(['swapped', 'picks'], ['fiesta', 'fuego']).screen).toBe('You spelled FUEGO, in Spanish.');
+});
+
+it('leaves shorter words in other languages to their cards', () => {
+  expect(near(['por-favor', 'hola']).screen).toBe('Pure alphabet soup.');
+});

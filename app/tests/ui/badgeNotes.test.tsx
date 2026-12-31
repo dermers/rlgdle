@@ -16,6 +16,24 @@ function notesFor(letters: string): string[] {
   });
 }
 
+it.each([
+  ['ARZBE', 'Best Play: Your best play is ZEBRA, for 16 points.'],
+  ['GDKKN', 'Wrong Number: On an old phone, that’s HELLO.'],
+  ['BQQMF', 'Secret Decoder: Shifted 1 step, it’s APPLE.'],
+  ['CRRNG', 'Secret Decoder: Shifted 2 steps, it’s APPLE.'],
+  ['CXAXT', 'Leapfrog: Every other letter spells CAT.'],
+  ['HOLAX', 'Por Favor: You found HOLA.'],
+  ['FUEGO', 'Fiesta: You found FUEGO.'],
+])('says what it found in %s', (letters, note) => {
+  expect(notesFor(letters)).toContain(note);
+});
+
+it('has no note when Wrong Number has no word to name', () => {
+  const badge = { id: 'wrong-number', ep: 1, tiles: [0, 1, 2, 3, 4] };
+  const html = renderToStaticMarkup(<BadgeCard badge={badge} letters="GDKKN" isNew={false} />);
+  expect(html).not.toContain('badge-note');
+});
+
 it('names each state on its own, never joined across a gap', () => {
   expect(notesFor('CAXNY')).toContain('Road Trip: You found CA and NY.');
   expect(notesFor('XXMIN').filter((note) => note.startsWith('Road Trip'))).toEqual([]);
