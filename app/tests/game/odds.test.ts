@@ -79,6 +79,7 @@ const CLOSED_FORMS: Record<string, number> = {
   'cheap-tiles': 10 ** 5,
   'opening-move': 13,
   'meet-the-maker': 1,
+  'name-of-the-game': 1,
   // Three places for the pairs of pairs, less the rolls counted more than once.
   chorus: 3 * 26 ** 3 - 26 ** 2 - 26,
   'club-sandwich': 26 * 25 ** 2,
@@ -159,6 +160,13 @@ describe('odds', () => {
     expect(measured).toEqual(CLOSED_FORMS);
     expect(odds.allowed).toBe(ROLL_COUNT - blocked);
   }, 60_000);
+
+  it('let the one-roll jackpot for the name of the game be rolled', () => {
+    // The shipped counts leave out blocked rolls, so a count of one means the roll is allowed.
+    expect((odds.counts as Record<string, number>)['name-of-the-game']).toBe(1);
+    expect(ep('name-of-the-game')).toBe(ep('meet-the-maker'));
+    expect(badgeById('name-of-the-game')?.tier).toBe('mythic');
+  });
 
   it('give each badge round(100 / probability) EP', () => {
     const counts: Record<string, number> = odds.counts;

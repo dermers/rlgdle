@@ -36,7 +36,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['sos', ['XSOSX', 'HELPX'], ['SXOSX', 'HEPLX']],
     ['do-re-mi', ['XXDOX', 'SOLXX'], ['DXOXX']],
     ['road-trip', ['XXCAX', 'NYXXX'], ['CXAXX', 'DCXXX']],
-    ['house-special', ['XRNGX', 'RLGXX', 'XXDLE'], ['RXNGX', 'XGNRX']],
+    ['house-special', ['XRNGX', 'RLGXX', 'XXDLE', 'XXGDL', 'RLGDL'], ['RXNGX', 'XGNRX', 'XGLDX']],
     ['text-speak', ['XLOLX', 'ROFLX', 'XLMAO', 'WTFQQ'], ['XLXOL']],
     ['bird-watcher', ['XOWLX', 'XSWAN'], ['OXWLX']],
     ['gone-fishing', ['XCODX', 'XTUNA'], ['CXODX']],
@@ -179,6 +179,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
   jackpots: [
     ['opening-move', ['CRANE', 'SOARE'], ['CRANK']],
     ['meet-the-maker', ['SHAWN'], ['SHAWL', 'NWAHS']],
+    ['name-of-the-game', ['RLGDL'], ['RLGDX', 'LDGLR']],
     ['hello-there', ['HELLO'], ['HELLQ']],
     ['pure-luck', ['LUCKY'], ['LUCKS']],
     ['extra-cheese', ['PIZZA'], ['PIZZB']],

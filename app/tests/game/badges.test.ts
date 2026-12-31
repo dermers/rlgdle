@@ -42,6 +42,8 @@ describe('badge tiles and words', () => {
     ['CRANE', 'opening-move', [0, 1, 2, 3, 4], 'crane'],
     ['SHAWN', 'meet-the-maker', [0, 1, 2, 3, 4], 'shawn'],
     ['XRNGX', 'house-special', [1, 2, 3], undefined],
+    ['RLGDL', 'house-special', [0, 1, 2, 3, 4], undefined],
+    ['RLGDL', 'name-of-the-game', [0, 1, 2, 3, 4], 'rlgdl'],
     ['XCATX', 'petting-zoo', [1, 2, 3], 'cat'],
     ['XPEAR', 'snack-time', [1, 2, 3, 4], 'pear'],
     ['XHIXX', 'small-talk', [1, 2], 'hi'],

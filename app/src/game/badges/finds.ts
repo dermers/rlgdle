@@ -20,7 +20,7 @@ const FINDS: Row[] = [
   ['SOS', '🆘', 'Your roll contains SOS or HELP.', 'sos help rescue island bottle', 'rescue'],
   ['Do Re Mi', '🎵', 'Your roll contains a singing note, like DO, RE or MI.', 'do sing hills tune whistle', 'notes'],
   ['Road Trip', '🚗', 'Your roll contains a US state’s two-letter code, like CA or NY.', 'road trip map window detour', 'states'],
-  ['House Special', '🍽️', 'Your roll contains RLG, RNG or DLE.', 'house special chef secret recipe', 'houseSpecials'],
+  ['House Special', '🍽️', 'Your roll contains RLG, RNG, DLE or GDL.', 'house special chef secret recipe', 'houseSpecials'],
   ['Text Speak', '💬', 'Your roll contains some texting shorthand, like LOL, OMG or BRB.', 'text speak thumbs send typing', 'textSpeak'],
   ['Bird Watcher', '🦆', 'Your roll is hiding a bird, like OWL or DUCK.', 'bird watcher feather hush binoculars', 'birds'],
   ['Gone Fishing', '🎣', 'Your roll is hiding a fish or sea creature, like COD or CRAB.', 'gone fishing hook lake patience', 'seaLife'],

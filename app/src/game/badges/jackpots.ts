@@ -8,6 +8,7 @@ type Row = [name: string, emoji: string, rule: string, poem: string, list: keyof
 const JACKPOTS: Row[] = [
   ['Opening Move', '♟️', 'You rolled a favorite first guess from word games, like CRANE or ADIEU.', 'opening move pawn clever guess', 'openers'],
   ['Meet the Maker', '👋', 'You rolled SHAWN, who made RLGdl.', 'meet maker builder handmade howdy', 'makers'],
+  ['Name of the Game', '🎪', 'You rolled RLGDL, the name of the game.', 'name game title famous marquee', 'gameName'],
   ['Hello There', '🙋', 'You rolled HELLO.', 'hello there friend beaming wave', 'hello'],
   ['Pure Luck', '🤞', 'You rolled LUCKY.', 'pure luck wish horseshoe chance', 'lucky'],
   ['Extra Cheese', '🍕', 'You rolled PIZZA.', 'extra cheese slice melted delivery', 'pizza'],
