@@ -3703,7 +3703,6 @@ lampa
 lampe
 lanca
 lance
-land
 lande
 lange
 lapa
@@ -4086,7 +4085,6 @@ lysee
 lyser
 lyses
 lysez
-mach
 macha
 mache
 macho
@@ -4231,7 +4229,6 @@ mela
 melai
 melas
 melat
-melba
 mele
 melee
 meler
@@ -4677,8 +4674,6 @@ noble
 noce
 noces
 nocif
-noel
-noels
 noeud
 noie
 noies
@@ -4898,7 +4893,6 @@ orin
 orins
 orle
 orles
-orlon
 orme
 ormes
 orna
@@ -6038,7 +6032,6 @@ ronde
 rondi
 rondo
 ronds
-roneo
 ronge
 roqua
 roque
@@ -6429,8 +6422,6 @@ situe
 sium
 siums
 sixte
-skai
-skais
 skate
 skia
 skiai
@@ -7284,8 +7275,6 @@ vecu
 vecue
 vecus
 vecut
-veda
-vedas
 veina
 veine
 vela
@@ -7342,7 +7331,6 @@ verts
 vertu
 verve
 vesce
-vespa
 vessa
 vesse
 veste

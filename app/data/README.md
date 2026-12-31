@@ -22,10 +22,10 @@ The ROT13 files are encoded so that nobody reads them by accident.
 |---|---|---|
 | `es.txt` | [lorenbrichter/Words](https://github.com/lorenbrichter/Words), `Words/es.txt` | CC0 |
 | `fr.txt` | [lorenbrichter/Words](https://github.com/lorenbrichter/Words), `Words/fr.txt` | CC0 |
-| `pt.txt` | [fserb/pt-br](https://github.com/fserb/pt-br), `lexico` and `conjugações`, Brazilian spelling. Capitalized entries are names, so they are left out | MIT |
+| `pt.txt` | [fserb/pt-br](https://github.com/fserb/pt-br), `lexico` and `conjugações`, Brazilian spelling | MIT |
 | `de.txt` | [enz/german-wordlist](https://github.com/enz/german-wordlist), `words` | CC0 |
 
-Plain letters match the tiles: é becomes e, ñ becomes n, ü becomes u, ß becomes ss and œ becomes oe (`scripts/fold.ts`).
+Capitalized entries are names, so they are left out, except in German, where they are nouns. Plain letters match the tiles: é becomes e, ñ becomes n, ü becomes u, ß becomes ss and œ becomes oe (`scripts/fold.ts`).
 
 | To | Run in `app/` |
 |---|---|
@@ -34,7 +34,7 @@ Plain letters match the tiles: é becomes e, ñ becomes n, ü becomes u, ß beco
 
 ## Changing the lists
 
-Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.txt` or `ordinary.txt`, run both scripts. `prepare-words.ts` builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
+Edit only the ROT13 files and `ordinary.txt`. After a change to `blocked.rot13.txt`, `excluded.rot13.txt` or `ordinary.txt`, run both scripts. `prepare-words.ts` builds `words.txt` and `everyday.txt`, so changes made to them by hand are lost.
 
 | To | Run in `app/`, then `npm run data` |
 |---|---|

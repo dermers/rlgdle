@@ -30,7 +30,7 @@ const isAllowed = createWordFilter(
 );
 
 const readWords = (path: string) => readFileSync(path, 'utf8').split(/\s+/).filter(Boolean);
-/** Capitalized Portuguese entries are names. German keeps its capitals, which mark nouns. */
+/** Capitalized entries are names, except in German, where they are nouns. */
 const isLowercase = (word: string) => word === word.toLowerCase();
 
 function readOriginalLists([es, fr, lexicon, conjugations, german]: [
@@ -40,12 +40,10 @@ function readOriginalLists([es, fr, lexicon, conjugations, german]: [
   string,
   string,
 ]): Lists {
-  // The conjugations file is not one word per line, so take every run of letters in it.
-  const verbForms = readFileSync(conjugations, 'utf8').match(/\p{L}+/gu) ?? [];
   return {
-    es: readWords(es),
-    fr: readWords(fr),
-    pt: [...readWords(lexicon), ...verbForms].filter(isLowercase),
+    es: readWords(es).filter(isLowercase),
+    fr: readWords(fr).filter(isLowercase),
+    pt: [...readWords(lexicon), ...readWords(conjugations)].filter(isLowercase),
     de: readWords(german),
   };
 }
