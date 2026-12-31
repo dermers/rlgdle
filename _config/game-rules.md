@@ -16,6 +16,7 @@ Rules that hold across features. Exact values live in code and data, listed at t
 - The only exception is an ordinary five-letter word on the hand-checked list in `app/data/ordinary.txt`, like SPICE. It must be the whole roll, and the reveal never shows the blocked part by itself.
 - Excluded words may appear as letters but never count as words, corrections or poem words. They cover sexual violence, explicit sexual and anatomical words, and words that are only offensive in some uses. Ordinary swearing stays in.
 - When a term is blocked, its short forms and alternate spellings are blocked too.
+- A slur with an innocent second meaning is blocked anyway.
 - No other word, poem word or badge name may contain a blocked term.
 - Lists stay ROT13 in the repo. The site ships blocked terms only as numbers. Never print decoded entries in code, tests, logs, commits or reports.
 
@@ -27,7 +28,6 @@ Rules that hold across features. Exact values live in code and data, listed at t
 - Every matching badge is awarded, overlaps included, unless its rule says otherwise.
 - Badges that name a word made only from the roll's own letters (Scrambled, Best Play, Leapfrog) are not suggestions. They name what was rolled.
 - Language badges are a group of their own, outside Words.
-- A slur with an innocent second meaning is blocked anyway.
 - Closer to a word is worth more. Real Word, Typo and Autocorrect never overlap. Real Word is worth more than any other badge in the Words group, and more than Typo, Fat Finger and Swapped together.
 - A change is adding, removing or replacing a letter, or swapping two side-by-side letters. One roll never suggests two different words that are one change away.
 - Hidden words are side by side and read left to right. Only Backwords reads the other way.
