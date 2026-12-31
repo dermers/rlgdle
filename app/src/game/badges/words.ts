@@ -204,7 +204,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Near Miss',
     emoji: '🎯',
-    rule: 'No word of four letters or more, but four in a row are one change from a common one.',
+    rule: 'No English word of four letters or more, but four in a row are one change from a common one.',
     poem: 'near miss arrow barely whoosh',
     test: (roll) =>
       !roll.isWord && roll.wordStarts[4].length === 0 && nearMissStart(roll) !== undefined,

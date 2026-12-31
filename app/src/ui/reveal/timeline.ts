@@ -25,7 +25,7 @@ export interface RevealPlan {
   patterns: number;
   /** Letters in the longest hidden word, or 0 when there is none of three or more. */
   wordLength: number;
-  /** The best badge is Epic or higher. */
+  /** Pause before the best badge. */
   bigFinish: boolean;
   longLastSpin: boolean;
 }

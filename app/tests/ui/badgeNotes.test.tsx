@@ -20,8 +20,10 @@ function notesFor(letters: string): string[] {
 it.each([
   ['ARZBE', 'Best Play: Your best play is ZEBRA, for 16 points.'],
   ['GDKKN', 'Wrong Number: On an old phone, that’s HELLO.'],
-  ['BQQMF', 'Secret Decoder: Shifted 1 step, it’s APPLE.'],
-  ['CRRNG', 'Secret Decoder: Shifted 2 steps, it’s APPLE.'],
+  ['BQQMF', 'Secret Decoder: Shifted 1 step back, it’s APPLE.'],
+  ['GDKKN', 'Secret Decoder: Shifted 1 step forward, it’s HELLO.'],
+  ['NCCYR', 'Secret Decoder: Shifted 13 steps, it’s APPLE.'],
+  ['CRRNG', 'Secret Decoder: Shifted 2 steps back, it’s APPLE.'],
   ['CXAXT', 'Stepping Stones: Every other letter spells CAT.'],
   ['HOLAX', 'Por Favor: You found HOLA.'],
   ['FUEGO', 'Fiesta: You found FUEGO.'],
@@ -69,13 +71,12 @@ it('marks a word from another language, so that a screen reader can say it', () 
   expect(strong('ARZBE', 'best-play')).toBe('<strong>');
 });
 
-/** Letters left standing together by a card: the lit ones, the dimmed ones, and the lit ones read out in a row. */
+/** Letters left standing together by a card, lit or dimmed, with and without the gaps between them. */
 function lettersPickedOut(letters: string, badge: EarnedBadge): string[] {
   const html = renderToStaticMarkup(<BadgeCard badge={badge} letters={letters} isNew={false} />);
   const states = [...html.matchAll(/class="tile"([^>]*)>/g)].map(([, attributes]) => attributes!.includes('dim'));
   const where = (dim: boolean) => states.flatMap((state, i) => (state === dim ? [i] : []));
-  const lit = where(false);
-  return [...litPieces(letters, lit), ...litPieces(letters, where(true)), lit.map((i) => letters[i]).join('')];
+  return [where(false), where(true)].flatMap((tiles) => [...litPieces(letters, tiles), tiles.map((i) => letters[i]).join('')]);
 }
 
 it('never lights letters that make a blocked term once the dim ones are skipped', () => {

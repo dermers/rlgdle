@@ -213,7 +213,7 @@ export const THEME_BADGES = defineBadges('themes', [
   {
     name: 'Bored in Math',
     emoji: '🥱',
-    rule: 'Every letter can be typed on a calculator held upside down.',
+    rule: 'Every letter shows up on a calculator turned upside down.',
     poem: 'bored math calculator giggle desk',
     // The digits 0 to 9, read the other way up.
     ...onlyFrom('BEGHILOSZ'),

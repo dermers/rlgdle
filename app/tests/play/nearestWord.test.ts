@@ -21,6 +21,23 @@ it('names the word from Swapped, then Fat Finger, then Typo', () => {
   expect(near(['typo', 'c'], ['fat-finger', 'b']).screen).toBe('One change from B.');
 });
 
+it('gives Crickets the headline', () => {
+  expect(near(['crickets'], ['all-different'])).toEqual({ screen: 'Nothing but crickets.', share: 'Nothing but crickets' });
+});
+
+it('names a decoded word before two changes, and a dialed one last', () => {
+  expect(near(['autocorrect', 'picks'], ['wrong-number', 'hello'], ['secret-decoder', 'apple'])).toEqual({
+    screen: 'Shift every letter and you get APPLE.',
+    share: 'Shifts into APPLE',
+  });
+  expect(near(['wrong-number', 'hello'], ['autocorrect', 'picks']).screen).toBe('Two changes from PICKS.');
+  expect(near(['wrong-number', 'hello'])).toEqual({
+    screen: 'On an old phone, it dials the same as HELLO.',
+    share: 'Dials the same as HELLO',
+  });
+  expect(near(['wrong-number']).screen).toBe('Pure alphabet soup.');
+});
+
 it('offers a shuffle before two changes', () => {
   expect(near(['autocorrect', 'chats'], ['scrambled', 'chant'])).toEqual({
     screen: 'Shuffle it and you get CHANT.',

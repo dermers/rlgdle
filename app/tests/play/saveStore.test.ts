@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { createLocalSaveStore } from '../../src/play/saveStore';
 import { DayOverError } from '../../src/play/types';
-import { FakeStorage, earned, fakeLocks, record } from './helpers';
+import { BLOCKED_SINCE, FakeStorage, earned, fakeLocks, record } from './helpers';
 
 vi.mock('../../src/game', async () => (await import('./helpers')).fakeGame());
 
@@ -41,6 +41,16 @@ describe('load and commitRoll', () => {
     const store = createLocalSaveStore(storage);
     expect(await store.load()).toEqual({ schema: 1, rolls });
     expect(store.recovered).toBe(false);
+    expect(storage.getItem(KEY)).toBe(raw);
+  });
+
+  it('hides a word blocked since a roll was saved, and leaves the stored save alone', async () => {
+    const badges = [earned('typo', 5, BLOCKED_SINCE)];
+    const raw = JSON.stringify({ schema: 1, rolls: [record('2026-12-30', { badges, words: [BLOCKED_SINCE, 'queen'] })] });
+    put(raw);
+    const { rolls } = await createLocalSaveStore(storage).load();
+    expect(rolls[0]!.words).toEqual(['queen']);
+    expect(rolls[0]!.badges).toEqual([earned('typo', 5)]);
     expect(storage.getItem(KEY)).toBe(raw);
   });
 

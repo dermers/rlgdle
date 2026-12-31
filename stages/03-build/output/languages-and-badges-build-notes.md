@@ -38,6 +38,7 @@ CI has not run, because nothing has been pushed.
 
 ## Open concerns
 
-- The notes, headline and share text (task 9) and this last task still need their review.
+The review changed the word lists, odds, two badge names and some text after this was written. See the [review record](../../04-review/output/languages-and-badges-review.md) for the final numbers.
+
 - Agents, not native speakers, sorted the offensive words. The terms they were unsure of are in `../../04-review/references/`.
 - Not tried on a real phone, in real Safari or with a real screen reader.

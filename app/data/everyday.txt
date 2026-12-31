@@ -4368,7 +4368,6 @@ humped	35
 humps	35
 hums	35
 hunch	35
-hunks	35
 hunts	20
 hurdle	35
 hurl	35
