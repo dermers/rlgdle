@@ -1,30 +1,43 @@
-import { badgeById, containsBlocked, letterValues, type EarnedBadge } from '../../game';
-import { formatNumber, nameFromId } from '../format';
+import { badgeById, containsBlocked, letterValues, shiftSteps, wordPoints, type EarnedBadge } from '../../game';
+import { formatNumber, nameFromId, plural } from '../format';
 import { litPieces } from '../result';
 import { badgeTier } from '../tiers';
 import { TierChip } from './TierChip';
 import { TileRow } from './Tile';
 
+/** The text on either side of the word a badge found. Some depend on the roll and the word. */
+type Wording = (word: string, letters: string) => readonly [before: string, after: string];
+
+const didYouMean: Wording = () => ['Did you mean', '?'];
+const youFound: Wording = () => ['You found', '.'];
+
 /** What to say about the word a badge found. Other badges light its letters instead. */
-const WORD_NOTES: Record<string, readonly [before: string, after: string]> = {
-  typo: ['Did you mean', '?'],
-  autocorrect: ['Did you mean', '?'],
-  'fat-finger': ['Did you mean', '?'],
-  swapped: ['Did you mean', '?'],
-  'near-miss': ['Four of your letters are close to', '.'],
-  backwords: ['You found', ', right to left.'],
-  scrambled: ['Shuffled, it’s', '.'],
+const WORD_NOTES: Record<string, Wording> = {
+  typo: didYouMean,
+  autocorrect: didYouMean,
+  'fat-finger': didYouMean,
+  swapped: didYouMean,
+  'near-miss': () => ['Four of your letters are close to', '.'],
+  backwords: () => ['You found', ', right to left.'],
+  scrambled: () => ['Shuffled, it’s', '.'],
+  'best-play': (word) => ['Your best play is', `, for ${wordPoints(word)} points.`],
+  'wrong-number': () => ['On an old phone, that’s', '.'],
+  'secret-decoder': (word, letters) => [`Shifted ${plural(shiftSteps(letters, word), 'step')}, it’s`, '.'],
+  leapfrog: () => ['Every other letter spells', '.'],
 };
 
 function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
-  if (badgeById(id)?.group === 'finds') {
+  const group = badgeById(id)?.group;
+  if (group === 'finds') {
     const pieces = word ? [word.toUpperCase()] : litPieces(letters, tiles);
     // State codes can overlap, like MI and IN in MIN, which the lit tiles show better than a sentence.
     if (id === 'road-trip' && pieces.some((piece) => piece.length > 2)) return undefined;
     return { before: 'You found', word: pieces.join(' and '), after: '.' };
   }
-  const note = WORD_NOTES[id];
-  return note && word ? { before: note[0], word: word.toUpperCase(), after: note[1] } : undefined;
+  const wording = group === 'languages' ? youFound : WORD_NOTES[id];
+  if (!wording || !word) return undefined;
+  const [before, after] = wording(word, letters);
+  return { before, word: word.toUpperCase(), after };
 }
 
 /** Lights the whole roll when the badge's own tiles would pick a blocked term out of a word like SPICE. */

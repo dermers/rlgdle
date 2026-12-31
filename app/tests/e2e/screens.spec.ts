@@ -75,6 +75,23 @@ test('nothing is cut off or scrolls sideways at 320 px', async ({ page, host }) 
   });
 });
 
+test('the longest headline about other languages fits at 320 px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto('./');
+  // No roll spells a word in more languages than this one does.
+  await roll(page, 'MORDE');
+  await expect(page.getByText('You spelled MORDE, in Spanish, French, Portuguese and German.')).toBeVisible();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  expect(await page.evaluate(findCutOffText)).toEqual([]);
+});
+
+test('the about page says which other languages count', async ({ page }) => {
+  await page.goto('./#/about');
+  await expect(page.getByRole('main')).toContainText(
+    'Spanish, French, Portuguese and German words count too. Leave out the accents.',
+  );
+});
+
 /** The page clips its sides, so its own width can't show that something is cut off. Runs in the page. */
 function findCutOffText(): string[] {
   const scrollsSideways = (element: Element | null): boolean =>
