@@ -35,7 +35,8 @@ describe('Crickets', () => {
       if (earned.includes('crickets')) crickets++;
     }
     expect(crickets).toBeGreaterThan(0);
-  }, 60_000);
+    // About a minute on GitHub's machines, so this leaves room for a slow one.
+  }, 180_000);
 
   it('comes last in its group, and makes a dull roll Legendary', () => {
     expect(BADGES.filter(({ group }) => group === 'themes').at(-1)?.id).toBe('crickets');
