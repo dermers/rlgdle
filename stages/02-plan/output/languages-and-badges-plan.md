@@ -35,6 +35,24 @@
 
 A reviewer who didn't write it reads each task before it is merged.
 
+## Agents
+
+The owner asked for lighter models where they are enough. About 27 runs.
+
+| Work | Model | Runs |
+|---|---|---|
+| Task 1 | Haiku. The coordinator reviews it | 1 |
+| Tasks 2, 4, 5, 6, 7, 9, 10 | Sonnet | 7 |
+| Task 8 | Opus | 1 |
+| Task 3, first pass | Sonnet, one per language | 4 |
+| Task 3, second pass | Opus, two languages each | 2 |
+| Task 3, check of `ordinary.txt` | Sonnet | 1 |
+| Task reviews | Sonnet: tasks 2, 4, 5 and 6 together; task 7; tasks 9 and 10. Opus: task 8 | 4 |
+| Adversarial review | Opus: slurs in all four languages. Sonnet: odds, saves, screens | 4 |
+| Collaborative review | Sonnet: game feel, copy, code clarity | 3 |
+
+The coordinator merges and does the merging step of Task 3.
+
 ## Review Focus
 
 1. A roll spells a word in several languages: every language is named and the line fits at 320 px. (Task 9)
@@ -82,7 +100,7 @@ A reviewer who didn't write it reads each task before it is merged.
 **Consumes:** Task 2's lists and script.
 
 - [ ] A script in the scratchpad builds one ROT13 candidate file per language: every folded entry of 3 to 5 letters from the downloaded offensive-word lists for that language, marked with whether it is a word in the language list or in English, and how many familiar English words contain it.
-- [ ] Eight fresh reviewers, two per language, working apart. Each labels every line `slur`, `sexual` or `ok` by line number, and adds missing short forms and respellings in ROT13. No reviewer sees another's file.
+- [ ] Two fresh passes per language, working apart: one Sonnet reviewer per language, then two Opus reviewers with two languages each. Each labels every line `slur`, `sexual` or `ok` by line number, and adds missing short forms and respellings in ROT13. No reviewer sees another's file.
 - [ ] Merge: the stricter label wins. `slur` goes to `blocked.rot13.txt`; `sexual` goes to `excluded-languages.rot13.txt`. Add the two short English terms named in `stages/04-review/output/rlgdle-review.md`.
 - [ ] **Stop and ask the owner** if a term makes an existing badge impossible to earn, or blocks one of the jackpot rolls.
 - [ ] Add innocent, familiar five-letter English words that now contain a blocked term to `ordinary.txt` by hand. Never a slur, its plural or a respelling. A second agent checks each one.
@@ -214,6 +232,6 @@ export function createLanguageWords(data: LanguageData): LanguageWords;
 
 ## After the build
 
-- **Stage 04:** adversarial reviewers, one area each: slurs in each language (four), odds recounted without the game's code, saves and rerolls, screens and accessibility. Then three collaborative reviewers (game feel, copy, code clarity) who answer each other. Record it in `stages/04-review/output/languages-and-badges-review.md`.
+- **Stage 04:** adversarial reviewers, one area each: slurs in all four languages, odds recounted without the game's code, saves and rerolls, screens and accessibility. Then three collaborative reviewers (game feel, copy, code clarity) who answer each other. Record it in `stages/04-review/output/languages-and-badges-review.md`.
 - **Checkpoint:** the owner sees the review record and says ship or hold.
 - **Stage 05:** merge, tag `v1.0.0` at `774d273` and `v1.1.0` at the release, deploy, and check the live site.
