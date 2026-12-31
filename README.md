@@ -34,7 +34,7 @@ Pushing to `main` runs the checks in GitHub Actions and then deploys to GitHub P
 
 The custom domain, rlgdl.com, is set under Settings, Pages too.
 
-A copy of the repo served from a project path, such as `https://<user>.github.io/<repo>/`, must change all of these, or its tests fail and it never deploys:
+A copy of the repo served from a project path, such as `https://<user>.github.io/<repo>/`, must change all of these. If the first three don't match, the tests fail and it never deploys:
 
 - `app/vite.config.ts`: `base` becomes `/<repo>/`.
 - `app/playwright.config.ts`: `url` ends in `/<repo>/`.

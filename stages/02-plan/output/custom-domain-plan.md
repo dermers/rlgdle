@@ -43,10 +43,10 @@ There is no separate design file: the request settles what to build. Decisions t
 
 1. Merge to `main`, which deploys the site with base `/`.
 2. Set the Pages custom domain to `rlgdl.com` right after the deployment, so the wrong path is live for as short a time as possible.
-3. Wait for the HTTPS certificate, then enforce HTTPS.
+3. Wait for the HTTPS certificate, which can take up to an hour, then enforce HTTPS. Don't announce the address before then: rolls made over `http://` stay behind.
 4. Check `https://rlgdl.com/`, its assets, one roll and a refresh, `http://` redirecting to `https://`, and the old address redirecting to the new one.
 
-To undo: clear the custom domain and revert the merge.
+To undo: clear the custom domain and revert the merge. Remove the DNS records too if the domain stays unused, so nobody else can claim it on GitHub. Browsers that visited during the move may keep following the old redirect, and rolls made at rlgdl.com stay there, so once the domain works, fix problems there instead of undoing.
 
 ## Review Focus
 
