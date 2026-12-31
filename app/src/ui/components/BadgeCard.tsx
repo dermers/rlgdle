@@ -50,14 +50,13 @@ function noteFor({ id, word, tiles }: EarnedBadge, letters: string) {
 }
 
 /**
- * Lights the whole roll when the badge's own tiles would leave a blocked term standing alone: lit, dimmed,
- * or as lit letters with a gap between them, which a screen reader reads in a row.
+ * Lights the whole roll when the badge's own tiles would leave a blocked term standing alone, lit or dimmed.
+ * Letters with a gap between them count too: a screen reader reads the lit ones in a row.
  */
 function tilesToLight({ tiles }: EarnedBadge, letters: string): number[] {
   const all = [...letters].map((_, i) => i);
   const dimmed = all.filter((i) => !tiles.includes(i));
-  const inARow = tiles.map((i) => letters[i]).join('');
-  const shown = [...litPieces(letters, tiles), ...litPieces(letters, dimmed), inARow];
+  const shown = [tiles, dimmed].flatMap((some) => [...litPieces(letters, some), some.map((i) => letters[i]).join('')]);
   return shown.some(containsBlocked) ? all : tiles;
 }
 

@@ -29,6 +29,11 @@ it('leaves it out of the words and the poem', () => {
   expect(roll.poem.join(' ') === 'moon , queen .').toBe(true);
 });
 
+it('leaves a longer word out of the poem if a badge of the same roll named it', () => {
+  const long = `${term}s`.padEnd(6, 's');
+  expect(shown({ badges: [earned('typo', 5, long)], poem: ['moon', long] }).poem.length).toBe(1);
+});
+
 it('keeps ordinary words and longer poem words that only contain one', () => {
   const poem = [ordinary[0]!, `${term}xyz`];
   expect(shown({ poem }).poem.length).toBe(2);
