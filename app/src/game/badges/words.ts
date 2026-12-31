@@ -115,7 +115,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Scrambled',
     emoji: '🍳',
-    rule: 'Not a word, but you can shuffle the letters into one.',
+    rule: 'Not an English word, but you can shuffle the letters into one.',
     poem: 'scrambled eggs breakfast tumble whisk',
     test: (roll) => !roll.isWord && roll.dictionary.hasAnagram(roll.letters),
     word: (roll) => roll.dictionary.anagram(roll.letters),
@@ -166,7 +166,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Typo',
     emoji: '✏️',
-    rule: 'Not a word, but one change away from a common word.',
+    rule: 'Not an English word, but one change away from a common word.',
     poem: 'typo oops almost pencil wobble',
     ...correction('typo'),
     word: typoWord,
@@ -174,7 +174,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Autocorrect',
     emoji: '🤖',
-    rule: 'Not a word, but two changes away from a common word.',
+    rule: 'Not an English word, but two changes away from a common word.',
     poem: 'autocorrect robot meant politely ducking',
     ...correction('autocorrect'),
     test: (roll) =>
@@ -185,7 +185,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Fat Finger',
     emoji: '🌭',
-    rule: 'Not a word, but change one letter to the key next door and you get a common one.',
+    rule: 'Not an English word, but change one letter to the key next door and you get a common one.',
     poem: 'fat finger sausage clumsy poke',
     ...correction('fat-finger'),
     // Swapped names the word when a roll earns both.
@@ -196,7 +196,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Swapped',
     emoji: '🔀',
-    rule: 'Not a word, but swap two side-by-side letters and you get a common one.',
+    rule: 'Not an English word, but swap two side-by-side letters and you get a common one.',
     poem: 'swapped hats twins trade sneaky',
     ...correction('swapped'),
     tiles: wrongTiles('swapped'),
@@ -288,7 +288,7 @@ export const WORD_BADGES = defineBadges('words', [
   {
     name: 'Secret Decoder',
     emoji: '🔑',
-    rule: 'Not a word, but move every letter the same number of steps along the alphabet and you get a common one.',
+    rule: 'Not an English word, but move every letter the same number of steps along the alphabet and you get a common one.',
     poem: 'secret decoder cipher spy whisper',
     test: (roll) => !roll.isWord && roll.dictionary.lookalikes.shifted(roll.letters).length > 0,
     word: (roll) =>

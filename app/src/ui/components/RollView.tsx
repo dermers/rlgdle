@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { badgeById, BADGES, type EarnedBadge } from '../../game';
-import { badgesFound, isNewBadge, lifetimeEp, nearestWord, poemText, type RollRecord, type Save } from '../../play';
+import { badgesFound, isNewBadge, lifetimeEp, nearestWord, type NearestWord, poemText, type RollRecord, type Save } from '../../play';
 import { handOffFocus } from '../focus';
 import { formatDay, formatNumber, plural } from '../format';
 import { bestLine, collectionLine, scrapLine, splitBadges, teaserWords, wordMoment } from '../result';
@@ -27,6 +27,19 @@ interface RollViewProps {
   /** The day has moved on while this roll was on screen. */
   expired: boolean;
   notify: (message: string) => void;
+}
+
+/** Marks a word from another language, so that a screen reader can say it. */
+function Headline({ screen, foreign }: NearestWord) {
+  if (!foreign) return screen;
+  const [before, after] = screen.split(foreign.word);
+  return (
+    <>
+      {before}
+      <span lang={foreign.language}>{foreign.word}</span>
+      {after}
+    </>
+  );
 }
 
 /** A roll, either while it is being revealed or once it is finished. The layout is the same for both. */
@@ -101,7 +114,9 @@ export function RollView({ game, record, expired, notify }: RollViewProps) {
           <CountUp value={[...paid, ...landed].reduce((sum, badge) => sum + badge.ep, 0)} /> <small>EP</small>
         </p>
         <div className="nearest reserved">
-          <p>{nearestWord(record).screen}</p>
+          <p>
+            <Headline {...nearestWord(record)} />
+          </p>
           {record.tier === 'scrap' && <p>{scrapLine(record.day)}</p>}
         </div>
       </div>

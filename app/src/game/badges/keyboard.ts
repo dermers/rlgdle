@@ -142,7 +142,7 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
   {
     name: 'Wrong Number',
     emoji: '☎️',
-    rule: 'Not a word, but on an old phone it dials the same number as a common one.',
+    rule: 'Not an English word, but on an old phone it dials the same number as a common one.',
     poem: 'wrong number dial oops stranger',
     test: (roll) => !roll.isWord && roll.dictionary.lookalikes.sameNumber(roll.letters).length > 0,
     word: (roll) =>

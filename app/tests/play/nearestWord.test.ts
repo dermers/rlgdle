@@ -36,14 +36,15 @@ it('admits it when nothing is close, whatever else the roll earned', () => {
 });
 
 it.each([
-  ['fiesta', 'Spanish'],
-  ['magnifique', 'French'],
-  ['maravilha', 'Portuguese'],
-  ['sehr-gut', 'German'],
-])('says which language the word is in for %s', (id, language) => {
+  ['fiesta', 'Spanish', 'es'],
+  ['magnifique', 'French', 'fr'],
+  ['maravilha', 'Portuguese', 'pt'],
+  ['sehr-gut', 'German', 'de'],
+])('says which language the word is in for %s', (id, language, code) => {
   expect(near([id, 'fuego'])).toEqual({
     screen: `You spelled FUEGO, in ${language}.`,
     share: `Spells a word in ${language}`,
+    foreign: { word: 'FUEGO', language: code },
   });
 });
 
