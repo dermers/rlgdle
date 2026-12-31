@@ -4,8 +4,8 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   base: '/',
   plugins: [react()],
-  // The changelog page shows the file at the top of the repo.
-  server: { fs: { allow: ['.', '../CHANGELOG.md'] } },
+  // The changelog page imports ../CHANGELOG.md?raw. Naming only that file fails once the tests are cached.
+  server: { fs: { allow: ['..'] } },
   test: {
     include: ['tests/{game,play,ui}/**/*.test.{ts,tsx}'],
   },
