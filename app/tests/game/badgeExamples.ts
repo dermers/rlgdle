@@ -182,6 +182,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['bored-in-math', ['HELLO', 'BEIGE'], ['HELPO']],
     ['lunch-order', ['TXLBX', 'JXBPX'], ['BXLXX']],
     ['old-macdonald', ['EIEIO'], ['EIEIA']],
+    ['crickets', ['OAVNB', 'XFIPU'], ['QUEEN', 'MCSLG', 'VGEUG']],
   ],
   values: [
     ['high-scorer', ['QFFAA'], ['QFBAA']],

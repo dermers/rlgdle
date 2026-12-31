@@ -2,8 +2,7 @@ import type { RollContext } from '../context';
 import { isLeftHand, neighborKeys, PHONE_KEY, rowOf, slideStep } from '../keyboard';
 import { encode, toNumbers } from '../letters';
 import { nameApart } from '../lookalikes';
-import { defineBadges, runStarts, tilesCovering } from './definition';
-import { typoWord } from './words';
+import { defineBadges, runStarts, tilesCovering, typoWord } from './definition';
 
 const allFromRow = (row: number) => ({
   test: ({ letters }: RollContext) => letters.every((letter) => rowOf(letter) === row),

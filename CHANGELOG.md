@@ -2,6 +2,23 @@
 
 All notable changes to RLGdl are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/).
 
+## [1.1.0] - 2026-12-31
+
+### Added
+
+- Words in Spanish, French, Portuguese and German. A new Languages group has two badges for each: 🌮 Por Favor and 🪅 Fiesta, 🥐 Ooh La La and 🧀 Magnifique, 🏖️ Bom Dia and 🦜 Maravilha, 🥨 Wunderbar and 🏰 Sehr Gut.
+- A roll that spells a five-letter word in another language says so in its headline and share text.
+- 🅰️ Best Play, for the best Scrabble word your letters can make, and 🦗 Crickets, for a roll with nothing much else to show.
+- Keyboard layouts: ⌨️ QWERTY, 🗼 AZERTY, 🧑‍💻 Colemak and 🎻 Dvorak, each with a mixed-up version: 🥛 Spilled QWERTY, 🍷 Spilled AZERTY, 🧃 Spilled Colemak and 🫗 Spilled Dvorak.
+- And more: 🐸 Leapfrog, 🔑 Secret Decoder, 🐍 Snake, ☎️ Wrong Number, 🥱 Bored in Math, 🥓 Lunch Order and 🚜 Old MacDonald. That makes 218 badges.
+- This changelog.
+
+### Changed
+
+- More offensive terms can never be rolled.
+- A few poem words were swapped for others.
+- Ruleset 3. Rolls you already have stay as they were.
+
 ## [1.0.0] - 2026-12-31
 
 ### Initial release

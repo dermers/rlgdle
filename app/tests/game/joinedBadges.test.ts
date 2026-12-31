@@ -57,7 +57,7 @@ describe('language badges', () => {
 describe('look-alike badges', () => {
   it('never suggest two different words that are one change away', () => {
     const random = seededRandom(9);
-    const suggesting = ['typo', 'wrong-number', 'secret-decoder'];
+    const suggesting = ['typo', 'swapped', 'fat-finger', 'wrong-number', 'secret-decoder'];
     const sameKey = (letter: number) =>
       PHONE_KEY.flatMap((key, other) => (key === PHONE_KEY[letter] ? [other] : []));
     let together = 0;

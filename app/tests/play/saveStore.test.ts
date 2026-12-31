@@ -31,6 +31,19 @@ describe('load and commitRoll', () => {
     expect(store.recovered).toBe(false);
   });
 
+  it('loads rolls saved under rulesets 1 and 2 unchanged', async () => {
+    const rolls = [
+      record('2026-12-29', { rulesetVersion: 1 }),
+      record('2026-12-30', { rulesetVersion: 2, badges: [earned('typo', 5, 'queen')], poem: ['queen'] }),
+    ];
+    const raw = JSON.stringify({ schema: 1, rolls });
+    put(raw);
+    const store = createLocalSaveStore(storage);
+    expect(await store.load()).toEqual({ schema: 1, rolls });
+    expect(store.recovered).toBe(false);
+    expect(storage.getItem(KEY)).toBe(raw);
+  });
+
   it.each(['2026-12-30', '2026-12-29'])('never replaces or goes behind a kept roll (%s)', async (day) => {
     const store = createLocalSaveStore(storage);
     await store.commitRoll(record('2026-12-30'));

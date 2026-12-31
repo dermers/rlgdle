@@ -1,8 +1,7 @@
 import type { RollContext } from '../context';
 import type { Language } from '../languages';
 import { encode } from '../letters';
-import { defineBadges, tilesFrom } from './definition';
-import { textAt } from './words';
+import { defineBadges, textAt, tilesFrom } from './definition';
 
 /** For each length, where a word could start, left to right. */
 const STARTS = { 4: [0, 1], 5: [0] } as const;

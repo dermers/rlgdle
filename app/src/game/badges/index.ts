@@ -1,3 +1,4 @@
+import { createCrickets } from './crickets';
 import type { BadgeDefinition } from './definition';
 import { FIND_BADGES } from './finds';
 import { JACKPOT_BADGES } from './jackpots';
@@ -23,6 +24,7 @@ export const CATALOG: readonly BadgeDefinition[] = [
   ...VOWEL_BADGES,
   ...KEYBOARD_BADGES,
   ...THEME_BADGES,
+  ...createCrickets(() => CATALOG),
   ...VALUE_BADGES,
   ...LETTER_BADGES,
   ...JACKPOT_BADGES,

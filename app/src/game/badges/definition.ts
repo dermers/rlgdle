@@ -1,5 +1,5 @@
 import type { RollContext, WordLength } from '../context';
-import { toNumbers } from '../letters';
+import { decode, encode, toNumbers } from '../letters';
 import type { BadgeInfo } from '../types';
 
 export interface BadgeDefinition
@@ -79,3 +79,12 @@ export function runStarts(steps: readonly number[], length: number): number[] {
 /** The first word of this length in the roll, reading left to right. */
 export const firstWordStart = (roll: RollContext, length: WordLength) =>
   roll.wordStarts[length][0]!;
+
+export const textAt = (roll: RollContext, start: number, length: number) =>
+  decode(encode(roll.letters, start, length), length).toLowerCase();
+
+/** The word Typo names: the same as the badge for that kind of mistake, so a roll never suggests two. */
+export const typoWord = ({ corrections, code }: RollContext) =>
+  corrections.find('swapped', code) ??
+  corrections.find('fat-finger', code) ??
+  corrections.find('typo', code);

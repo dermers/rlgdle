@@ -16,7 +16,7 @@ export type * from './types';
 export { secureRandom, shiftSteps, wordPoints };
 
 /** Raise this whenever a released rule, badge or word list changes. Saved rolls record it. */
-export const RULESET_VERSION = 2;
+export const RULESET_VERSION = 3;
 
 export const BADGES: readonly BadgeInfo[] = CATALOG.map((badge) => describeBadge(badge, odds));
 

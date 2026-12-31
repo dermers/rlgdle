@@ -2,11 +2,16 @@ import type { RollContext, WordLength } from '../context';
 import type { CorrectionKind } from '../corrections';
 import { decode, encode, stringKey, toNumbers } from '../letters';
 import { nameApart } from '../lookalikes';
-import { defineBadges, firstWordStart, tilesCovering, tilesFrom, tilesWhere } from './definition';
+import {
+  defineBadges,
+  firstWordStart,
+  textAt,
+  tilesCovering,
+  tilesFrom,
+  tilesWhere,
+  typoWord,
+} from './definition';
 import { findLetters } from './finder';
-
-export const textAt = (roll: RollContext, start: number, length: number) =>
-  decode(encode(roll.letters, start, length), length).toLowerCase();
 
 const reversed = (roll: RollContext) => [...roll.letters].reverse();
 
@@ -38,12 +43,6 @@ const correction = (kind: CorrectionKind) => ({
   test: (roll: RollContext) => !roll.isWord && roll.corrections.has(kind, roll.code),
   word: (roll: RollContext) => roll.corrections.find(kind, roll.code),
 });
-
-/** The word Typo names: the same as the badge for that kind of mistake, so a roll never suggests two. */
-export const typoWord = ({ corrections, code }: RollContext) =>
-  corrections.find('swapped', code) ??
-  corrections.find('fat-finger', code) ??
-  corrections.find('typo', code);
 
 /** The tiles that would have to change to make the word. */
 const wrongTiles = (kind: CorrectionKind) => (roll: RollContext) => {
