@@ -15,10 +15,11 @@ Put reviewed work on the live site and confirm it works there.
 
 1. Play the built site at desktop and phone sizes.
 2. Confirm the ruleset version is right for this change.
-3. Merge to `main` and push.
-4. Watch the checks and deployment in GitHub Actions.
-5. On the live site, roll once, refresh, and confirm the same roll is shown.
-6. Record what shipped, the commit and what was checked.
+3. Add the version to `CHANGELOG.md`, set the same version in `app/package.json`, and tag the released commit.
+4. Merge to `main` and push.
+5. Watch the checks and deployment in GitHub Actions.
+6. On the live site, roll once, refresh, and confirm the same roll is shown.
+7. Record what shipped, the commit and what was checked.
 
 Pages needs switching on only once, with GitHub Actions as its source.
 
@@ -32,6 +33,7 @@ Pages needs switching on only once, with GitHub Actions as its source.
 
 | Check | Pass Condition |
 |---|---|
+| Changelog | Has an entry for this version, matching `app/package.json` |
 | Actions | Checks and deployment succeeded |
 | Live site | Loads, rolls once and keeps the roll after a refresh |
 | Old saves | Earlier rolls in History show as they did before |

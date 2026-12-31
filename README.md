@@ -6,6 +6,8 @@ You get one roll of five letters a day (UTC). The roll earns badges for its patt
 
 It is front-end only. There are no accounts, and your rolls are saved on your own device.
 
+What has changed in each release is in [CHANGELOG.md](CHANGELOG.md).
+
 ## Run it
 
 You need Node 24 or later.
@@ -85,13 +87,14 @@ The repo uses the Interpretable Context Methodology: the folders describe the wo
 |---|---|
 | `CLAUDE.md` | Map and naming rules. Start here |
 | `CONTEXT.md` | Which task goes to which stage |
+| `CHANGELOG.md` | Release history |
 | `_config/` | Game rules, design system, voice, engineering rules |
 | `shared/` | Review protocol |
 | `stages/` | Design, plan, build, review, release. Each has instructions and outputs |
 | `app/src/game/` | Rules and scoring |
 | `app/src/play/` | Rolling, saves, poems, sharing |
 | `app/src/ui/` | Screens |
-| `app/data/` | Word lists |
+| `app/data/` | Word lists. Language lists are in `app/data/languages/` |
 | `.github/workflows/` | Checks and deployment |
 
 To add a feature, start at `CONTEXT.md` and follow the stages.
@@ -120,4 +123,7 @@ Fixing this needs a server. The site does not mention any of it.
 - [RNGdle](https://www.rngdle.com/) inspired the game. RLGdl is a separate project and uses none of its name, logo, wording or artwork.
 - Valid words come from [ENABLE](https://github.com/dolph/dictionary), which is public domain.
 - Familiar words come from [SCOWL](http://wordlist.aspell.net/) 2020.12.07. Its notice is in [app/data/SCOWL-COPYRIGHT.txt](app/data/SCOWL-COPYRIGHT.txt).
+- Spanish and French words come from [lorenbrichter/Words](https://github.com/lorenbrichter/Words), under CC0.
+- Portuguese words come from [fserb/pt-br](https://github.com/fserb/pt-br), under the MIT License. Its notice is kept beside the list in `app/data/languages/` and ships with the site.
+- German words come from [enz/german-wordlist](https://github.com/enz/german-wordlist), under CC0.
 - The code is under the [MIT License](LICENSE).
