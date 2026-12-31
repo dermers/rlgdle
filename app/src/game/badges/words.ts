@@ -1,10 +1,11 @@
 import type { RollContext, WordLength } from '../context';
 import type { CorrectionKind } from '../corrections';
 import { decode, encode, stringKey, toNumbers } from '../letters';
+import { nameApart } from '../lookalikes';
 import { defineBadges, firstWordStart, tilesCovering, tilesFrom, tilesWhere } from './definition';
 import { findLetters } from './finder';
 
-const textAt = (roll: RollContext, start: number, length: number) =>
+export const textAt = (roll: RollContext, start: number, length: number) =>
   decode(encode(roll.letters, start, length), length).toLowerCase();
 
 const reversed = (roll: RollContext) => [...roll.letters].reverse();
@@ -37,6 +38,12 @@ const correction = (kind: CorrectionKind) => ({
   test: (roll: RollContext) => !roll.isWord && roll.corrections.has(kind, roll.code),
   word: (roll: RollContext) => roll.corrections.find(kind, roll.code),
 });
+
+/** The word Typo names: the same as the badge for that kind of mistake, so a roll never suggests two. */
+export const typoWord = ({ corrections, code }: RollContext) =>
+  corrections.find('swapped', code) ??
+  corrections.find('fat-finger', code) ??
+  corrections.find('typo', code);
 
 /** The tiles that would have to change to make the word. */
 const wrongTiles = (kind: CorrectionKind) => (roll: RollContext) => {
@@ -75,9 +82,9 @@ const endsWith = (text: string) => {
   };
 };
 
-/** The first, middle and last letters. */
-const LEAPS = [0, 2, 4];
-const leapCode = ({ letters }: RollContext) => encode(LEAPS.map((tile) => letters[tile]!));
+/** The first, middle and last letters as one code. */
+const leapCode = ({ letters }: RollContext) =>
+  (letters[0]! * 26 + letters[2]!) * 26 + letters[4]!;
 
 /** First pairs of letters where the first one isn't pronounced, as in KNEE. */
 const SILENT_STARTS = new Set(['KN', 'GN', 'PS', 'PT', 'WR'].map((pair) => encode(toNumbers(pair))));
@@ -163,11 +170,7 @@ export const WORD_BADGES = defineBadges('words', [
     rule: 'Not a word, but one change away from a common word.',
     poem: 'typo oops almost pencil wobble',
     ...correction('typo'),
-    // The same word as the badge for that kind of mistake, so a roll never suggests two.
-    word: ({ corrections, code }) =>
-      corrections.find('swapped', code) ??
-      corrections.find('fat-finger', code) ??
-      corrections.find('typo', code),
+    word: typoWord,
   },
   {
     name: 'Autocorrect',
@@ -280,7 +283,16 @@ export const WORD_BADGES = defineBadges('words', [
     rule: 'Your first, middle and last letters spell a word.',
     poem: 'leapfrog hop lily pond ribbit',
     test: (roll) => roll.dictionary.isWord(leapCode(roll), 3),
-    tiles: () => LEAPS,
+    tiles: () => [0, 2, 4],
     word: (roll) => decode(leapCode(roll), 3).toLowerCase(),
+  },
+  {
+    name: 'Secret Decoder',
+    emoji: '🔑',
+    rule: 'Not a word, but move every letter the same number of steps along the alphabet and you get a common one.',
+    poem: 'secret decoder cipher spy whisper',
+    test: (roll) => !roll.isWord && roll.dictionary.lookalikes.shifted(roll.letters).length > 0,
+    word: (roll) =>
+      nameApart(roll.dictionary.lookalikes.shifted(roll.letters), roll.code, typoWord(roll)),
   },
 ]);

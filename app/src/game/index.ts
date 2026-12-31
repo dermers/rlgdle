@@ -6,12 +6,14 @@ import { createSearchCorrections } from './corrections';
 import { createDictionary } from './dictionary';
 import { createGuard, createRollGuard, drawLetters, secureRandom } from './guard';
 import { toNumbers } from './letters';
+import { shiftSteps } from './lookalikes';
 import { badgeTier, type Ranking } from './ranking';
 import { describeBadge, scoreWith, type Rules } from './score';
+import { wordPoints } from './scrabble';
 import type { BadgeInfo, ScoredRoll } from './types';
 
 export type * from './types';
-export { secureRandom };
+export { secureRandom, shiftSteps, wordPoints };
 
 /** Raise this whenever a released rule, badge or word list changes. Saved rolls record it. */
 export const RULESET_VERSION = 2;

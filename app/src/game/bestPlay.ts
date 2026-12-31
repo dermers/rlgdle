@@ -2,8 +2,8 @@ import { encode, ROLL_LENGTH, stringKey, toNumbers } from './letters';
 import { wordPoints } from './scrabble';
 
 export interface BestPlay {
-  word: string;
-  points: number;
+  readonly word: string;
+  readonly points: number;
 }
 
 /** The 26 ways to pick two or more of the tiles, each as ascending positions. */

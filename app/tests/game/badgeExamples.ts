@@ -28,6 +28,17 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['silent-partner', ['KNQWX', 'PSQWX', 'WRQWX'], ['QKNWX', 'NKQWX']],
     ['quiet-please', ['QSHWX'], ['QSXHW']],
     ['leapfrog', ['CXAXT'], ['CXXAT']],
+    ['secret-decoder', ['BQQMF', 'ZOOKD'], ['APPLE', 'BQQMG']],
+  ],
+  languages: [
+    ['por-favor', ['HOLAX', 'XHOLA'], ['HOXLA']],
+    ['fiesta', ['FUEGO'], ['HOLAX', 'FUEGX']],
+    ['ooh-la-la', ['AVECX', 'XAVEC'], ['AVXEC']],
+    ['magnifique', ['FLEUR'], ['AVECX', 'FLEUX']],
+    ['bom-dia', ['SUCOX', 'XSUCO'], ['SUXCO']],
+    ['maravilha', ['PRAIA'], ['SUCOX', 'PRAIX']],
+    ['wunderbar', ['BROTX', 'XBROT'], ['BRXOT']],
+    ['sehr-gut', ['BLUME', 'STADT'], ['BROTX', 'STADX']],
   ],
   finds: [
     ['petting-zoo', ['XCATX', 'GOATX', 'TIGER', 'XPONY'], ['CXATX', 'XOWLX', 'XBEEX', 'XCODX']],
@@ -142,6 +153,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['spilled-azerty', ['AZETR'], ['AZERT']],
     ['spilled-colemak', ['QWFGP'], ['QWFPG']],
     ['spilled-dvorak', ['PYFCG'], ['PYFGC']],
+    ['wrong-number', ['GDKKN'], ['HELLO', 'QXZJV']],
   ],
   themes: [
     ['roman', ['MDCLX'], ['MDCLA']],
@@ -184,6 +196,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['even-stevens', ['BDFHZ'], ['BDFHA']],
     ['odd-squad', ['ACEGY'], ['ACEGZ']],
     ['century-club', ['ZZZUA'], ['ZZZUB']],
+    ['best-play', ['ARZBE', 'ZTIQU'], ['ZIPLX', 'XQJOY', 'BXKDV']],
   ],
   jackpots: [
     ['opening-move', ['CRANE', 'SOARE'], ['CRANK']],

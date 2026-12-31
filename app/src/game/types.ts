@@ -4,6 +4,7 @@ export type Tier = 'scrap' | 'common' | 'uncommon' | 'rare' | 'epic' | 'legendar
 
 export type BadgeGroup =
   | 'words'
+  | 'languages'
   | 'finds'
   | 'matching'
   | 'order'

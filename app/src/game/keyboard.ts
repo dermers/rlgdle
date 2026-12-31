@@ -20,6 +20,11 @@ KEYBOARD_ROWS.forEach((keys, row) =>
 
 export const rowOf = (key: number) => ROW_OF[key]!;
 
+/** Which of the eight letter keys of an old phone each letter is on, from 0. */
+export const PHONE_KEY: readonly number[] = [
+  'ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ',
+].flatMap((letters, key) => [...letters].map(() => key));
+
 /** 1 if `to` is the next key to the right in the same row, -1 for the left, otherwise 0. */
 export function slideStep(from: number, to: number): number {
   if (ROW_OF[from] !== ROW_OF[to]) return 0;

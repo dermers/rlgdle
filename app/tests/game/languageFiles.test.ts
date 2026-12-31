@@ -4,6 +4,7 @@ import { readOrdinaryWords } from '../../scripts/dictionary-data';
 import { fold } from '../../scripts/fold';
 import { readRot13List } from '../../scripts/rot13';
 import { createWordFilter } from '../../scripts/word-filter';
+import { LANGUAGES } from '../../src/game/languages';
 import { blockedTerms, dataLines, excludedWords } from './support';
 
 describe('fold', () => {
@@ -18,7 +19,7 @@ describe('fold', () => {
   });
 });
 
-describe.each(['es', 'fr', 'pt', 'de'])('the %s word list', (code) => {
+describe.each(LANGUAGES)('the %s word list', (code) => {
   const words = dataLines(`languages/${code}.txt`);
   const excludedLanguages = readRot13List(
     join(import.meta.dirname, '../../data/excluded-languages.rot13.txt'),

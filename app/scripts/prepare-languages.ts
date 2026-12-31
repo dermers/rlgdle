@@ -10,13 +10,13 @@
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { LANGUAGES, type Language } from '../src/game/languages';
 import { readOrdinaryWords } from './dictionary-data';
 import { fold } from './fold';
 import { readRot13List } from './rot13';
 import { createWordFilter } from './word-filter';
 
-const LANGUAGES = ['es', 'fr', 'pt', 'de'] as const;
-type Lists = Record<(typeof LANGUAGES)[number], string[]>;
+type Lists = Record<Language, string[]>;
 
 const dataFolder = join(import.meta.dirname, '..', 'data');
 const listPath = (code: string) => join(dataFolder, 'languages', `${code}.txt`);

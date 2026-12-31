@@ -43,9 +43,9 @@ const { test: isFaceCards } = onlyFrom('AKQJT');
 
 const SANDWICHES = ['BLT', 'PBJ'].map(toNumbers);
 
-/** The sandwiches the roll has every letter for, in any order. */
-const sandwiches = ({ letters }: RollContext) =>
-  SANDWICHES.filter((order) => order.every((letter) => letters.includes(letter)));
+/** Whether the roll has every letter of the sandwich, in any order. */
+const canMake = ({ letters }: RollContext, sandwich: readonly number[]) =>
+  sandwich.every((letter) => letters.includes(letter));
 
 export const THEME_BADGES = defineBadges('themes', [
   {
@@ -223,9 +223,9 @@ export const THEME_BADGES = defineBadges('themes', [
     emoji: '🥓',
     rule: 'You have the letters for a BLT or a PBJ, in any order.',
     poem: 'lunch order crispy jelly napkin',
-    test: (roll) => sandwiches(roll).length > 0,
+    test: (roll) => SANDWICHES.some((sandwich) => canMake(roll, sandwich)),
     tiles: (roll) => {
-      const wanted = sandwiches(roll).flat();
+      const wanted = SANDWICHES.filter((sandwich) => canMake(roll, sandwich)).flat();
       return tilesWhere(roll, (letter) => wanted.includes(letter));
     },
   },

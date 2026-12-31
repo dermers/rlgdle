@@ -1,7 +1,9 @@
 import type { RollContext } from '../context';
-import { isLeftHand, neighborKeys, rowOf, slideStep } from '../keyboard';
+import { isLeftHand, neighborKeys, PHONE_KEY, rowOf, slideStep } from '../keyboard';
 import { encode, toNumbers } from '../letters';
+import { nameApart } from '../lookalikes';
 import { defineBadges, runStarts, tilesCovering } from './definition';
+import { typoWord } from './words';
 
 const allFromRow = (row: number) => ({
   test: ({ letters }: RollContext) => letters.every((letter) => rowOf(letter) === row),
@@ -16,12 +18,6 @@ function slideStarts({ letters }: RollContext, length: number): number[] {
 const keySlide = (length: number) => ({
   test: (roll: RollContext) => slideStarts(roll, length).length > 0,
   tiles: (roll: RollContext) => tilesCovering(slideStarts(roll, length), length),
-});
-
-/** Which phone key each letter is on. */
-const PHONE_KEY = new Array<number>(26);
-['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'].forEach((letters, key) => {
-  for (const letter of toNumbers(letters)) PHONE_KEY[letter] = key;
 });
 
 /** The first five letters of a keyboard layout, typed in any order but that one. */
@@ -143,5 +139,14 @@ export const KEYBOARD_BADGES = defineBadges('keyboard', [
     rule: 'You have P, Y, F, G and C, but out of order.',
     poem: 'spilled dvorak pour splash drip',
     ...spilled('PYFGC'),
+  },
+  {
+    name: 'Wrong Number',
+    emoji: '☎️',
+    rule: 'Not a word, but on an old phone it dials the same number as a common one.',
+    poem: 'wrong number dial oops stranger',
+    test: (roll) => !roll.isWord && roll.dictionary.lookalikes.sameNumber(roll.letters).length > 0,
+    word: (roll) =>
+      nameApart(roll.dictionary.lookalikes.sameNumber(roll.letters), roll.code, typoWord(roll)),
   },
 ]);

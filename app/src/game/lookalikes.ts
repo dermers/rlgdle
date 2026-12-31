@@ -1,4 +1,5 @@
 import { forEachEdit } from './edits';
+import { PHONE_KEY } from './keyboard';
 import { encode, ROLL_LENGTH, toNumbers } from './letters';
 
 /** Everyday words that a roll looks like without being spelled like them. */
@@ -10,11 +11,6 @@ export interface Lookalikes {
 }
 
 const NONE: readonly string[] = [];
-
-/** Which of the eight keys of an old phone each letter is on, from 0. */
-const PHONE_KEY = ['ABC', 'DEF', 'GHI', 'JKL', 'MNO', 'PQRS', 'TUV', 'WXYZ'].flatMap(
-  (letters, key) => [...letters].map(() => key),
-);
 
 const phoneNumber = (letters: readonly number[]) =>
   letters.reduce((number, letter) => number * 8 + PHONE_KEY[letter]!, 0);
