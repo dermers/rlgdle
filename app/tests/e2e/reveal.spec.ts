@@ -30,7 +30,8 @@ test('the whole reveal locks left to right and ends on the saved letters', async
   expect(await shownLetters(page)).toBe(saved!.letters);
 
   const frames = await (await sampling).evaluate((all) => [...all]);
-  expect(new Set(frames.map(({ letters }) => letters)).size).toBeGreaterThan(30);
+  // Enough to show the letters spin. The reveal draws about 70, but a slow machine sees only some.
+  expect(new Set(frames.map(({ letters }) => letters)).size).toBeGreaterThan(10);
   let locked = 0;
   for (const frame of frames.slice(0, frames.findLastIndex((each) => each.locked > 0) + 1)) {
     expect(frame.letters).toMatch(/^[A-Z]{5}$/);
