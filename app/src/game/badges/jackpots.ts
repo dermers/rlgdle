@@ -17,6 +17,10 @@ const JACKPOTS: Row[] = [
   ['Level Up', '🆙', 'You rolled LEVEL.', 'level up quest stronger hero', 'level'],
   ['So Meta', '🏅', 'You rolled BADGE, which gets you a badge.', 'so meta badge spiral dream', 'badge'],
   ['Nothing Happens', '🕳️', 'You rolled XYZZY, an old magic word.', 'nothing happens magic cave silence', 'xyzzy'],
+  ['QWERTY', '⌨️', 'You rolled QWERT, the first letters on a QWERTY keyboard.', 'qwerty typist clatter keys desk', 'qwerty'],
+  ['AZERTY', '🗼', 'You rolled AZERT, the first letters on an AZERTY keyboard.', 'azerty typist tower bonjour boulevard', 'azerty'],
+  ['Colemak', '🧑‍💻', 'You rolled QWFPG, the first letters on a Colemak keyboard.', 'colemak keys efficient fingers glide', 'colemak'],
+  ['Dvorak', '🎻', 'You rolled PYFGC, the first letters on a Dvorak keyboard.', 'dvorak keys violin symphony maestro', 'dvorak'],
 ];
 
 export const JACKPOT_BADGES = defineBadges(

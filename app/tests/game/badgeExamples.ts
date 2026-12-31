@@ -27,6 +27,7 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['undone', ['UNQWX'], ['QUNWX']],
     ['silent-partner', ['KNQWX', 'PSQWX', 'WRQWX'], ['QKNWX', 'NKQWX']],
     ['quiet-please', ['QSHWX'], ['QSXHW']],
+    ['leapfrog', ['CXAXT'], ['CXXAT']],
   ],
   finds: [
     ['petting-zoo', ['XCATX', 'GOATX', 'TIGER', 'XPONY'], ['CXATX', 'XOWLX', 'XBEEX', 'XCODX']],
@@ -136,6 +137,11 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['long-slide', ['QWERX', 'XVCXZ'], ['QWEXR']],
     ['key-smash', ['ASDFG', 'GFDSA', 'YUIOP'], ['ASDFH']],
     ['flip-phone', ['ABCAB', 'PQRSS', 'WXYZW'], ['ABCAD', 'PQRST']],
+    ['snake', ['TREDS'], ['TREDP']],
+    ['spilled-qwerty', ['QWETR'], ['QWERT']],
+    ['spilled-azerty', ['AZETR'], ['AZERT']],
+    ['spilled-colemak', ['QWFGP'], ['QWFPG']],
+    ['spilled-dvorak', ['PYFCG'], ['PYFGC']],
   ],
   themes: [
     ['roman', ['MDCLX'], ['MDCLA']],
@@ -161,6 +167,9 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['one-size-fits-all', ['SMLXX'], ['SMLXA']],
     ['which-way', ['NEWSE'], ['NEWSY']],
     ['player-one', ['WASDD'], ['WASDE']],
+    ['bored-in-math', ['HELLO', 'BEIGE'], ['HELPO']],
+    ['lunch-order', ['TXLBX', 'JXBPX'], ['BXLXX']],
+    ['old-macdonald', ['EIEIO'], ['EIEIA']],
   ],
   values: [
     ['high-scorer', ['QFFAA'], ['QFBAA']],
@@ -188,5 +197,9 @@ export const EXAMPLES: Record<Exclude<BadgeGroup, 'letters'>, Example[]> = {
     ['level-up', ['LEVEL'], ['LEVEE']],
     ['so-meta', ['BADGE'], ['BADGY']],
     ['nothing-happens', ['XYZZY'], ['XYZYZ']],
+    ['qwerty', ['QWERT'], ['QWETR']],
+    ['azerty', ['AZERT'], ['AZETR']],
+    ['colemak', ['QWFPG'], ['QWFGP']],
+    ['dvorak', ['PYFGC'], ['PYFCG']],
   ],
 };

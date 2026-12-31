@@ -59,4 +59,8 @@ export const WORD_LISTS = {
   level: list('LEVEL'),
   badge: list('BADGE'),
   xyzzy: list('XYZZY'),
+  qwerty: list('QWERT'),
+  azerty: list('AZERT'),
+  colemak: list('QWFPG'),
+  dvorak: list('PYFGC'),
 };

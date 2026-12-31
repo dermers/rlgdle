@@ -75,6 +75,10 @@ const endsWith = (text: string) => {
   };
 };
 
+/** The first, middle and last letters. */
+const LEAPS = [0, 2, 4];
+const leapCode = ({ letters }: RollContext) => encode(LEAPS.map((tile) => letters[tile]!));
+
 /** First pairs of letters where the first one isn't pronounced, as in KNEE. */
 const SILENT_STARTS = new Set(['KN', 'GN', 'PS', 'PT', 'WR'].map((pair) => encode(toNumbers(pair))));
 
@@ -269,5 +273,14 @@ export const WORD_BADGES = defineBadges('words', [
     rule: 'Your roll contains SH.',
     poem: 'quiet please library hush whispering',
     ...findLetters(['SH']),
+  },
+  {
+    name: 'Leapfrog',
+    emoji: '🐸',
+    rule: 'Your first, middle and last letters spell a word.',
+    poem: 'leapfrog hop lily pond ribbit',
+    test: (roll) => roll.dictionary.isWord(leapCode(roll), 3),
+    tiles: () => LEAPS,
+    word: (roll) => decode(leapCode(roll), 3).toLowerCase(),
   },
 ]);
