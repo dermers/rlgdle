@@ -9,7 +9,7 @@ const more = ['a', 'b', 'c', 'd', 'e'].map((id) => earned(id, 1));
 
 it("matches the spec's example exactly", () => {
   const roll = record(undefined, { badges: [...top, ...more], poem: ['the', 'queen', 'is', 'not', 'in'] });
-  expect(shareText(roll)).toBe(`RLGdle 🎲 QUEEN
+  expect(shareText(roll)).toBe(`RLGdl 🎲 QUEEN
 
 🟥 MYTHIC • Top 0.30%
 
@@ -21,11 +21,11 @@ it("matches the spec's example exactly", () => {
 "the queen is not in"
 
 141,087 EP
-https://dermers.github.io/rlgdle/`);
+https://rlgdl.com/`);
 });
 
 it('leaves out the poem and "more" lines when there is nothing to say', () => {
-  expect(shareText(record(undefined, { badges: top }))).toBe(`RLGdle 🎲 QUEEN
+  expect(shareText(record(undefined, { badges: top }))).toBe(`RLGdl 🎲 QUEEN
 
 🟥 MYTHIC • Top 0.30%
 
@@ -34,7 +34,7 @@ it('leaves out the poem and "more" lines when there is nothing to say', () => {
 ⬜ 🔊 Echo
 
 141,087 EP
-https://dermers.github.io/rlgdle/`);
+https://rlgdl.com/`);
 });
 
 it('says "Bottom" for the lower half', () => {

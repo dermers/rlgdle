@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { expect, roll, test, writePoem } from './support';
 
-const SHARED = /^RLGdle 🎲 QUEEN\n\n🟥 MYTHIC • Top [\d.]+%\n\n(.+\n){3}\+\d+ more\n\n"my queen"\n\n[\d,]+ EP\nhttps:\/\/dermers\.github\.io\/rlgdle\/$/u;
+const SHARED = /^RLGdl 🎲 QUEEN\n\n🟥 MYTHIC • Top [\d.]+%\n\n(.+\n){3}\+\d+ more\n\n"my queen"\n\n[\d,]+ EP\nhttps:\/\/rlgdl\.com\/$/u;
 
 type Outcome = 'works' | 'refused' | 'cancelled' | 'missing';
 

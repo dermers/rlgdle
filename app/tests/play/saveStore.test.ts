@@ -6,8 +6,8 @@ import { FakeStorage, earned, fakeLocks, record } from './helpers';
 
 vi.mock('../../src/game', async () => (await import('./helpers')).fakeGame());
 
-const KEY = 'rlgdle.save';
-const BACKUP = 'rlgdle.save.unreadable';
+const KEY = 'rlgdl.save';
+const BACKUP = 'rlgdl.save.unreadable';
 
 let storage: FakeStorage;
 beforeEach(() => {

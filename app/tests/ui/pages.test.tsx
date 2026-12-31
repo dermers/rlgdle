@@ -12,7 +12,7 @@ describe('other pages', () => {
     await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore([record('QUEEN', DAY)]));
     await goTo('#/collection');
     expect(document.activeElement?.textContent).toBe('Collection');
-    expect(document.title).toBe('Collection | RLGdle');
+    expect(document.title).toBe('Collection | RLGdl');
     // Fails if the catalog gains a group the page doesn't know.
     expect(document.querySelectorAll('.shelf-badge')).toHaveLength(BADGES.length);
   });
@@ -50,6 +50,13 @@ describe('other pages', () => {
     await goTo('#/about');
     expect(document.body.textContent).toContain('EP, the game’s points');
     expect(document.body.textContent).toContain('side by side, left to right');
+  });
+
+  it('spells the name in the header logo', async () => {
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
+    const logo = screen.getByRole('link', { name: 'RLGdl' });
+    expect([...logo.querySelectorAll('.tile')].map((tile) => tile.textContent)).toEqual(['R', 'L', 'G']);
+    expect(logo.textContent).toBe('RLGdl');
   });
 
   it('leaves the last announcement behind when the page changes', async () => {

@@ -1,6 +1,6 @@
-# RLGdle
+# RLGdl
 
-A daily letter game, inspired by [RNGdle](https://www.rngdle.com/). Play at https://dermers.github.io/rlgdle/.
+A daily letter game, inspired by [RNGdle](https://www.rngdle.com/). Play at https://rlgdl.com/.
 
 You get one roll of five letters a day (UTC). The roll earns badges for its patterns: real words, near words, pairs, runs, keyboard shapes and more. Rarer badges are worth more EP. You can write a short poem from the words you earned and share the result.
 
@@ -16,7 +16,7 @@ npm ci
 npm run dev
 ```
 
-Open the address Vite prints. The site is served under `/rlgdle/`.
+Open the address Vite prints. The site is served at the root, `/`.
 
 | Command | What it does |
 |---|---|
@@ -31,6 +31,8 @@ Open the address Vite prints. The site is served under `/rlgdle/`.
 ## Deploy it
 
 Pushing to `main` runs the checks in GitHub Actions and then deploys to GitHub Pages. In a new copy of the repo, switch Pages on once under Settings, Pages, with GitHub Actions as the source.
+
+The custom domain, rlgdl.com, is set in the same place, under Settings, Pages. A copy of the repo served from a project path, such as `https://<user>.github.io/<repo>/`, needs its own `base` in `app/vite.config.ts` and its own address in `app/index.html` and `app/src/play/shareText.ts`.
 
 ## Change badges
 
@@ -106,7 +108,7 @@ Fixing this needs a server. The site does not mention any of it.
 
 ## Credits and licences
 
-- [RNGdle](https://www.rngdle.com/) inspired the game. RLGdle is a separate project and uses none of its name, logo, wording or artwork.
+- [RNGdle](https://www.rngdle.com/) inspired the game. RLGdl is a separate project and uses none of its name, logo, wording or artwork.
 - Valid words come from [ENABLE](https://github.com/dolph/dictionary), which is public domain.
 - Familiar words come from [SCOWL](http://wordlist.aspell.net/) 2020.12.07. Its notice is in [app/data/SCOWL-COPYRIGHT.txt](app/data/SCOWL-COPYRIGHT.txt).
 - The code is under the [MIT License](LICENSE).

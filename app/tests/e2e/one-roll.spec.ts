@@ -10,7 +10,7 @@ async function countSaves(context: BrowserContext): Promise<(tab: Page) => Promi
     const write = Storage.prototype.setItem;
     const counter = Object.assign(window, { saves: 0 });
     Storage.prototype.setItem = function (key, value) {
-      if (key === 'rlgdle.save') counter.saves += 1;
+      if (key === 'rlgdl.save') counter.saves += 1;
       write.call(this, key, value);
     };
   });

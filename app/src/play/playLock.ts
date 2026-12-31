@@ -1,4 +1,4 @@
-const LOCK_NAME = 'rlgdle.play';
+const LOCK_NAME = 'rlgdl.play';
 
 let lastInThisTab: Promise<unknown> = Promise.resolve();
 

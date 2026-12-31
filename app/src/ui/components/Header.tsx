@@ -13,13 +13,13 @@ const LINKS: readonly { route: Route; label: string }[] = [
 export function Header({ route }: { route: Route }) {
   return (
     <header className="site-header">
-      <a className="logo" href={hrefFor('today')} aria-label="RLGdle">
+      <a className="logo" href={hrefFor('today')} aria-label="RLGdl">
         <span className="tile-row tile-row-logo">
           {[...'RLG'].map((letter, i) => (
             <Tile key={i}>{letter}</Tile>
           ))}
         </span>
-        <span aria-hidden="true">dle</span>
+        <span aria-hidden="true">dl</span>
       </a>
       <nav className="site-nav" aria-label="Main">
         <ul role="list">

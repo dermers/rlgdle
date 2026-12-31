@@ -12,11 +12,11 @@ import { useGame, type Game } from './state/useGame';
 import { percentileText, TIER_NAMES } from './tiers';
 
 const TITLES: Record<Route, string> = {
-  today: 'RLGdle',
-  collection: 'Collection | RLGdle',
-  history: 'History | RLGdle',
-  about: 'How to play | RLGdle',
-  settings: 'Settings | RLGdle',
+  today: 'RLGdl',
+  collection: 'Collection | RLGdl',
+  history: 'History | RLGdl',
+  about: 'How to play | RLGdl',
+  settings: 'Settings | RLGdl',
 };
 const TOAST_MS = 3200;
 /** Long enough to be read out. After that it would only be clutter at the end of the page. */

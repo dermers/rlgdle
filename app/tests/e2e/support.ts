@@ -48,7 +48,7 @@ export const test = base.extend<{ host: Host }>({
 
 async function fakeHost(context: BrowserContext, host: Host): Promise<void> {
   await context.route(
-    ({ pathname }) => pathname === '/rlgdle/',
+    ({ pathname }) => pathname === '/',
     (route) => (route.request().method() === 'HEAD' ? host.answer(route) : route.fallback()),
   );
 }
@@ -91,7 +91,7 @@ export async function shownLetters(page: Page): Promise<string> {
 }
 
 export async function savedRolls(page: Page): Promise<RollRecord[]> {
-  const raw = await page.evaluate(() => localStorage.getItem('rlgdle.save'));
+  const raw = await page.evaluate(() => localStorage.getItem('rlgdl.save'));
   return raw === null ? [] : (JSON.parse(raw) as Save).rolls;
 }
 

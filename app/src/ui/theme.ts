@@ -3,7 +3,7 @@ import { useSyncExternalStore } from 'react';
 export type Theme = 'system' | 'light' | 'dark';
 
 /** Also read by the small script in index.html, which applies the theme before first paint. */
-export const THEME_KEY = 'rlgdle.theme';
+export const THEME_KEY = 'rlgdl.theme';
 const BACKGROUND = { light: '#dfe7e3', dark: '#0c1719' };
 
 const listeners = new Set<() => void>();

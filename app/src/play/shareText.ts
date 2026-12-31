@@ -4,7 +4,7 @@ import { poemText } from './poem';
 import { topBadges } from './topBadges';
 import type { RollRecord } from './types';
 
-const SITE_URL = 'https://dermers.github.io/rlgdle/';
+const SITE_URL = 'https://rlgdl.com/';
 
 const SQUARES: Record<Tier, string> = {
   scrap: '⬛',
@@ -21,7 +21,7 @@ export function shareText(record: RollRecord): string {
   const verdict = `${SQUARES[record.tier]} ${record.tier.toUpperCase()} • ${side === 'top' ? 'Top' : 'Bottom'} ${percent}%`;
   const nearest = nearestWord(record).share;
   const sections = [
-    `RLGdle 🎲 ${record.letters}`,
+    `RLGdl 🎲 ${record.letters}`,
     nearest === undefined ? verdict : `${verdict}\n${nearest}`,
     badgeLines(record),
     record.poem.length > 0 ? `"${poemText(record.poem)}"` : '',

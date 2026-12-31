@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const PORT = 4310;
-const url = `http://localhost:${PORT}/rlgdle/`;
+const url = `http://localhost:${PORT}/`;
 
 /** Tests the built site, so run `npm run build` first. */
 export default defineConfig({

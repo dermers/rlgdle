@@ -12,7 +12,7 @@
 
 - TypeScript is strict.
 - Runtime dependencies are `react`, `react-dom` and `@fontsource*` packages only. Ask before adding another.
-- The site lives under the base path `/rlgdle/` and uses hash routes.
+- The site lives at https://rlgdl.com/, under the base path `/`, and uses hash routes.
 
 ## Tests
 

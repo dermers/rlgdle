@@ -3,8 +3,8 @@ import { isAllowedPoem } from './poem';
 import { parseSave } from './saveShape';
 import { DayOverError, PlayError, type Save, type SaveStore } from './types';
 
-const SAVE_KEY = 'rlgdle.save';
-const BACKUP_KEY = 'rlgdle.save.unreadable';
+const SAVE_KEY = 'rlgdl.save';
+const BACKUP_KEY = 'rlgdl.save.unreadable';
 
 /** Keeps rolls in this browser's localStorage. */
 export function createLocalSaveStore(storage?: Storage): SaveStore {

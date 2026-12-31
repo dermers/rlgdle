@@ -63,7 +63,7 @@ export function About() {
       </div>
 
       <p className="credit">
-        RLGdle is inspired by <a href="https://www.rngdle.com/">RNGdle</a>, which rolls a number instead.
+        RLGdl is inspired by <a href="https://www.rngdle.com/">RNGdle</a>, which rolls a number instead.
       </p>
     </div>
   );

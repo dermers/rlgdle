@@ -1,6 +1,6 @@
-# RLGdle
+# RLGdl
 
-A daily letter game. Each player gets one roll of five random letters per UTC day, collects badges for its patterns, writes a short poem from the badge words and shares it. Front-end only: TypeScript, React and Vite, served by GitHub Pages at https://dermers.github.io/rlgdle/.
+A daily letter game. Each player gets one roll of five random letters per UTC day, collects badges for its patterns, writes a short poem from the badge words and shares it. Front-end only: TypeScript, React and Vite, served by GitHub Pages at https://rlgdl.com/.
 
 This repo follows the Interpretable Context Methodology (ICM). Folders are the architecture. Load only what the current task needs.
 

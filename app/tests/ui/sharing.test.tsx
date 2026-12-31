@@ -21,7 +21,7 @@ describe('sharing', () => {
   it('shows the text, selected, when the clipboard is refused', async () => {
     await withClipboard(() => Promise.reject(new DOMException('no', 'NotAllowedError')));
     const field = screen.getByRole<HTMLTextAreaElement>('textbox');
-    expect(field.value).toContain('RLGdle 🎲 QUEEN');
+    expect(field.value).toContain('RLGdl 🎲 QUEEN');
     expect(document.activeElement).toBe(field);
     expect(field.selectionEnd - field.selectionStart).toBe(field.value.length);
     expect(document.body.textContent).not.toContain('Copied');
