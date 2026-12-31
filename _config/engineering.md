@@ -45,7 +45,7 @@ Then run `npm run data` and commit the generated files. Old saved rolls keep the
 
 ## Site version
 
-The site version is `version` in `app/package.json`. Each release has an entry in `CHANGELOG.md`. Raise it by:
+The site version is `version` in `app/package.json`. Each release has an entry in `CHANGELOG.md`, which the changelog page shows to players. Raise it by:
 
 - minor for new features or badges
 - patch for fixes

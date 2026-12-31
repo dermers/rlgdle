@@ -194,7 +194,7 @@ main[data-route='collection'] {
       background: var(--surface);
     }
 
-    &[aria-current='page'] {
+    &[aria-current] {
       color: var(--text);
       box-shadow: inset 0 -3px 0 var(--marker);
       border-radius: 0.625rem 0.625rem 0 0;
@@ -250,7 +250,7 @@ main[data-route='collection'] {
         background: none;
       }
 
-      &[aria-current='page'] {
+      &[aria-current] {
         box-shadow: inset 0 3px 0 var(--marker);
         border-radius: 0;
       }
@@ -297,7 +297,7 @@ main[data-route='collection'] {
 
 /* Forced colors drop backgrounds and shadows, so say the same things with borders. */
 @media (forced-colors: active) {
-  .site-nav a[aria-current='page'] {
+  .site-nav a[aria-current] {
     outline: 2px solid Highlight;
     outline-offset: -4px;
 

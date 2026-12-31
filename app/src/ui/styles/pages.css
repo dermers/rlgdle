@@ -429,6 +429,43 @@
   overflow-x: auto;
 }
 
+/* Changelog */
+.changelog {
+  section + section {
+    margin-top: 2.5rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--edge);
+  }
+  h2 {
+    font-size: 1.5rem;
+
+    small {
+      margin-left: 0.25rem;
+      color: var(--text-muted);
+      font: 500 1rem var(--body);
+      white-space: nowrap;
+    }
+  }
+  h3 {
+    margin-block: 1.25rem 0.5rem;
+    font-size: 1.125rem;
+  }
+  ul {
+    display: grid;
+    gap: 0.5rem;
+    padding-left: 1.25rem;
+  }
+}
+
+.page-links {
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
+.changelog .page-links {
+  margin-top: 2.5rem;
+}
+
 .credit {
   margin-top: 2.5rem;
   color: var(--text-muted);

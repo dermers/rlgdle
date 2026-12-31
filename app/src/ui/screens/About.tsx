@@ -1,5 +1,6 @@
 import type { Tier } from '../../game';
 import { Tile } from '../components/Tile';
+import { hrefFor } from '../router';
 import { TIER_NAMES } from '../tiers';
 
 const TIERS: readonly { tier: Tier; roll: string; badge: string }[] = [
@@ -64,6 +65,9 @@ export function About() {
 
       <p className="credit">
         RLGdl is inspired by <a href="https://www.rngdle.com/">RNGdle</a>, which rolls a number instead.
+      </p>
+      <p className="page-links">
+        <a href={hrefFor('changelog')}>Changelog</a>
       </p>
     </div>
   );

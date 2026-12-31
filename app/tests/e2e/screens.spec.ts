@@ -16,6 +16,12 @@ const WEEK = {
   Mythic: 'SHAWN',
 };
 
+async function openChangelog(page: Page): Promise<void> {
+  await open(page, 'About');
+  await page.getByRole('main').getByRole('link', { name: 'Changelog' }).click();
+  await expect(page.getByRole('heading', { level: 1, name: 'Changelog' })).toBeFocused();
+}
+
 /** Visits every route, before any rolls and after a week of them, and every dialog. */
 async function visitEverything(page: Page, host: Host, check: (screen: string) => Promise<void>): Promise<void> {
   const visit = (screen: string) => test.step(screen, () => check(screen));
@@ -25,6 +31,8 @@ async function visitEverything(page: Page, host: Host, check: (screen: string) =
       for (const badges of await page.locator('summary').all()) await badges.click();
       await visit(`${route}, ${when}`);
     }
+    await openChangelog(page);
+    await visit(`Changelog, ${when}`);
     await open(page, 'Today');
   };
 

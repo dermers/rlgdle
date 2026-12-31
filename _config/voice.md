@@ -20,7 +20,8 @@ For every word a player can see: screens, buttons, errors, badge rules and share
 - Say "change" for the distance from a word, "found" for a badge the player has, and "roll" for the button and the result.
 - Use curly apostrophes in site text: ’ not '.
 - Never use an offensive word. Mild swearing that already counts as a game word is the only exception.
-- The about page covers how to play, what the tiers mean and credit to RNGdle.
+- The about page covers how to play, what the tiers mean and credit to RNGdle, and links to the changelog.
+- `CHANGELOG.md` is shown on the site as it is, so every rule here applies to it. Plain text only: no links, bold or code.
 
 ## Examples
 

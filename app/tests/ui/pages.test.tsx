@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
+import { version } from '../../package.json';
 import { BADGES } from '../../src/game';
 import { DAY, goTo, preferReducedMotion, press, setUpApp, start } from './appHarness';
 import { fakeSource, fakeStore, record } from './fakes';
@@ -50,6 +51,22 @@ describe('other pages', () => {
     await goTo('#/about');
     expect(document.body.textContent).toContain('EP, the game’s points');
     expect(document.body.textContent).toContain('side by side, left to right');
+  });
+
+  it('shows every release, newest first, from a link on the about page', async () => {
+    await start(fakeSource(`${DAY}T10:00:00Z`), fakeStore());
+    await goTo('#/about');
+    expect(screen.getByRole('link', { name: 'Changelog' }).getAttribute('href')).toBe('#/changelog');
+    await goTo('#/changelog');
+    expect(document.activeElement?.textContent).toBe('Changelog');
+    expect(document.title).toBe('Changelog | RLGdl');
+    const releases = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+    expect(releases[0]).toContain(version);
+    expect(releases.at(-1)).toBe('Dec 31, 2026 Version 1.0.0');
+    expect(screen.getByRole('main').textContent).toContain('Find it at the bottom of the About page.');
+    // The page sits under About, so that stays marked in the menu.
+    expect(screen.getByRole('link', { name: 'About' }).getAttribute('aria-current')).toBe('true');
+    expect(screen.getByRole('link', { name: 'How to play' }).getAttribute('href')).toBe('#/about');
   });
 
   it('spells the name in the header logo', async () => {

@@ -10,6 +10,7 @@ describe('parseRoute', () => {
     ['#/collection/', 'collection'],
     ['#/history', 'history'],
     ['#/about', 'about'],
+    ['#/changelog', 'changelog'],
     ['#/settings?from=menu', 'settings'],
     ['#/nope', 'today'],
     ['#/constructor', 'today'],
@@ -19,7 +20,7 @@ describe('parseRoute', () => {
   });
 
   it('round-trips every link', () => {
-    for (const route of ['today', 'collection', 'history', 'about', 'settings'] as const) {
+    for (const route of ['today', 'collection', 'history', 'about', 'changelog', 'settings'] as const) {
       expect(parseRoute(hrefFor(route))).toBe(route);
     }
   });

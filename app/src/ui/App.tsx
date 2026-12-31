@@ -4,6 +4,7 @@ import { Header } from './components/Header';
 import { formatNumber, plural } from './format';
 import { useRoute, type Route } from './router';
 import { About } from './screens/About';
+import { Changelog } from './screens/Changelog';
 import { Collection } from './screens/Collection';
 import { History } from './screens/History';
 import { Settings } from './screens/Settings';
@@ -16,6 +17,7 @@ const TITLES: Record<Route, string> = {
   collection: 'Collection | RLGdl',
   history: 'History | RLGdl',
   about: 'How to play | RLGdl',
+  changelog: 'Changelog | RLGdl',
   settings: 'Settings | RLGdl',
 };
 const TOAST_MS = 3200;
@@ -74,6 +76,7 @@ export function App({ source, store }: { source: RollSource; store: SaveStore })
         {route === 'collection' && <Collection save={game.save} />}
         {route === 'history' && <History save={game.save} />}
         {route === 'about' && <About />}
+        {route === 'changelog' && <Changelog />}
         {route === 'settings' && <Settings />}
       </main>
       <p className="visually-hidden" role="status">

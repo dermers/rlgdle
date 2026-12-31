@@ -1,6 +1,12 @@
 # Changelog
 
-All notable changes to RLGdl are listed here, newest first. The format follows [Keep a Changelog](https://keepachangelog.com/).
+All notable changes to RLGdl, newest first. Players read this on the site, so it follows `_config/voice.md`.
+
+## [1.2.0] - 2026-12-31
+
+### Added
+
+- This changelog. Find it at the bottom of the About page.
 
 ## [1.1.0] - 2026-12-31
 
@@ -11,26 +17,24 @@ All notable changes to RLGdl are listed here, newest first. The format follows [
 - 🅰️ Best Play, for the best Scrabble word your letters can make, and 🦗 Crickets, for a roll with nothing much else to show.
 - Keyboard layouts: ⌨️ QWERTY, 🗼 AZERTY, 🧑‍💻 Colemak and 🎻 Dvorak, each with a mixed-up version: 🥛 Spilled QWERTY, 🍷 Spilled AZERTY, 🧃 Spilled Colemak and 🫗 Spilled Dvorak.
 - And more: 🪨 Stepping Stones, 🔑 Secret Decoder, 🐍 Snake, ☎️ Wrong Number, 🥱 Bored in Math, 🥓 Lunch Order and 🚜 Old MacDonald. That makes 218 badges.
-- This changelog.
 
 ### Changed
 
-- We blocked more offensive terms, so they can’t be rolled.
+- Another 329 offensive terms can never be rolled.
 - The 📞 badge is now called Speed Dial. If you earned it, you still have it.
 - Cards show large text properly on small phones.
 - A few poem words and rules were reworded.
-- Ruleset 3. Rolls you already have keep their letters, badges and EP. A word we have blocked since is no longer shown.
+- Rolls you already have keep their letters, badges and EP. If one named a word we’ve ruled out since, that word is gone.
 
 ## [1.0.0] - 2026-12-31
 
 ### Initial release
 
-- One roll of five letters a day, UTC. Refreshing or opening a second tab shows the same roll.
+- One roll of five letters a day. A new one is ready at midnight UTC.
 - 193 badges for the patterns in a roll: real words, near words, pairs, runs, keyboard shapes and more. Rarer badges are worth more EP.
-- Each roll gets a tier and an exact percentile, worked out by scoring every allowed roll.
+- Each roll gets a tier, and a percentile that shows how it ranks.
 - Write a short poem from the words you earned, then share the result.
 - Collection and History screens show your badges and earlier rolls.
 - Light and dark themes.
-- Moved to rlgdl.com, with the old address redirecting to it. Ruleset 2: House Special also accepts GDL, and Name of the Game is a new jackpot for RLGDL.
-
-The site first went live on the evening of 2026-12-30 at its old address.
+- House Special also accepts GDL, and Name of the Game is a new jackpot for rolling RLGDL.
+- A new home at rlgdl.com. The first rolls were on December 30 at an old address, and links to it still work.

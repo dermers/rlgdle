@@ -2,13 +2,20 @@ import { hrefFor, type Route } from '../router';
 import { Icon } from './Icon';
 import { Tile } from './Tile';
 
-const LINKS: readonly { route: Route; label: string }[] = [
+/** The changelog is reached from the about page. */
+const LINKS: readonly { route: Exclude<Route, 'changelog'>; label: string }[] = [
   { route: 'today', label: 'Today' },
   { route: 'collection', label: 'Collection' },
   { route: 'history', label: 'History' },
   { route: 'about', label: 'About' },
   { route: 'settings', label: 'Settings' },
 ];
+
+/** Marks the open page, or the one it is reached from. */
+function currentMark(link: Route, route: Route) {
+  if (link === route) return 'page';
+  return link === 'about' && route === 'changelog' ? 'true' : undefined;
+}
 
 export function Header({ route }: { route: Route }) {
   return (
@@ -25,7 +32,7 @@ export function Header({ route }: { route: Route }) {
         <ul role="list">
           {LINKS.map((link) => (
             <li key={link.route}>
-              <a href={hrefFor(link.route)} aria-current={link.route === route ? 'page' : undefined}>
+              <a href={hrefFor(link.route)} aria-current={currentMark(link.route, route)}>
                 <Icon name={link.route} />
                 {link.label}
               </a>
